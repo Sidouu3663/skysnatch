@@ -84,31 +84,38 @@ const worldAirports = [
 // Live APIs: Travelpayouts + Duffel
 // ==========================================
 async function fetchTravelpayouts(originCode, destCode, departMonth) {
-  const url = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departMonth}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) return [];
-    const json = await res.json();
-    if (json.success && Array.isArray(json.data)) {
-      return json.data.map((item, idx) => ({
-        id: `tp-${idx}`,
-        source: 'Travelpayouts',
-        airline: item.airline || 'طيران دولي',
-        code: item.airline || 'TP',
-        from: originCode,
-        to: destCode,
-        departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
-        arriveTime: '—',
-        duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
-        durationMin: item.duration || 240,
-        stops: item.transfers || 0,
-        priceUSD: item.price,
-        badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
-        link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
-      }));
+  const apiUrl = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departMonth}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`;
+  const urlsToTry = [
+    apiUrl,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`
+  ];
+
+  for (const url of urlsToTry) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+        return json.data.map((item, idx) => ({
+          id: `tp-${idx}`,
+          source: 'Travelpayouts',
+          airline: item.airline || 'طيران دولي',
+          code: item.airline || 'TP',
+          from: originCode,
+          to: destCode,
+          departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
+          arriveTime: '—',
+          duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
+          durationMin: item.duration || 240,
+          stops: item.transfers || 0,
+          priceUSD: item.price,
+          badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
+          link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
+        }));
+      }
+    } catch (e) {
+      console.warn('Travelpayouts fetch attempt:', e.message);
     }
-  } catch (e) {
-    console.warn('Travelpayouts fetch:', e.message);
   }
   return [];
 }
