@@ -1767,3 +1767,11 @@ body {
 #modalBody {
   padding-top: 1.5rem;
 }
+
+/* Ensure Background Slideshow is always visible */
+.bg-slideshow {
+  z-index: 0 !important;
+}
+.bg-slide.active {
+  opacity: 0.65 !important;
+}

@@ -994,3 +994,35 @@ legalContent.about = {
     <p>نسعد بتلقي استفساراتكم واقتراحاتكم في أي وقت على مدار الساعة.</p>
   `
 };
+
+// ==========================================
+// Enhanced Deals with Country Photo Icons
+// ==========================================
+renderDeals = function() {
+  const grid = document.getElementById('dealsGrid');
+  if (!grid) return;
+  grid.innerHTML = globalDeals.map(d => {
+    const img = countryPhotos[d.to] || 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80';
+    return `
+      <div class="deal-card-3d" style="background-image: url('${img}')" onclick="quickSearch('${d.from}', '${d.to}')">
+        <div class="deal-top">
+          <div style="display:flex; align-items:center; gap:0.65rem;">
+            <img class="country-thumb" src="${img}" alt="${d.to}" loading="lazy" />
+            <span class="deal-route">${d.from} ✈ ${d.to}</span>
+          </div>
+          <span class="deal-discount">${d.discount}</span>
+        </div>
+        <div class="deal-meta">
+          <i data-lucide="plane"></i> ${d.airline} • ${d.date}
+        </div>
+        <div class="deal-bottom">
+          <span class="deal-price">${formatPrice(d.priceUSD)}</span>
+          <span style="color: var(--accent-sky); font-size: 0.85rem; font-weight: 700;">عرض الرحلات ←</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  lucide.createIcons();
+};
+
+renderDeals();
