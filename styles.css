@@ -1736,3 +1736,34 @@ body {
   left: auto;
   right: 10px;
 }
+
+/* ==========================================
+   Fix Icon-Text Overlap & Scrollable Legal Modal
+   ========================================== */
+.select-input-box input {
+  padding-left: 3rem !important;
+}
+
+[dir="ltr"] .select-input-box input {
+  padding-left: 0.9rem !important;
+  padding-right: 3rem !important;
+}
+
+.cabin-select-wrap select {
+  padding-left: 2.3rem !important;
+}
+
+[dir="ltr"] .cabin-select-wrap select {
+  padding-left: 0.85rem !important;
+  padding-right: 2.3rem !important;
+}
+
+.modal-card-3d {
+  max-width: 620px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+#modalBody {
+  padding-top: 1.5rem;
+}
