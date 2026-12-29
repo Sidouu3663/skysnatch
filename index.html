@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkySnatch — أرخص تذاكر الطيران في العالم</title>
   <meta name="description" content="SkySnatch: محرك بحث عالمي لاكتشاف أرخص أسعار تذاكر الطيران وأخطاء التسعير من جميع دول العالم." />
+  <meta name="author" content="SKYSIDOU" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -181,18 +182,30 @@
       </div>
 
       <form id="flightSearchForm" class="search-form-grid">
-        <div class="input-group">
+        <div class="input-group custom-select-wrap">
           <label for="originInput"><i data-lucide="plane-takeoff"></i> من (المغادرة)</label>
-          <input type="text" id="originInput" list="airportsList" value="الجزائر (ALG)" placeholder="المدينة أو المطار..." required />
+          <div class="select-input-box">
+            <input type="text" id="originInput" value="الجزائر (ALG) - الجزائر" placeholder="اختر دولة المغادرة..." autocomplete="off" required />
+            <button type="button" class="dropdown-arrow-btn" id="originArrow" aria-label="عرض جميع الدول">
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+          <div class="country-dropdown-menu" id="originDropdown"></div>
         </div>
 
         <button type="button" class="swap-btn" id="swapAirports" title="تبديل الوجهتين">
           <i data-lucide="arrow-left-right"></i>
         </button>
 
-        <div class="input-group">
+        <div class="input-group custom-select-wrap">
           <label for="destInput"><i data-lucide="plane-landing"></i> إلى (الوجهة)</label>
-          <input type="text" id="destInput" list="airportsList" value="دبي (DXB)" placeholder="إلى أي مكان في العالم..." required />
+          <div class="select-input-box">
+            <input type="text" id="destInput" value="دبي (DXB) - الإمارات" placeholder="اختر دولة الوجهة..." autocomplete="off" required />
+            <button type="button" class="dropdown-arrow-btn" id="destArrow" aria-label="عرض جميع الدول">
+              <i data-lucide="chevron-down"></i>
+            </button>
+          </div>
+          <div class="country-dropdown-menu" id="destDropdown"></div>
         </div>
 
         <div class="input-group">
@@ -356,7 +369,13 @@
         <div class="brand-icon-3d small"><i data-lucide="plane-takeoff"></i></div>
         <span class="brand-name">SkySnatch</span>
       </div>
-      <p>منصة عالمية لمقارنة أسعار الطيران بتصميم ثلاثي الأبعاد — جميع الحقوق محفوظة © 2026</p>
+      <div class="legal-links">
+        <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">سياسة الخصوصية</button>
+        <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">شروط الاستخدام</button>
+        <button type="button" class="legal-link-btn" onclick="openLegalModal('disclaimer')">إخلاء المسؤولية</button>
+        <button type="button" class="legal-link-btn" onclick="openLegalModal('about')">من نحن واتصل بنا</button>
+      </div>
+      <p>تطوير وإدارة: <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — جميع الحقوق محفوظة © 2026</p>
     </div>
   </footer>
 

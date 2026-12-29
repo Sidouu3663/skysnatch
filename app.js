@@ -817,3 +817,128 @@ if (langSelect) {
     if (sBtn) sBtn.textContent = t.searchBtn;
   });
 }
+
+// ==========================================
+// Modern Searchable Country Dropdowns
+// ==========================================
+function setupCountryDropdown(inputId, arrowId, menuId) {
+  const input = document.getElementById(inputId);
+  const arrow = document.getElementById(arrowId);
+  const menu = document.getElementById(menuId);
+  if (!input || !arrow || !menu) return;
+
+  function renderMenu(filterText = '') {
+    const q = filterText.trim().toLowerCase();
+    const list = q
+      ? allWorldCountries.filter(c =>
+          c.name.toLowerCase().includes(q) || c.hub.toLowerCase().includes(q)
+        )
+      : allWorldCountries;
+
+    if (!list.length) {
+      menu.innerHTML = `<div class="dropdown-item" style="color: var(--text-secondary);">لا توجد دولة مطابقة</div>`;
+      return;
+    }
+
+    menu.innerHTML = list.map(c => `
+      <div class="dropdown-item" data-value="${c.hub} - ${c.name}">
+        <span>${c.flag} ${c.name}</span>
+        <span class="dropdown-item-sub">${c.hub}</span>
+      </div>
+    `).join('');
+
+    menu.querySelectorAll('.dropdown-item[data-value]').forEach(item => {
+      item.addEventListener('click', () => {
+        input.value = item.dataset.value;
+        closeMenu();
+      });
+    });
+  }
+
+  function openMenu(showAll = false) {
+    document.querySelectorAll('.country-dropdown-menu').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.dropdown-arrow-btn').forEach(a => a.classList.remove('open'));
+    renderMenu(showAll ? '' : input.value);
+    menu.classList.add('open');
+    arrow.classList.add('open');
+  }
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    arrow.classList.remove('open');
+  }
+
+  arrow.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (menu.classList.contains('open')) {
+      closeMenu();
+    } else {
+      openMenu(true); // Show ALL countries when clicking the arrow!
+    }
+  });
+
+  input.addEventListener('focus', () => openMenu(true));
+  input.addEventListener('input', () => openMenu(false));
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest(`#${menuId}`) && e.target !== input && e.target !== arrow) {
+      closeMenu();
+    }
+  });
+}
+
+setupCountryDropdown('originInput', 'originArrow', 'originDropdown');
+setupCountryDropdown('destInput', 'destArrow', 'destDropdown');
+
+// ==========================================
+// Google-Compliant Legal Pages Modal
+// ==========================================
+const legalContent = {
+  privacy: {
+    title: 'سياسة الخصوصية (Privacy Policy)',
+    body: `
+      <p>نحن في موقع <strong>SkySnatch</strong> بإدارة <strong>SKYSIDOU</strong> نحترم خصوصية زوارنا بشكل كامل.</p>
+      <p>• لا نقوم بجمع أي بيانات شخصية حساسة أو معلومات بطاقات بنكية.</p>
+      <p>• قد نستخدم ملفات تعريف الارتباط (Cookies) لتحسين تجربة البحث وحفظ العملة واللغة المفضلة لديك، وكذلك لأغراض الإعلانات المتوافقة مع معايير Google.</p>
+      <p>• لأي استفسار بخصوص الخصوصية، يرجى التواصل معنا عبر البريد الإلكتروني: <strong>sidoumellouk8@gmail.com</strong></p>
+    `
+  },
+  terms: {
+    title: 'شروط الاستخدام (Terms of Service)',
+    body: `
+      <p>باستخدامك لموقع <strong>SkySnatch</strong>، فإنك توافق على الشروط التالية:</p>
+      <p>• الموقع يعمل كمحرك بحث ومقارنة لأسعار تذاكر الطيران حول العالم.</p>
+      <p>• الأسعار المعروضة قد تتغير لحظياً حسب توفر المقاعد لدى شركات الطيران ومزودي الحجز.</p>
+      <p>• جميع الحقوق الفكرية والتصميمية محفوظة لـ <strong>SKYSIDOU</strong> © 2026.</p>
+    `
+  },
+  disclaimer: {
+    title: 'إخلاء المسؤولية (Disclaimer)',
+    body: `
+      <p>• موقع <strong>SkySnatch</strong> هو منصة مقارنة أسعار وعرض عروض السفر ولا يقوم ببيع التذاكر بشكل مباشر.</p>
+      <p>• تتم عمليات الحجز والدفع النهائية عبر المواقع الرسمية لشركات الطيران أو وكالات السفر المعتمدة.</p>
+      <p>• إدارة الموقع (<strong>SKYSIDOU</strong>) غير مسؤولة عن أي تغييرات تطرأ على مواعيد الرحلات أو سياسات الأمتعة الخاصة بشركات الطيران.</p>
+    `
+  },
+  about: {
+    title: 'من نحن واتصل بنا (About & Contact)',
+    body: `
+      <p><strong>SkySnatch</strong> هي منصة عالمية متطورة تهدف لمساعدة المسافرين في جميع أنحاء العالم على اكتشاف أرخص تذاكر الطيران وأخطاء التسعير بسهولة وسرعة.</p>
+      <p><strong>الناشر والمطور:</strong> SKYSIDOU</p>
+      <p><strong>البريد الإلكتروني الرسمي للتواصل:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky);">sidoumellouk8@gmail.com</a></p>
+    `
+  }
+};
+
+window.openLegalModal = function(type) {
+  const doc = legalContent[type];
+  if (!doc) return;
+  const modalBody = document.getElementById('modalBody');
+  modalBody.innerHTML = `
+    <h3 style="font-size: 1.35rem; margin-bottom: 1rem; color: var(--accent-sky);">${doc.title}</h3>
+    <div style="display: grid; gap: 0.75rem; color: var(--text-primary); font-size: 0.95rem; line-height: 1.75;">
+      ${doc.body}
+    </div>
+  `;
+  document.getElementById('flightModal').classList.add('open');
+};
