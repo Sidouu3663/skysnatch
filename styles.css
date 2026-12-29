@@ -1775,3 +1775,43 @@ body {
 .bg-slide.active {
   opacity: 0.65 !important;
 }
+
+/* ==========================================
+   Guaranteed Background & Mobile Perfection
+   ========================================== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  background-color: transparent !important;
+}
+
+.ambient-bg {
+  background-color: #070d19;
+}
+
+.bg-slide.active {
+  opacity: 0.72 !important;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0.65rem 0.85rem;
+    flex-wrap: nowrap;
+  }
+  .brand-icon-3d {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-name {
+    font-size: 0.95rem;
+  }
+  .nav-actions {
+    gap: 0.35rem;
+  }
+  .lang-selector, .currency-selector {
+    padding: 0.28rem 0.4rem;
+  }
+  .lang-selector select, .currency-selector select {
+    font-size: 0.72rem;
+  }
+}
