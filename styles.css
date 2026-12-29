@@ -1364,3 +1364,63 @@ body {
     width: 100%;
   }
 }
+
+/* ==========================================
+   Cinematic Montage Background & Country Photos
+   ========================================== */
+body {
+  background-image:
+    linear-gradient(to bottom, rgba(7, 13, 25, 0.82), rgba(7, 13, 25, 0.94)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.welcome-card {
+  background-image:
+    linear-gradient(135deg, rgba(7, 13, 25, 0.78), rgba(13, 23, 42, 0.88)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+.country-card-3d,
+.deal-card-3d {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  min-height: 120px;
+}
+
+.country-card-3d::before,
+.deal-card-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 13, 25, 0.35) 0%, rgba(7, 13, 25, 0.88) 100%);
+  z-index: 0;
+  transition: background 0.3s ease;
+}
+
+.country-card-3d:hover::before,
+.deal-card-3d:hover::before {
+  background: linear-gradient(180deg, rgba(7, 13, 25, 0.2) 0%, rgba(7, 13, 25, 0.82) 100%);
+}
+
+.country-card-3d > *,
+.deal-card-3d > * {
+  position: relative;
+  z-index: 1;
+}
+
+.country-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}

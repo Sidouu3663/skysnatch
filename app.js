@@ -563,3 +563,68 @@ window.openFlightModal = function(id) {
 renderFlights(getFilteredAndSortedFlights());
 renderRadar();
 renderBudgetResults();
+
+// ==========================================
+// Cinematic Country & Deal Photography
+// ==========================================
+const countryPhotos = {
+  'الإمارات': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+  'فرنسا': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80',
+  'تركيا': 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80',
+  'السعودية': 'https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=800&q=80',
+  'بريطانيا': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80',
+  'مصر': 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=800&q=80',
+  'أمريكا': 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80',
+  'اليابان': 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80',
+  'باريس': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80',
+  'لندن': 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80',
+  'إسطنبول': 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80',
+  'دبي': 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80'
+};
+
+renderCountries = function() {
+  const grid = document.getElementById('countriesGrid');
+  if (!grid) return;
+  grid.innerHTML = popularCountries.map(c => {
+    const img = countryPhotos[c.name] || '';
+    return `
+      <div class="country-card-3d" style="background-image: url('${img}')" onclick="quickSearch('الجزائر (ALG)', '${c.hub}')">
+        <div class="country-info">
+          <img class="country-thumb" src="${img}" alt="${c.name}" loading="lazy" />
+          <div>
+            <div class="country-name">${c.flag} ${c.name}</div>
+            <div class="country-hub">${c.hub}</div>
+          </div>
+        </div>
+        <div class="country-price">من ${formatPrice(c.priceUSD)}</div>
+      </div>
+    `;
+  }).join('');
+};
+
+renderDeals = function() {
+  const grid = document.getElementById('dealsGrid');
+  if (!grid) return;
+  grid.innerHTML = globalDeals.map(d => {
+    const img = countryPhotos[d.to] || '';
+    return `
+      <div class="deal-card-3d" style="background-image: url('${img}')" onclick="quickSearch('${d.from}', '${d.to}')">
+        <div class="deal-top">
+          <span class="deal-route">${d.from} ✈ ${d.to}</span>
+          <span class="deal-discount">${d.discount}</span>
+        </div>
+        <div class="deal-meta">
+          <i data-lucide="plane"></i> ${d.airline} • ${d.date}
+        </div>
+        <div class="deal-bottom">
+          <span class="deal-price">${formatPrice(d.priceUSD)}</span>
+          <span style="color: var(--accent-sky); font-size: 0.85rem; font-weight: 700;">عرض الرحلات ←</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+  lucide.createIcons();
+};
+
+renderCountries();
+renderDeals();
