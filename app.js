@@ -628,3 +628,45 @@ renderDeals = function() {
 
 renderCountries();
 renderDeals();
+
+// ==========================================
+// Ultra-Modern Ken Burns Background Slideshow
+// ==========================================
+const bgDestinations = [
+  'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=80', // Dubai
+  'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1920&q=80', // Paris
+  'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1920&q=80', // Istanbul
+  'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1920&q=80', // Egypt
+  'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80', // London
+  'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1920&q=80', // Tokyo
+  'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1920&q=80'  // New York
+];
+
+function initBackgroundSlideshow() {
+  const slideA = document.getElementById('bgSlideA');
+  const slideB = document.getElementById('bgSlideB');
+  if (!slideA || !slideB) return;
+
+  let currentIndex = 0;
+  let showingA = true;
+
+  slideA.style.backgroundImage = `url('${bgDestinations[0]}')`;
+
+  setInterval(() => {
+    currentIndex = (currentIndex + 1) % bgDestinations.length;
+    const nextUrl = bgDestinations[currentIndex];
+
+    if (showingA) {
+      slideB.style.backgroundImage = `url('${nextUrl}')`;
+      slideB.classList.add('active');
+      slideA.classList.remove('active');
+    } else {
+      slideA.style.backgroundImage = `url('${nextUrl}')`;
+      slideA.classList.add('active');
+      slideB.classList.remove('active');
+    }
+    showingA = !showingA;
+  }, 6000);
+}
+
+initBackgroundSlideshow();
