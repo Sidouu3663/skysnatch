@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkySnatch — أرخص تذاكر الطيران في العالم</title>
+  <meta name="description" content="SkySnatch: محرك بحث عالمي لاكتشاف أرخص أسعار تذاكر الطيران وأخطاء التسعير من جميع دول العالم." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Sky Background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon-3d">
+          <i data-lucide="plane-takeoff"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SkySnatch</span>
+          <span class="brand-tag">GLOBAL FLIGHTS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#welcome-section" class="nav-link active">
+          <i data-lucide="home"></i>
+          <span>الرئيسية</span>
+        </a>
+        <a href="#search-section" class="nav-link">
+          <i data-lucide="compass"></i>
+          <span>البحث عن رحلات</span>
+        </a>
+        <a href="#deals-section" class="nav-link">
+          <i data-lucide="flame"></i>
+          <span>أرخص العروض</span>
+        </a>
+        <a href="#countries-section" class="nav-link">
+          <i data-lucide="globe-2"></i>
+          <span>دول العالم</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="currency-selector">
+          <i data-lucide="coins"></i>
+          <select id="currencySelect" aria-label="اختر العملة">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="DZD">DZD (د.ج)</option>
+            <option value="SAR">SAR (ر.س)</option>
+            <option value="AED">AED (د.إ)</option>
+          </select>
+        </div>
+        <button class="btn-alert" id="priceAlertBtn">
+          <i data-lucide="bell-ring"></i>
+          <span>تنبيه الأسعار</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- World-Class Welcome & Intro Section -->
+  <section class="welcome-section" id="welcome-section">
+    <div class="welcome-card">
+      <div class="welcome-pill">
+        <i data-lucide="globe"></i>
+        <span>مرحباً بك في SkySnatch — بوابتك الذكية للسفر بأقل تكلفة</span>
+      </div>
+      <h1 class="welcome-title">
+        سافر حول العالم
+        <span class="highlight-text">بأرخص مما تتخيل</span>
+      </h1>
+      <p class="welcome-desc">
+        <strong>SkySnatch</strong> هو محرك بحث عالمي يراقب أكثر من 720 شركة طيران لحظة بلحظة لاقتناص أرخص التذاكر، أخطاء التسعير، وأفضل الصفقات من جميع دول العالم.
+      </p>
+      <div class="welcome-actions">
+        <a href="#search-section" class="search-submit-btn welcome-cta">
+          <i data-lucide="rocket"></i>
+          <span>ابدأ البحث عن رحلتك</span>
+        </a>
+        <a href="#radar-section" class="btn-secondary-glass">
+          <i data-lucide="radio"></i>
+          <span>شاهد أخطاء التسعير</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero Section with 3D Interactive Globe -->
+  <section class="hero-section" id="search-section">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles"></i>
+          <span>مقارنة فورية لأكثر من 720 شركة طيران عالمية</span>
+        </div>
+        <h1 class="hero-title">
+          اكتشف أرخص تذاكر الطيران
+          <span class="highlight-text">في كل أنحاء العالم</span>
+        </h1>
+        <p class="hero-subtitle">
+          نراقب الأسعار لحظة بلحظة عبر جميع القارات لنمنحك أرخص رحلة ممكنة من وإلى أشهر الوجهات العالمية بتجربة ثلاثية الأبعاد فائقة السرعة.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-card-3d">
+            <div class="stat-icon"><i data-lucide="globe"></i></div>
+            <div>
+              <div class="stat-value">195+</div>
+              <div class="stat-label">دولة متصلة</div>
+            </div>
+          </div>
+          <div class="stat-card-3d">
+            <div class="stat-icon"><i data-lucide="trending-down"></i></div>
+            <div>
+              <div class="stat-value">45%</div>
+              <div class="stat-label">متوسط التوفير</div>
+            </div>
+          </div>
+          <div class="stat-card-3d">
+            <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+            <div>
+              <div class="stat-value">0%</div>
+              <div class="stat-label">رسوم خفية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Globe Canvas -->
+      <div class="globe-wrapper">
+        <div id="globe-container"></div>
+        <div class="globe-overlay-card">
+          <div class="live-dot"></div>
+          <span>مسارات جوية نشطة الآن</span>
+          <strong id="activeRouteLabel">الجزائر ✈ دبي — $245</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Floating Search Bar -->
+    <div class="search-panel-3d">
+      <div class="trip-type-tabs">
+        <button class="trip-tab active" data-type="roundtrip">
+          <i data-lucide="repeat"></i>
+          <span>ذهاب وعودة</span>
+        </button>
+        <button class="trip-tab" data-type="oneway">
+          <i data-lucide="arrow-left"></i>
+          <span>ذهاب فقط</span>
+        </button>
+        <button class="trip-tab" data-type="anywhere">
+          <i data-lucide="sparkles"></i>
+          <span>أرخص وجهة في العالم</span>
+        </button>
+      </div>
+
+      <form id="flightSearchForm" class="search-form-grid">
+        <div class="input-group">
+          <label for="originInput"><i data-lucide="plane-takeoff"></i> من (المغادرة)</label>
+          <input type="text" id="originInput" list="airportsList" value="الجزائر (ALG)" placeholder="المدينة أو المطار..." required />
+        </div>
+
+        <button type="button" class="swap-btn" id="swapAirports" title="تبديل الوجهتين">
+          <i data-lucide="arrow-left-right"></i>
+        </button>
+
+        <div class="input-group">
+          <label for="destInput"><i data-lucide="plane-landing"></i> إلى (الوجهة)</label>
+          <input type="text" id="destInput" list="airportsList" value="دبي (DXB)" placeholder="إلى أي مكان في العالم..." required />
+        </div>
+
+        <div class="input-group">
+          <label for="departDate"><i data-lucide="calendar"></i> تاريخ المغادرة</label>
+          <input type="date" id="departDate" required />
+        </div>
+
+        <div class="input-group" id="returnDateGroup">
+          <label for="returnDate"><i data-lucide="calendar-check"></i> تاريخ العودة</label>
+          <input type="date" id="returnDate" />
+        </div>
+
+        <div class="input-group">
+          <label for="passengersSelect"><i data-lucide="users"></i> المسافرون</label>
+          <select id="passengersSelect">
+            <option value="1">1 مسافر • اقتصادي</option>
+            <option value="2">2 مسافرون • اقتصادي</option>
+            <option value="3">3 مسافرون • اقتصادي</option>
+            <option value="1-biz">1 مسافر • رجال الأعمال</option>
+          </select>
+        </div>
+
+        <button type="submit" class="search-submit-btn">
+          <i data-lucide="search"></i>
+          <span>ابحث عن أرخص سعر</span>
+        </button>
+      </form>
+
+      <datalist id="airportsList">
+        <option value="الجزائر (ALG) - الجزائر"></option>
+        <option value="دبي (DXB) - الإمارات"></option>
+        <option value="الرياض (RUH) - السعودية"></option>
+        <option value="جدة (JED) - السعودية"></option>
+        <option value="القاهرة (CAI) - مصر"></option>
+        <option value="باريس (CDG) - فرنسا"></option>
+        <option value="لندن (LHR) - بريطانيا"></option>
+        <option value="إسطنبول (IST) - تركيا"></option>
+        <option value="نيويورك (JFK) - أمريكا"></option>
+        <option value="طوكيو (HND) - اليابان"></option>
+        <option value="مدريد (MAD) - إسبانيا"></option>
+        <option value="الدار البيضاء (CMN) - المغرب"></option>
+        <option value="تونس (TUN) - تونس"></option>
+        <option value="سنغافورة (SIN) - سنغافورة"></option>
+      </datalist>
+    </div>
+  </section>
+
+  <!-- Search Results Section -->
+  <section class="results-section" id="resultsSection">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">نتائج البحث المباشرة</h2>
+        <p class="section-subtitle" id="resultsSummary">عرض أرخص الرحلات المتاحة الآن</p>
+      </div>
+      <div class="sort-controls">
+        <button class="sort-btn active" data-sort="cheapest">
+          <i data-lucide="badge-dollar-sign"></i> الأرخص
+        </button>
+        <button class="sort-btn" data-sort="fastest">
+          <i data-lucide="zap"></i> الأسرع
+        </button>
+        <button class="sort-btn" data-sort="direct">
+          <i data-lucide="git-commit-horizontal"></i> رحلات مباشرة
+        </button>
+      </div>
+    </div>
+
+    <div id="flightsContainer" class="flights-grid">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- Global Cheapest Deals Section -->
+  <section class="deals-section" id="deals-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">أرخص العروض العالمية اليوم</h2>
+        <p class="section-subtitle">تذاكر مخفضة تم رصدها عبر محركنا الذكي من أشهر المطارات</p>
+      </div>
+    </div>
+    <div class="deals-grid" id="dealsGrid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Error Fares Radar Section -->
+  <section class="radar-section" id="radar-section">
+    <div class="section-header">
+      <div>
+        <div class="radar-badge"><i data-lucide="radio"></i> بث مباشر لأخطاء التسعير</div>
+        <h2 class="section-title">رادار أخطاء التسعير (Error Fares)</h2>
+        <p class="section-subtitle">تذاكر بأسعار منخفضة جداً بسبب أخطاء مؤقتة في أنظمة شركات الطيران — احجز قبل انتهاء العداد!</p>
+      </div>
+    </div>
+    <div class="radar-grid" id="radarGrid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Budget Explorer Section -->
+  <section class="budget-section" id="budget-section">
+    <div class="budget-panel-3d">
+      <div class="budget-header">
+        <div>
+          <h2 class="section-title">ميزانيتي هي <span id="budgetDisplay" class="highlight-inline">250 $</span>، أين أسافر؟</h2>
+          <p class="section-subtitle">حرك المؤشر لتحديد ميزانيتك واكتشف فوراً جميع الدول التي يمكنك السفر إليها</p>
+        </div>
+        <div class="budget-slider-wrap">
+          <input type="range" id="budgetSlider" min="80" max="800" step="10" value="250" />
+          <div class="budget-range-labels">
+            <span>80 $</span>
+            <span>400 $</span>
+            <span>800 $</span>
+          </div>
+        </div>
+      </div>
+      <div class="budget-results-grid" id="budgetResultsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Countries Section -->
+  <section class="countries-section" id="countries-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">أشهر الدول والوجهات العالمية</h2>
+        <p class="section-subtitle">اضغط على أي دولة لعرض أرخص الرحلات المتجهة إليها فوراً</p>
+      </div>
+    </div>
+    <div class="countries-grid" id="countriesGrid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Booking / 3D Boarding Pass Modal -->
+  <div class="modal-backdrop" id="flightModal">
+    <div class="modal-card-3d">
+      <button class="modal-close" id="closeModal"><i data-lucide="x"></i></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toastMessage">تم تفعيل تنبيه الأسعار بنجاح!</span>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="brand">
+        <div class="brand-icon-3d small"><i data-lucide="plane-takeoff"></i></div>
+        <span class="brand-name">SkySnatch</span>
+      </div>
+      <p>منصة عالمية لمقارنة أسعار الطيران بتصميم ثلاثي الأبعاد — جميع الحقوق محفوظة © 2026</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
