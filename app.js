@@ -1026,3 +1026,68 @@ renderDeals = function() {
 };
 
 renderDeals();
+
+// ==========================================
+// Live Travelpayouts / Aviasales Data API Integration
+// ==========================================
+const TP_TOKEN = 'b9984c4ffe1f7b111206adbbb20779d7';
+const TP_MARKER = '628289';
+
+function extractIATA(str, fallback) {
+  const match = str.match(/\(([A-Z]{3})\)/);
+  return match ? match[1] : fallback;
+}
+
+async function fetchRealFlights(originCode, destCode, departDateStr) {
+  const url = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departDateStr}&currency=usd&sorting=price&direct=false&limit=10&token=${TP_TOKEN}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API Error');
+    const json = await res.json();
+    if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+      return json.data.map((item, idx) => ({
+        id: 1000 + idx,
+        airline: item.airline || 'شركة طيران عالمية',
+        code: item.airline || 'FL',
+        from: `${originCode}`,
+        to: `${destCode}`,
+        departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
+        arriveTime: '—',
+        duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'مباشر/توقف',
+        durationMin: item.duration || 240,
+        stops: item.transfers || 0,
+        priceUSD: item.price,
+        badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
+        link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
+      }));
+    }
+  } catch (err) {
+    console.warn('Travelpayouts live fetch fallback:', err);
+  }
+  return null;
+}
+
+const searchFormEl = document.getElementById('flightSearchForm');
+if (searchFormEl) {
+  searchFormEl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const originVal = document.getElementById('originInput').value;
+    const destVal = document.getElementById('destInput').value;
+    const departVal = document.getElementById('departDate').value || '2027-01';
+    const originCode = extractIATA(originVal, 'ALG');
+    const destCode = extractIATA(destVal, 'DXB');
+
+    const summaryEl = document.getElementById('resultsSummary');
+    if (summaryEl) summaryEl.textContent = `جاري جلب أرخص الأسعار الحقيقية من ${originCode} إلى ${destCode}...`;
+
+    const realFlights = await fetchRealFlights(originCode, destCode, departVal.slice(0, 7));
+    if (realFlights && realFlights.length > 0) {
+      if (summaryEl) summaryEl.textContent = `تم العثور على ${realFlights.length} رحلة حقيقية من ${originCode} إلى ${destCode}`;
+      renderFlights(realFlights);
+    } else {
+      if (summaryEl) summaryEl.textContent = `عرض أفضل الرحلات المتاحة من ${originCode} إلى ${destCode}`;
+      renderFlights(getFilteredAndSortedFlights());
+    }
+    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+  });
+}
