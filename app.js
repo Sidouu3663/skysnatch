@@ -670,3 +670,150 @@ function initBackgroundSlideshow() {
 }
 
 initBackgroundSlideshow();
+
+// ==========================================
+// All World Countries Directory & Continents
+// ==========================================
+const allWorldCountries = [
+  // Arab World
+  { flag: '🇩🇿', name: 'الجزائر', hub: 'الجزائر (ALG)', priceUSD: 95, continent: 'arab' },
+  { flag: '🇦🇪', name: 'الإمارات', hub: 'دبي (DXB)', priceUSD: 245, continent: 'arab' },
+  { flag: '🇸🇦', name: 'السعودية', hub: 'الرياض (RUH)', priceUSD: 190, continent: 'arab' },
+  { flag: '🇪🇬', name: 'مصر', hub: 'القاهرة (CAI)', priceUSD: 155, continent: 'arab' },
+  { flag: '🇲🇦', name: 'المغرب', hub: 'الدار البيضاء (CMN)', priceUSD: 110, continent: 'arab' },
+  { flag: '🇹🇳', name: 'تونس', hub: 'تونس (TUN)', priceUSD: 85, continent: 'arab' },
+  { flag: '🇶🇦', name: 'قطر', hub: 'الدوحة (DOH)', priceUSD: 230, continent: 'arab' },
+  { flag: '🇰🇼', name: 'الكويت', hub: 'الكويت (KWI)', priceUSD: 215, continent: 'arab' },
+  { flag: '🇯🇴', name: 'الأردن', hub: 'عمّان (AMM)', priceUSD: 185, continent: 'arab' },
+  { flag: '🇴🇲', name: 'عُمان', hub: 'مسقط (MCT)', priceUSD: 260, continent: 'arab' },
+  { flag: '🇧🇭', name: 'البحرين', hub: 'المنامة (BAH)', priceUSD: 225, continent: 'arab' },
+  { flag: '🇱🇧', name: 'لبنان', hub: 'بيروت (BEY)', priceUSD: 195, continent: 'arab' },
+  // Europe
+  { flag: '🇫🇷', name: 'فرنسا', hub: 'باريس (CDG)', priceUSD: 118, continent: 'europe' },
+  { flag: '🇬🇧', name: 'بريطانيا', hub: 'لندن (LHR)', priceUSD: 210, continent: 'europe' },
+  { flag: '🇹🇷', name: 'تركيا', hub: 'إسطنبول (IST)', priceUSD: 135, continent: 'europe' },
+  { flag: '🇪🇸', name: 'إسبانيا', hub: 'مدريد (MAD)', priceUSD: 125, continent: 'europe' },
+  { flag: '🇮🇹', name: 'إيطاليا', hub: 'روما (FCO)', priceUSD: 130, continent: 'europe' },
+  { flag: '🇩🇪', name: 'ألمانيا', hub: 'فرانكفورت (FRA)', priceUSD: 145, continent: 'europe' },
+  { flag: '🇳🇱', name: 'هولندا', hub: 'أمستردام (AMS)', priceUSD: 160, continent: 'europe' },
+  { flag: '🇨🇭', name: 'سويسرا', hub: 'زيورخ (ZRH)', priceUSD: 175, continent: 'europe' },
+  { flag: '🇬🇷', name: 'اليونان', hub: 'أثينا (ATH)', priceUSD: 140, continent: 'europe' },
+  { flag: '🇵🇹', name: 'البرتغال', hub: 'لشبونة (LIS)', priceUSD: 155, continent: 'europe' },
+  { flag: '🇷🇺', name: 'روسيا', hub: 'موسكو (SVO)', priceUSD: 280, continent: 'europe' },
+  // Asia
+  { flag: '🇯🇵', name: 'اليابان', hub: 'طوكيو (HND)', priceUSD: 520, continent: 'asia' },
+  { flag: '🇸🇬', name: 'سنغافورة', hub: 'سنغافورة (SIN)', priceUSD: 460, continent: 'asia' },
+  { flag: '🇲🇾', name: 'ماليزيا', hub: 'كوالالمبور (KUL)', priceUSD: 410, continent: 'asia' },
+  { flag: '🇹🇭', name: 'تايلاند', hub: 'بانكوك (BKK)', priceUSD: 390, continent: 'asia' },
+  { flag: '🇨🇳', name: 'الصين', hub: 'بكين (PEK)', priceUSD: 480, continent: 'asia' },
+  { flag: '🇰🇷', name: 'كوريا الجنوبية', hub: 'سيول (ICN)', priceUSD: 510, continent: 'asia' },
+  { flag: '🇮🇳', name: 'الهند', hub: 'نيودلهي (DEL)', priceUSD: 320, continent: 'asia' },
+  { flag: '🇮🇩', name: 'إندونيسيا', hub: 'بالي (DPS)', priceUSD: 470, continent: 'asia' },
+  { flag: '🇲🇻', name: 'المالديف', hub: 'ماليه (MLE)', priceUSD: 490, continent: 'asia' },
+  // Americas
+  { flag: '🇺🇸', name: 'أمريكا', hub: 'نيويورك (JFK)', priceUSD: 465, continent: 'americas' },
+  { flag: '🇨🇦', name: 'كندا', hub: 'تورونتو (YYZ)', priceUSD: 485, continent: 'americas' },
+  { flag: '🇧🇷', name: 'البرازيل', hub: 'ساو باولو (GRU)', priceUSD: 590, continent: 'americas' },
+  { flag: '🇲🇽', name: 'المكسيك', hub: 'مكسيكو سيتي (MEX)', priceUSD: 540, continent: 'americas' },
+  { flag: '🇦🇷', name: 'الأرجنتين', hub: 'بوينس آيرس (EZE)', priceUSD: 620, continent: 'americas' },
+  // Africa
+  { flag: '🇿🇦', name: 'جنوب أفريقيا', hub: 'جوهانسبرغ (JNB)', priceUSD: 430, continent: 'africa' },
+  { flag: '🇳🇬', name: 'نيجيريا', hub: 'لاغوس (LOS)', priceUSD: 350, continent: 'africa' },
+  { flag: '🇰🇪', name: 'كينيا', hub: 'نيروبي (NBO)', priceUSD: 370, continent: 'africa' },
+  { flag: '🇸🇳', name: 'السنغال', hub: 'داكار (DSS)', priceUSD: 290, continent: 'africa' }
+];
+
+let currentContinent = 'all';
+
+renderCountries = function() {
+  const grid = document.getElementById('countriesGrid');
+  if (!grid) return;
+  const filtered = currentContinent === 'all'
+    ? allWorldCountries
+    : allWorldCountries.filter(c => c.continent === currentContinent);
+
+  grid.innerHTML = filtered.map(c => {
+    const img = countryPhotos[c.name] || 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80';
+    return `
+      <div class="country-card-3d" style="background-image: url('${img}')" onclick="quickSearch('الجزائر (ALG)', '${c.hub}')">
+        <div class="country-info">
+          <img class="country-thumb" src="${img}" alt="${c.name}" loading="lazy" />
+          <div>
+            <div class="country-name">${c.flag} ${c.name}</div>
+            <div class="country-hub">${c.hub}</div>
+          </div>
+        </div>
+        <div class="country-price">من ${formatPrice(c.priceUSD)}</div>
+      </div>
+    `;
+  }).join('');
+};
+
+document.querySelectorAll('#continentTabs .sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#continentTabs .sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentContinent = btn.dataset.continent;
+    renderCountries();
+  });
+});
+
+// Populate datalist with all world countries
+const airportsList = document.getElementById('airportsList');
+if (airportsList) {
+  airportsList.innerHTML = allWorldCountries.map(c => `<option value="${c.hub} - ${c.name}"></option>`).join('');
+}
+
+renderCountries();
+
+// ==========================================
+// Smooth Multi-Language Switcher (AR / EN / FR)
+// ==========================================
+const i18n = {
+  ar: {
+    dir: 'rtl',
+    countriesTitle: 'جميع دول العالم والوجهات',
+    countriesSub: 'اختر القارة أو اضغط على أي دولة لعرض أرخص الرحلات المتجهة إليها فوراً',
+    welcomeTitle: 'سافر حول العالم <span class="highlight-text">بأرخص مما تتخيل</span>',
+    heroTitle: 'اكتشف أرخص تذاكر الطيران <span class="highlight-text">في كل أنحاء العالم</span>',
+    searchBtn: 'ابحث عن أرخص سعر'
+  },
+  en: {
+    dir: 'ltr',
+    countriesTitle: 'All World Countries & Destinations',
+    countriesSub: 'Select a continent or click any country to instantly view the cheapest flights',
+    welcomeTitle: 'Travel the World <span class="highlight-text">For Less Than You Imagine</span>',
+    heroTitle: 'Discover the Cheapest Flights <span class="highlight-text">Across the Entire World</span>',
+    searchBtn: 'Find Cheapest Price'
+  },
+  fr: {
+    dir: 'ltr',
+    countriesTitle: 'Tous les Pays et Destinations du Monde',
+    countriesSub: 'Choisissez un continent ou cliquez sur un pays pour voir les vols les moins chers',
+    welcomeTitle: 'Voyagez dans le Monde <span class="highlight-text">Moins Cher Que Prévu</span>',
+    heroTitle: 'Découvrez les Billets les Moins Chers <span class="highlight-text">Partout dans le Monde</span>',
+    searchBtn: 'Trouver le Meilleur Prix'
+  }
+};
+
+const langSelect = document.getElementById('langSelect');
+if (langSelect) {
+  langSelect.addEventListener('change', (e) => {
+    const lang = e.target.value;
+    const t = i18n[lang] || i18n.ar;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+
+    const cTitle = document.querySelector('[data-i18n="countriesTitle"]');
+    const cSub = document.querySelector('[data-i18n="countriesSub"]');
+    const wTitle = document.querySelector('.welcome-title');
+    const hTitle = document.querySelector('.hero-title');
+    const sBtn = document.querySelector('.search-form-grid .search-submit-btn span');
+
+    if (cTitle) cTitle.textContent = t.countriesTitle;
+    if (cSub) cSub.textContent = t.countriesSub;
+    if (wTitle) wTitle.innerHTML = t.welcomeTitle;
+    if (hTitle) hTitle.innerHTML = t.heroTitle;
+    if (sBtn) sBtn.textContent = t.searchBtn;
+  });
+}

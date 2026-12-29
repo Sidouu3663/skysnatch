@@ -1462,3 +1462,73 @@ body {
   background: radial-gradient(circle at 50% 25%, rgba(7, 13, 25, 0.55) 0%, rgba(7, 13, 25, 0.92) 80%);
   pointer-events: none;
 }
+
+/* ==========================================
+   Brighter Background & Refined Typography
+   ========================================== */
+.bg-slide.active {
+  opacity: 0.62;
+  filter: brightness(1.12) contrast(1.04);
+}
+
+.bg-overlay {
+  background: radial-gradient(circle at 50% 25%, rgba(7, 13, 25, 0.36) 0%, rgba(7, 13, 25, 0.82) 82%);
+}
+
+.welcome-title,
+.hero-title {
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.section-title {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.section-subtitle {
+  font-size: 0.96rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.lang-selector i {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-sky);
+}
+
+.lang-selector select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-selector select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.continent-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}

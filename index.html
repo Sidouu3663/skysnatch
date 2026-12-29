@@ -58,6 +58,14 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-selector">
+          <i data-lucide="languages"></i>
+          <select id="langSelect" aria-label="Language">
+            <option value="ar" selected>العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
         <div class="currency-selector">
           <i data-lucide="coins"></i>
           <select id="currencySelect" aria-label="اختر العملة">
@@ -311,8 +319,16 @@
   <section class="countries-section" id="countries-section">
     <div class="section-header">
       <div>
-        <h2 class="section-title">أشهر الدول والوجهات العالمية</h2>
-        <p class="section-subtitle">اضغط على أي دولة لعرض أرخص الرحلات المتجهة إليها فوراً</p>
+        <h2 class="section-title" data-i18n="countriesTitle">جميع دول العالم والوجهات</h2>
+        <p class="section-subtitle" data-i18n="countriesSub">اختر القارة أو اضغط على أي دولة لعرض أرخص الرحلات المتجهة إليها فوراً</p>
+      </div>
+      <div class="continent-tabs" id="continentTabs">
+        <button class="sort-btn active" data-continent="all">الكل</button>
+        <button class="sort-btn" data-continent="arab">العالم العربي</button>
+        <button class="sort-btn" data-continent="europe">أوروبا</button>
+        <button class="sort-btn" data-continent="asia">آسيا</button>
+        <button class="sort-btn" data-continent="americas">الأمريكتان</button>
+        <button class="sort-btn" data-continent="africa">أفريقيا</button>
       </div>
     </div>
     <div class="countries-grid" id="countriesGrid">
