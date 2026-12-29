@@ -428,3 +428,110 @@ document.getElementById('langSelect')?.addEventListener('change', (e) => {
 
 // Initial empty state message
 renderFlights([]);
+
+// ==========================================
+// Country -> International Airports Sub-Select
+// ==========================================
+const uniqueCountries = [...new Map(worldAirports.map(a => [a.country, { country: a.country, flag: a.flag }])).values()];
+
+function populateAirportsForCountry(countryName, selectId) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  const airports = worldAirports.filter(a => a.country === countryName);
+  if (!airports.length) {
+    select.innerHTML = `<option value="ALG">اختر المطار الدولي</option>`;
+    return;
+  }
+  select.innerHTML = airports.map(a => `<option value="${a.code}">${a.name} (${a.code})</option>`).join('');
+}
+
+function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
+  const input = document.getElementById(inputId);
+  const arrow = document.getElementById(arrowId);
+  const menu = document.getElementById(menuId);
+  if (!input || !arrow || !menu) return;
+
+  function renderCountriesMenu(filterText = '') {
+    const q = filterText.trim().toLowerCase();
+    const list = q
+      ? uniqueCountries.filter(c => c.country.toLowerCase().includes(q))
+      : uniqueCountries;
+
+    if (!list.length) {
+      menu.innerHTML = `<div class="dropdown-item" style="color:var(--text-secondary);">لا توجد دولة مطابقة</div>`;
+      return;
+    }
+
+    menu.innerHTML = list.map(c => `
+      <div class="dropdown-item" data-country="${c.country}">
+        <span>${c.flag} ${c.country}</span>
+        <span class="dropdown-item-sub">مطارات دولية</span>
+      </div>
+    `).join('');
+
+    menu.querySelectorAll('.dropdown-item[data-country]').forEach(item => {
+      item.addEventListener('click', () => {
+        const chosen = item.dataset.country;
+        input.value = chosen;
+        populateAirportsForCountry(chosen, airportSelectId);
+        menu.classList.remove('open');
+        arrow.classList.remove('open');
+      });
+    });
+  }
+
+  arrow.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = menu.classList.contains('open');
+    document.querySelectorAll('.country-dropdown-menu').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.dropdown-arrow-btn').forEach(a => a.classList.remove('open'));
+    if (!isOpen) {
+      renderCountriesMenu('');
+      menu.classList.add('open');
+      arrow.classList.add('open');
+    }
+  });
+
+  input.addEventListener('focus', () => {
+    renderCountriesMenu('');
+    menu.classList.add('open');
+    arrow.classList.add('open');
+  });
+
+  input.addEventListener('input', () => {
+    renderCountriesMenu(input.value);
+    menu.classList.add('open');
+  });
+}
+
+setupCountryOnlyDropdown('originInput', 'originArrow', 'originDropdown', 'originAirportSelect');
+setupCountryOnlyDropdown('destInput', 'destArrow', 'destDropdown', 'destAirportSelect');
+
+// Initialize default airports for Algeria and France
+populateAirportsForCountry('الجزائر', 'originAirportSelect');
+populateAirportsForCountry('فرنسا', 'destAirportSelect');
+
+// Override search submit to use the selected international airport codes
+document.getElementById('flightSearchForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const originCode = document.getElementById('originAirportSelect')?.value || 'ALG';
+  const destCode = document.getElementById('destAirportSelect')?.value || 'CDG';
+  const departDate = document.getElementById('departDate')?.value || '2027-01-10';
+
+  const summary = document.getElementById('resultsSummary');
+  if (summary) summary.textContent = `جاري البحث المباشر (${originCode} ✈ ${destCode})...`;
+
+  const [tpResults, dfResults] = await Promise.all([
+    fetchTravelpayouts(originCode, destCode, departDate.slice(0, 7)),
+    fetchDuffel(originCode, destCode, departDate)
+  ]);
+
+  lastFetchedFlights = [...tpResults, ...dfResults];
+  if (summary) {
+    summary.textContent = lastFetchedFlights.length
+      ? `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية (${originCode} ✈ ${destCode})`
+      : `لم تتوفر رحلات مباشرة لهذا التاريخ، جرب تاريخاً أو مطاراً آخر.`;
+  }
+  renderFlights(lastFetchedFlights);
+  document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth' });
+});

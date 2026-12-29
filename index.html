@@ -214,14 +214,18 @@
 
       <form id="flightSearchForm" class="search-form-grid">
         <div class="input-group custom-select-wrap">
-          <label for="originInput"><i data-lucide="plane-takeoff"></i> من (المغادرة)</label>
+          <label for="originInput"><i data-lucide="plane-takeoff"></i> من (دولة المغادرة)</label>
           <div class="select-input-box">
-            <input type="text" id="originInput" value="الجزائر (ALG) - الجزائر" placeholder="اختر دولة المغادرة..." autocomplete="off" required />
+            <input type="text" id="originInput" value="الجزائر" placeholder="اختر دولة المغادرة..." autocomplete="off" required />
             <button type="button" class="dropdown-arrow-btn" id="originArrow" aria-label="عرض جميع الدول">
               <i data-lucide="chevron-down"></i>
             </button>
           </div>
           <div class="country-dropdown-menu" id="originDropdown"></div>
+          <div class="airport-subselect">
+            <i data-lucide="map-pin"></i>
+            <select id="originAirportSelect" aria-label="مطار المغادرة الدولي"></select>
+          </div>
         </div>
 
         <button type="button" class="swap-btn" id="swapAirports" title="تبديل الوجهتين">
@@ -229,14 +233,18 @@
         </button>
 
         <div class="input-group custom-select-wrap">
-          <label for="destInput"><i data-lucide="plane-landing"></i> إلى (الوجهة)</label>
+          <label for="destInput"><i data-lucide="plane-landing"></i> إلى (دولة الوجهة)</label>
           <div class="select-input-box">
-            <input type="text" id="destInput" value="دبي (DXB) - الإمارات" placeholder="اختر دولة الوجهة..." autocomplete="off" required />
+            <input type="text" id="destInput" value="فرنسا" placeholder="اختر دولة الوجهة..." autocomplete="off" required />
             <button type="button" class="dropdown-arrow-btn" id="destArrow" aria-label="عرض جميع الدول">
               <i data-lucide="chevron-down"></i>
             </button>
           </div>
           <div class="country-dropdown-menu" id="destDropdown"></div>
+          <div class="airport-subselect">
+            <i data-lucide="map-pin"></i>
+            <select id="destAirportSelect" aria-label="مطار الوجهة الدولي"></select>
+          </div>
         </div>
 
         <div class="input-group">
