@@ -738,17 +738,80 @@ function applyLanguage(lang) {
   }[lang] || {};
 
   if (extra.welcomeTitle) {
+    const rest = {
+      ar: {
+        docTitle: 'SkySnatch — أرخص تذاكر الطيران في العالم',
+        globeLabel: 'مسارات جوية نشطة الآن',
+        routeLabel: 'الجزائر ✈ دبي — $245',
+        radarBadge: 'بث مباشر لأخطاء التسعير',
+        originPh: 'اختر دولة المغادرة...',
+        destPh: 'اختر دولة الوجهة...',
+        toast: 'تم تفعيل تنبيه الأسعار بنجاح!',
+        footer: 'تطوير وإدارة: <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — جميع الحقوق محفوظة © 2026'
+      },
+      en: {
+        docTitle: 'SkySnatch — Cheapest Flights Worldwide',
+        globeLabel: 'Active flight routes now',
+        routeLabel: 'Algiers ✈ Dubai — $245',
+        radarBadge: 'Live Error Fares Feed',
+        originPh: 'Select departure country...',
+        destPh: 'Select destination country...',
+        toast: 'Price alert enabled successfully!',
+        footer: 'Developed by <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — All Rights Reserved © 2026'
+      },
+      fr: {
+        docTitle: 'SkySnatch — Vols les moins chers du monde',
+        globeLabel: 'Itinéraires aériens actifs',
+        routeLabel: 'Alger ✈ Dubaï — 245 $',
+        radarBadge: 'Flux en direct des erreurs de prix',
+        originPh: 'Choisir le pays de départ...',
+        destPh: 'Choisir le pays de destination...',
+        toast: 'Alerte de prix activée avec succès !',
+        footer: 'Développé par <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — Tous droits réservés © 2026'
+      },
+      es: {
+        docTitle: 'SkySnatch — Vuelos más baratos del mundo',
+        globeLabel: 'Rutas aéreas activas ahora',
+        routeLabel: 'Argel ✈ Dubái — $245',
+        radarBadge: 'Alertas en vivo de tarifas de error',
+        originPh: 'Selecciona país de salida...',
+        destPh: 'Selecciona país de destino...',
+        toast: '¡Alerta de precios activada!',
+        footer: 'Desarrollado por <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — Todos los derechos reservados © 2026'
+      },
+      de: {
+        docTitle: 'SkySnatch — Günstigste Flüge weltweit',
+        globeLabel: 'Aktive Flugrouten jetzt',
+        routeLabel: 'Algier ✈ Dubai — 245 $',
+        radarBadge: 'Live-Feed für Error Fares',
+        originPh: 'Abflugland wählen...',
+        destPh: 'Zielland wählen...',
+        toast: 'Preisalarm erfolgreich aktiviert!',
+        footer: 'Entwickelt von <strong>SKYSIDOU</strong> (<a href="mailto:sidoumellouk8@gmail.com" style="color: var(--accent-sky); text-decoration: none;">sidoumellouk8@gmail.com</a>) — Alle Rechte vorbehalten © 2026'
+      }
+    }[lang] || {};
+
+    if (rest.docTitle) document.title = rest.docTitle;
     setHTML('.welcome-title', extra.welcomeTitle);
     setHTML('.welcome-desc', extra.welcomeDesc);
     setHTML('.hero-title', extra.heroTitle);
     setText('.hero-subtitle', extra.heroSub);
     document.querySelectorAll('.stat-label').forEach((el, i) => { if (extra.stats[i]) el.textContent = extra.stats[i]; });
     document.querySelectorAll('#cabinClass option').forEach((el, i) => { if (extra.cabins[i]) el.textContent = extra.cabins[i]; });
+    setText('.globe-overlay-card span', rest.globeLabel);
+    setText('#activeRouteLabel', rest.routeLabel);
+    setHTML('.radar-badge', `<i data-lucide="radio"></i> ${rest.radarBadge}`);
     setText('#deals-section .section-title', extra.dealsTitle);
     setText('#deals-section .section-subtitle', extra.dealsSub);
     setText('#radar-section .section-title', extra.radarTitle);
     setText('#radar-section .section-subtitle', extra.radarSub);
     document.querySelectorAll('.legal-link-btn').forEach((el, i) => { if (extra.legal[i]) el.textContent = extra.legal[i]; });
+    setHTML('.footer p', rest.footer);
+    setText('#toastMessage', rest.toast);
+    const oEl = document.getElementById('originInput');
+    const dEl = document.getElementById('destInput');
+    if (oEl && rest.originPh) oEl.placeholder = rest.originPh;
+    if (dEl && rest.destPh) dEl.placeholder = rest.destPh;
     if (!lastFetchedFlights.length) setText('#resultsSummary', extra.summaryDefault);
   }
 
@@ -756,11 +819,11 @@ function applyLanguage(lang) {
   setText('.trip-tab[data-type="oneway"] span', t.tabOne);
   setText('.trip-tab[data-type="anywhere"] span', t.tabAny);
 
-  setText('label[for="originInput"]', t.fromLabel);
-  setText('label[for="destInput"]', t.toLabel);
-  setText('label[for="departDate"]', t.departLabel);
-  setText('label[for="returnDate"]', t.returnLabel);
-  setText('label[for="passengerCount"]', t.passengersLabel);
+  setHTML('label[for="originInput"]', `<i data-lucide="plane-takeoff"></i> ${t.fromLabel}`);
+  setHTML('label[for="destInput"]', `<i data-lucide="plane-landing"></i> ${t.toLabel}`);
+  setHTML('label[for="departDate"]', `<i data-lucide="calendar"></i> ${t.departLabel}`);
+  setHTML('label[for="returnDate"]', `<i data-lucide="calendar-check"></i> ${t.returnLabel}`);
+  setHTML('label[for="passengerCount"]', `<i data-lucide="users"></i> ${t.passengersLabel}`);
   setText('.search-form-grid .search-submit-btn span', t.searchBtn);
   setText('#resultsSection .section-title', t.resultsTitle);
 
