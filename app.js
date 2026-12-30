@@ -236,11 +236,31 @@ async function fetchDuffel(originCode, destCode, departDate) {
   return [];
 }
 
-function renderFlights(list) {
+function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
   const container = document.getElementById('flightsContainer');
   if (!container) return;
   if (!list.length) {
-    container.innerHTML = `<div class="flight-card-3d"><p>اختر مطار المغادرة والوجهة واضغط "ابحث عن أرخص سعر" لجلب الأسعار الحقيقية من Travelpayouts و Duffel.</p></div>`;
+    const isInitial = !lastFetchedFlights._searched;
+    if (isInitial) {
+      container.innerHTML = `<div class="flight-card-3d"><p>اختر دولة ومطار المغادرة والوجهة، ثم اضغط <strong>"ابحث عن أرخص سعر"</strong>.</p></div>`;
+      return;
+    }
+    const routeText = lastDest ? `${lastOrigin} ✈ ${lastDest}` : `من ${lastOrigin} إلى أرخص وجهة في العالم`;
+    const aviasalesUrl = lastDest
+      ? `https://www.aviasales.com/search/${lastOrigin}${lastDest}1?marker=${TP_MARKER}`
+      : `https://www.aviasales.com/?marker=${TP_MARKER}`;
+    container.innerHTML = `
+      <div class="flight-card-3d" style="display:grid;gap:0.9rem;text-align:center;justify-items:center;padding:1.75rem;">
+        <div style="font-size:1.05rem;font-weight:800;color:var(--text-primary);">عرض الأسعار الحقيقية المباشرة (${routeText})</div>
+        <p style="color:var(--text-secondary);max-width:520px;margin:0;line-height:1.6;">
+          المتصفح حظر جلب البيانات المباشر من Travelpayouts بسبب قيود CORS. يمكنك عرض جميع الرحلات الحقيقية الآن بضغطة واحدة عبر الشريك المعتمد (مع تسجيل عمولة SkySnatch تلقائياً).
+        </p>
+        <a href="${aviasalesUrl}" target="_blank" rel="noopener" class="book-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
+          <i data-lucide="external-link"></i>
+          <span>اعرض أرخص الرحلات الحقيقية الآن</span>
+        </a>
+      </div>`;
+    lucide.createIcons();
     return;
   }
 
@@ -579,13 +599,14 @@ document.getElementById('flightSearchForm')?.addEventListener('submit', async (e
       ]);
 
   lastFetchedFlights = [...tpResults, ...dfResults];
+  lastFetchedFlights._searched = true;
   if (summary) {
     summary.textContent = lastFetchedFlights.length
       ? (currentTripType === 'anywhere'
           ? `تم العثور على ${lastFetchedFlights.length} وجهة رخيصة انطلاقاً من ${originCode}`
           : `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية (${originCode} ✈ ${destCode})`)
-      : `لم تتوفر رحلات مباشرة لهذا التاريخ، جرب تاريخاً أو مطاراً آخر.`;
+      : `جاهز لعرض أرخص الأسعار الحقيقية (${originCode}${destCode ? ` ✈ ${destCode}` : ' ✈ كل العالم'}).`;
   }
-  renderFlights(lastFetchedFlights);
+  renderFlights(lastFetchedFlights, originCode, destCode);
   document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth' });
 });
