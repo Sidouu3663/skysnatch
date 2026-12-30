@@ -218,6 +218,16 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
 
 const CF_WORKER_URL = 'https://skysnatch-api.jackmilo039.workers.dev';
 
+function computeArrivalTime(departureAt, durationMin) {
+  if (!departureAt || !durationMin) return '—';
+  const dt = new Date(departureAt);
+  if (Number.isNaN(dt.getTime())) return '—';
+  const arr = new Date(dt.getTime() + durationMin * 60000);
+  const hh = String(arr.getHours()).padStart(2, '0');
+  const mm = String(arr.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
 async function fetchTravelpayouts(originCode, destCode, departMonth) {
   const limit = destCode ? 10 : 15;
   const queryConfigs = [
@@ -231,22 +241,25 @@ async function fetchTravelpayouts(originCode, destCode, departMonth) {
       if (!res.ok) continue;
       const json = await res.json();
       if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-        return json.data.map((item, idx) => ({
-          id: `tp-${idx}`,
-          source: 'Travelpayouts',
-          airline: item.airline || 'طيران دولي',
-          code: item.airline || 'TP',
-          from: item.origin || originCode,
-          to: item.destination || destCode || '—',
-          departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
-          arriveTime: '—',
-          duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
-          durationMin: item.duration || 240,
-          stops: item.transfers || 0,
-          priceUSD: item.price,
-          badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
-          link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
-        }));
+        return json.data.map((item, idx) => {
+          const durMin = item.duration_to || item.duration || 0;
+          return {
+            id: `tp-${idx}`,
+            source: 'Travelpayouts',
+            airline: item.airline || 'طيران دولي',
+            code: item.airline || 'TP',
+            from: item.origin || originCode,
+            to: item.destination || destCode || '—',
+            departTime: item.departure_at ? item.departure_at.slice(11, 16) : '—',
+            arriveTime: computeArrivalTime(item.departure_at, durMin),
+            duration: durMin ? `${Math.floor(durMin / 60)}س ${durMin % 60}د` : 'رحلة دولية',
+            durationMin: durMin || 240,
+            stops: item.transfers || 0,
+            priceUSD: item.price,
+            badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
+            link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
+          };
+        });
       }
     } catch (e) {
       console.warn('Cloudflare Worker fetch attempt:', e.message);
@@ -279,6 +292,7 @@ async function fetchDuffel(originCode, destCode, departDate) {
     return offers.slice(0, 6).map((offer, idx) => {
       const slice = offer.slices?.[0];
       const seg = slice?.segments?.[0];
+      const lastSeg = slice?.segments?.[slice.segments.length - 1] || seg;
       return {
         id: `df-${idx}`,
         source: 'Duffel',
@@ -286,8 +300,8 @@ async function fetchDuffel(originCode, destCode, departDate) {
         code: offer.owner?.iata_code || 'DF',
         from: originCode,
         to: destCode,
-        departTime: seg?.departing_at ? seg.departing_at.slice(11, 16) : '10:00',
-        arriveTime: seg?.arriving_at ? seg.arriving_at.slice(11, 16) : '14:00',
+        departTime: seg?.departing_at ? seg.departing_at.slice(11, 16) : '—',
+        arriveTime: lastSeg?.arriving_at ? lastSeg.arriving_at.slice(11, 16) : '—',
         duration: slice?.duration ? slice.duration.replace('PT', '').toLowerCase() : 'مباشر',
         durationMin: 240,
         stops: (slice?.segments?.length || 1) - 1,
