@@ -83,46 +83,64 @@ const worldAirports = [
 // ==========================================
 // Live APIs: Travelpayouts + Duffel
 // ==========================================
+async function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
 async function fetchTravelpayouts(originCode, destCode, departMonth) {
-  const apiUrl = `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departMonth}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`;
-  const urlsToTry = [
-    apiUrl,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`
+  const queries = [
+    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departMonth}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`,
+    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`
   ];
 
-  for (const url of urlsToTry) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const json = await res.json();
-      if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-        return json.data.map((item, idx) => ({
-          id: `tp-${idx}`,
-          source: 'Travelpayouts',
-          airline: item.airline || 'طيران دولي',
-          code: item.airline || 'TP',
-          from: originCode,
-          to: destCode,
-          departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
-          arriveTime: '—',
-          duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
-          durationMin: item.duration || 240,
-          stops: item.transfers || 0,
-          priceUSD: item.price,
-          badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
-          link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
-        }));
+  for (const apiUrl of queries) {
+    const proxyUrls = [
+      `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}`,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`,
+      apiUrl
+    ];
+
+    for (const url of proxyUrls) {
+      try {
+        const res = await fetchWithTimeout(url, {}, 7000);
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          return json.data.map((item, idx) => ({
+            id: `tp-${idx}`,
+            source: 'Travelpayouts',
+            airline: item.airline || 'طيران دولي',
+            code: item.airline || 'TP',
+            from: originCode,
+            to: destCode,
+            departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
+            arriveTime: '—',
+            duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
+            durationMin: item.duration || 240,
+            stops: item.transfers || 0,
+            priceUSD: item.price,
+            badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
+            link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
+          }));
+        }
+      } catch (e) {
+        console.warn('Travelpayouts fetch attempt:', e.message);
       }
-    } catch (e) {
-      console.warn('Travelpayouts fetch attempt:', e.message);
     }
   }
   return [];
 }
 
 async function fetchDuffel(originCode, destCode, departDate) {
+  if (!DUFFEL_TOKEN) return [];
   try {
-    const res = await fetch('https://api.duffel.com/air/offer_requests?return_offers=true', {
+    const res = await fetchWithTimeout('https://api.duffel.com/air/offer_requests?return_offers=true', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${DUFFEL_TOKEN}`,
@@ -136,7 +154,7 @@ async function fetchDuffel(originCode, destCode, departDate) {
           cabin_class: document.getElementById('cabinClass')?.value || 'economy'
         }
       })
-    });
+    }, 8000);
     if (!res.ok) return [];
     const json = await res.json();
     const offers = json?.data?.offers || [];
@@ -230,80 +248,6 @@ function renderFlights(list) {
 }
 
 // ==========================================
-// International Airport Dropdowns
-// ==========================================
-function setupAirportDropdown(inputId, arrowId, menuId) {
-  const input = document.getElementById(inputId);
-  const arrow = document.getElementById(arrowId);
-  const menu = document.getElementById(menuId);
-  if (!input || !arrow || !menu) return;
-
-  function renderMenu(filterText = '') {
-    const q = filterText.trim().toLowerCase();
-    const list = q
-      ? worldAirports.filter(a =>
-          a.country.toLowerCase().includes(q) ||
-          a.name.toLowerCase().includes(q) ||
-          a.code.toLowerCase().includes(q)
-        )
-      : worldAirports;
-
-    if (!list.length) {
-      menu.innerHTML = `<div class="dropdown-item" style="color:var(--text-secondary);">لا يوجد مطار مطابق</div>`;
-      return;
-    }
-
-    menu.innerHTML = list.map(a => `
-      <div class="dropdown-item" data-value="${a.country} (${a.code}) - ${a.name}">
-        <span>${a.flag} ${a.name}</span>
-        <span class="dropdown-item-sub">${a.code}</span>
-      </div>
-    `).join('');
-
-    menu.querySelectorAll('.dropdown-item[data-value]').forEach(item => {
-      item.addEventListener('click', () => {
-        input.value = item.dataset.value;
-        menu.classList.remove('open');
-        arrow.classList.remove('open');
-      });
-    });
-  }
-
-  arrow.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = menu.classList.contains('open');
-    document.querySelectorAll('.country-dropdown-menu').forEach(m => m.classList.remove('open'));
-    document.querySelectorAll('.dropdown-arrow-btn').forEach(a => a.classList.remove('open'));
-    if (!isOpen) {
-      renderMenu('');
-      menu.classList.add('open');
-      arrow.classList.add('open');
-    }
-  });
-
-  input.addEventListener('focus', () => {
-    renderMenu('');
-    menu.classList.add('open');
-    arrow.classList.add('open');
-  });
-
-  input.addEventListener('input', () => {
-    renderMenu(input.value);
-    menu.classList.add('open');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest(`#${menuId}`) && e.target !== input && e.target !== arrow) {
-      menu.classList.remove('open');
-      arrow.classList.remove('open');
-    }
-  });
-}
-
-setupAirportDropdown('originInput', 'originArrow', 'originDropdown');
-setupAirportDropdown('destInput', 'destArrow', 'destDropdown');
-
-// ==========================================
 // Search Form & Controls
 // ==========================================
 const today = new Date();
@@ -314,34 +258,12 @@ twoWeeks.setDate(today.getDate() + 14);
 if (document.getElementById('departDate')) document.getElementById('departDate').valueAsDate = nextWeek;
 if (document.getElementById('returnDate')) document.getElementById('returnDate').valueAsDate = twoWeeks;
 
-document.getElementById('flightSearchForm')?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const originCode = extractIATA(document.getElementById('originInput').value, 'ALG');
-  const destCode = extractIATA(document.getElementById('destInput').value, 'CDG');
-  const departDate = document.getElementById('departDate').value || '2027-01-10';
-
-  const summary = document.getElementById('resultsSummary');
-  if (summary) summary.textContent = `جاري البحث المباشر في Travelpayouts و Duffel (${originCode} ✈ ${destCode})...`;
-
-  const [tpResults, dfResults] = await Promise.all([
-    fetchTravelpayouts(originCode, destCode, departDate.slice(0, 7)),
-    fetchDuffel(originCode, destCode, departDate)
-  ]);
-
-  lastFetchedFlights = [...tpResults, ...dfResults];
-  if (summary) {
-    summary.textContent = lastFetchedFlights.length
-      ? `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية من ${originCode} إلى ${destCode}`
-      : `لم تتوفر رحلات مباشرة لهذا التاريخ، جرب تاريخاً أو مطاراً آخر.`;
-  }
-  renderFlights(lastFetchedFlights);
-  document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth' });
-});
-
 document.getElementById('swapAirports')?.addEventListener('click', () => {
   const o = document.getElementById('originInput');
   const d = document.getElementById('destInput');
   [o.value, d.value] = [d.value, o.value];
+  populateAirportsForCountry(o.value, 'originAirportSelect');
+  populateAirportsForCountry(d.value, 'destAirportSelect');
 });
 
 document.getElementById('currencySelect')?.addEventListener('change', (e) => {
