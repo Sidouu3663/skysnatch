@@ -154,14 +154,13 @@ async function fetchTravelpayouts(originCode, destCode, departMonth) {
 
   for (const apiUrl of queries) {
     const proxyUrls = [
-      `https://corsproxy.io/?url=${encodeURIComponent(apiUrl)}`,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`,
-      apiUrl
+      apiUrl,
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`
     ];
 
     for (const url of proxyUrls) {
       try {
-        const res = await fetchWithTimeout(url, {}, 7000);
+        const res = await fetchWithTimeout(url, {}, 4500);
         if (!res.ok) continue;
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
