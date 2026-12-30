@@ -575,32 +575,19 @@
               </button>
             </div>
 
-            <div class="card-details-box" id="methodFieldsBox">
-              <div class="form-row">
-                <div class="field-group">
-                  <label for="cardHolder"><i data-lucide="user"></i> اسم حامل البطاقة</label>
-                  <input type="text" id="cardHolder" placeholder="AHMED BENALI" />
-                </div>
-                <div class="field-group">
-                  <label for="cardNumber"><i data-lucide="credit-card"></i> رقم البطاقة</label>
-                  <input type="text" id="cardNumber" class="mono-input" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" />
-                </div>
-              </div>
-              <div class="form-row" style="margin-bottom:0;">
-                <div class="field-group">
-                  <label for="cardExpiry"><i data-lucide="calendar"></i> تاريخ الانتهاء (MM/YY)</label>
-                  <input type="text" id="cardExpiry" class="mono-input" maxlength="5" placeholder="08/29" />
-                </div>
-                <div class="field-group">
-                  <label for="cardCvc"><i data-lucide="lock"></i> رمز الأمان (CVV)</label>
-                  <input type="text" id="cardCvc" class="mono-input" inputmode="numeric" maxlength="4" placeholder="123" />
+            <div class="card-details-box" id="methodFieldsBox" style="border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08);">
+              <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                <i data-lucide="shield-check" style="color:#34d399;flex-shrink:0;margin-top:2px;"></i>
+                <div style="font-size:0.88rem;line-height:1.65;color:#e2e8f0;">
+                  <strong style="color:#34d399;display:block;margin-bottom:0.2rem;">حماية بياناتك البنكية 100%</strong>
+                  لا يطلب <strong>SkySnatch</strong> إدخال رقم بطاقتك البنكية أو رمز CVV هنا. بعد تأكيد بيانات المسافر، سيتم توجيهك مباشرة إلى <strong>شركة الطيران الرسمية أو الشريك المعتمد</strong> لإتمام الدفع بأمان تام.
                 </div>
               </div>
             </div>
 
             <button type="submit" class="pay-submit-btn" id="payNowBtn">
-              <i data-lucide="lock"></i>
-              <span id="payBtnText">إتمام الدفع الآن</span>
+              <i data-lucide="shield-check"></i>
+              <span id="payBtnText">تأكيد والمتابعة للحجز الآمن</span>
             </button>
           </div>
         </form>
@@ -652,8 +639,8 @@
               <strong id="aircraftType">Airbus A320neo</strong>
             </div>
             <div class="aircraft-row">
-              <span>قائد الطائرة (الكابتن):</span>
-              <strong id="captainName">الكابتن كريم بن علي</strong>
+              <span>حالة المزود:</span>
+              <strong style="color:#34d399;">شريك معتمد وموثوق ✓</strong>
             </div>
           </div>
         </div>
