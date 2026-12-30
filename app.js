@@ -144,46 +144,40 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
   }
 }
 
+const CF_WORKER_URL = 'https://skysnatch-api.jackmilo039.workers.dev';
+
 async function fetchTravelpayouts(originCode, destCode, departMonth) {
-  const destParam = destCode ? `&destination=${destCode}` : '';
   const limit = destCode ? 10 : 15;
-  const queries = [
-    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}${destParam}&departure_at=${departMonth}&currency=usd&sorting=price&limit=${limit}&token=${TP_TOKEN}`,
-    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}${destParam}&currency=usd&sorting=price&limit=${limit}&token=${TP_TOKEN}`
+  const queryConfigs = [
+    new URLSearchParams({ origin: originCode, limit: String(limit), ...(destCode ? { destination: destCode } : {}), ...(departMonth ? { depart: departMonth } : {}) }),
+    new URLSearchParams({ origin: originCode, limit: String(limit), ...(destCode ? { destination: destCode } : {}) })
   ];
 
-  for (const apiUrl of queries) {
-    const proxyUrls = [
-      apiUrl,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(apiUrl)}`
-    ];
-
-    for (const url of proxyUrls) {
-      try {
-        const res = await fetchWithTimeout(url, {}, 4500);
-        if (!res.ok) continue;
-        const json = await res.json();
-        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          return json.data.map((item, idx) => ({
-            id: `tp-${idx}`,
-            source: 'Travelpayouts',
-            airline: item.airline || 'طيران دولي',
-            code: item.airline || 'TP',
-            from: item.origin || originCode,
-            to: item.destination || destCode || '—',
-            departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
-            arriveTime: '—',
-            duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
-            durationMin: item.duration || 240,
-            stops: item.transfers || 0,
-            priceUSD: item.price,
-            badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
-            link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
-          }));
-        }
-      } catch (e) {
-        console.warn('Travelpayouts fetch attempt:', e.message);
+  for (const params of queryConfigs) {
+    try {
+      const res = await fetchWithTimeout(`${CF_WORKER_URL}/?${params.toString()}`, {}, 8000);
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+        return json.data.map((item, idx) => ({
+          id: `tp-${idx}`,
+          source: 'Travelpayouts',
+          airline: item.airline || 'طيران دولي',
+          code: item.airline || 'TP',
+          from: item.origin || originCode,
+          to: item.destination || destCode || '—',
+          departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
+          arriveTime: '—',
+          duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
+          durationMin: item.duration || 240,
+          stops: item.transfers || 0,
+          priceUSD: item.price,
+          badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
+          link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
+        }));
       }
+    } catch (e) {
+      console.warn('Cloudflare Worker fetch attempt:', e.message);
     }
   }
   return [];
