@@ -315,7 +315,31 @@ const extraAirports = {
   MIR: { flag: '🇹🇳', label: 'المنستير - تونس' },
   TNG: { flag: '🇲🇦', label: 'طنجة - المغرب' },
   AGA: { flag: '🇲🇦', label: 'أكادير - المغرب' },
-  FEZ: { flag: '🇲🇦', label: 'فاس - المغرب' }
+  FEZ: { flag: '🇲🇦', label: 'فاس - المغرب' },
+  // Global City IATA codes returned by Travelpayouts
+  PAR: { flag: '🇫🇷', label: 'باريس - فرنسا' },
+  LON: { flag: '🇬🇧', label: 'لندن - بريطانيا' },
+  MOW: { flag: '🇷🇺', label: 'موسكو - روسيا' },
+  NYC: { flag: '🇺🇸', label: 'نيويورك - أمريكا' },
+  ROM: { flag: '🇮🇹', label: 'روما - إيطاليا' },
+  MIL: { flag: '🇮🇹', label: 'ميلانو - إيطاليا' },
+  TYO: { flag: '🇯🇵', label: 'طوكيو - اليابان' },
+  BER: { flag: '🇩🇪', label: 'برلين - ألمانيا' },
+  STO: { flag: '🇸🇪', label: 'ستوكهولم - السويد' },
+  SEL: { flag: '🇰🇷', label: 'سيول - كوريا الجنوبية' },
+  BJS: { flag: '🇨🇳', label: 'بكين - الصين' },
+  SHA: { flag: '🇨🇳', label: 'شنغهاي - الصين' },
+  YMQ: { flag: '🇨🇦', label: 'مونتريال - كندا' },
+  YTO: { flag: '🇨🇦', label: 'تورونتو - كندا' },
+  CAS: { flag: '🇲🇦', label: 'الدار البيضاء - المغرب' },
+  SAO: { flag: '🇧🇷', label: 'ساو باولو - البرازيل' },
+  BUE: { flag: '🇦🇷', label: 'بوينس آيرس - الأرجنتين' },
+  WAS: { flag: '🇺🇸', label: 'واشنطن - أمريكا' },
+  CHI: { flag: '🇺🇸', label: 'شيكاغو - أمريكا' },
+  SFO: { flag: '🇺🇸', label: 'سان فرانسيسكو - أمريكا' },
+  HKG: { flag: '🇭🇰', label: 'هونغ كونغ' },
+  DXB: { flag: '🇦🇪', label: 'دبي - الإمارات' },
+  IST: { flag: '🇹🇷', label: 'إسطنبول - تركيا' }
 };
 
 function getAirportDisplay(code) {
@@ -548,17 +572,122 @@ document.getElementById('closeModal')?.addEventListener('click', () => {
 // Language Switcher (AR / EN / FR)
 // ==========================================
 const i18n = {
-  ar: { dir: 'rtl', searchBtn: 'ابحث عن أرخص سعر' },
-  en: { dir: 'ltr', searchBtn: 'Find Cheapest Price' },
-  fr: { dir: 'ltr', searchBtn: 'Trouver le Meilleur Prix' }
+  ar: {
+    dir: 'rtl',
+    navHome: 'الرئيسية', navSearch: 'البحث عن رحلات', navDeals: 'أرخص العروض', navCountries: 'دول العالم',
+    welcomePill: 'مرحباً بك في SkySnatch — بوابتك الذكية للسفر بأقل تكلفة',
+    welcomeCta: 'ابدأ البحث عن رحلتك', welcomeRadar: 'شاهد أخطاء التسعير',
+    heroBadge: 'مقارنة فورية لأكثر من 720 شركة طيران عالمية',
+    tabRound: 'ذهاب وعودة', tabOne: 'ذهاب فقط', tabAny: 'أرخص وجهة في العالم',
+    fromLabel: 'من (دولة المغادرة)', toLabel: 'إلى (دولة الوجهة)',
+    departLabel: 'تاريخ المغادرة', returnLabel: 'تاريخ العودة',
+    passengersLabel: 'المسافرون والفئة',
+    searchBtn: 'ابحث عن أرخص سعر',
+    resultsTitle: 'نتائج البحث المباشرة',
+    sortCheapest: 'الأرخص', sortFastest: 'الأسرع', sortDirect: 'رحلات مباشرة'
+  },
+  en: {
+    dir: 'ltr',
+    navHome: 'Home', navSearch: 'Search Flights', navDeals: 'Best Deals', navCountries: 'Countries',
+    welcomePill: 'Welcome to SkySnatch — Your smart gateway to cheap flights',
+    welcomeCta: 'Start Searching Flights', welcomeRadar: 'View Error Fares',
+    heroBadge: 'Instant comparison of 720+ global airlines',
+    tabRound: 'Round Trip', tabOne: 'One Way', tabAny: 'Cheapest Anywhere',
+    fromLabel: 'From (Departure Country)', toLabel: 'To (Destination Country)',
+    departLabel: 'Departure Date', returnLabel: 'Return Date',
+    passengersLabel: 'Passengers & Cabin',
+    searchBtn: 'Find Cheapest Price',
+    resultsTitle: 'Live Flight Results',
+    sortCheapest: 'Cheapest', sortFastest: 'Fastest', sortDirect: 'Direct Flights'
+  },
+  fr: {
+    dir: 'ltr',
+    navHome: 'Accueil', navSearch: 'Rechercher', navDeals: 'Meilleures Offres', navCountries: 'Pays',
+    welcomePill: 'Bienvenue sur SkySnatch — Votre portail de vols pas chers',
+    welcomeCta: 'Rechercher un vol', welcomeRadar: 'Voir les erreurs de prix',
+    heroBadge: 'Comparaison instantanée de +720 compagnies aériennes',
+    tabRound: 'Aller-retour', tabOne: 'Aller simple', tabAny: 'Moins cher partout',
+    fromLabel: 'De (Pays de départ)', toLabel: 'À (Pays de destination)',
+    departLabel: 'Date de départ', returnLabel: 'Date de retour',
+    passengersLabel: 'Passagers et classe',
+    searchBtn: 'Trouver le meilleur prix',
+    resultsTitle: 'Résultats en direct',
+    sortCheapest: 'Moins cher', sortFastest: 'Plus rapide', sortDirect: 'Vols directs'
+  },
+  es: {
+    dir: 'ltr',
+    navHome: 'Inicio', navSearch: 'Buscar vuelos', navDeals: 'Mejores ofertas', navCountries: 'Países',
+    welcomePill: 'Bienvenido a SkySnatch — Tu buscador inteligente de vuelos baratos',
+    welcomeCta: 'Buscar tu vuelo', welcomeRadar: 'Ver tarifas de error',
+    heroBadge: 'Comparación instantánea de +720 aerolíneas globales',
+    tabRound: 'Ida y vuelta', tabOne: 'Solo ida', tabAny: 'Más barato en el mundo',
+    fromLabel: 'Desde (País de salida)', toLabel: 'Hacia (País de destino)',
+    departLabel: 'Fecha de salida', returnLabel: 'Fecha de regreso',
+    passengersLabel: 'Pasajeros y clase',
+    searchBtn: 'Buscar precio más barato',
+    resultsTitle: 'Resultados en vivo',
+    sortCheapest: 'Más barato', sortFastest: 'Más rápido', sortDirect: 'Vuelos directos'
+  },
+  de: {
+    dir: 'ltr',
+    navHome: 'Startseite', navSearch: 'Flüge suchen', navDeals: 'Beste Angebote', navCountries: 'Länder',
+    welcomePill: 'Willkommen bei SkySnatch — Dein Portal für günstige Flüge',
+    welcomeCta: 'Flugsuche starten', welcomeRadar: 'Error Fares ansehen',
+    heroBadge: 'Sofortvergleich von 720+ weltweiten Fluggesellschaften',
+    tabRound: 'Hin- und Rückflug', tabOne: 'Nur Hinflug', tabAny: 'Günstigstes Ziel weltweit',
+    fromLabel: 'Von (Abflugland)', toLabel: 'Nach (Zielland)',
+    departLabel: 'Abflugdatum', returnLabel: 'Rückflugdatum',
+    passengersLabel: 'Passagiere & Klasse',
+    searchBtn: 'Günstigsten Preis finden',
+    resultsTitle: 'Live-Flugergebnisse',
+    sortCheapest: 'Günstigster', sortFastest: 'Schnellster', sortDirect: 'Direktflüge'
+  }
 };
-document.getElementById('langSelect')?.addEventListener('change', (e) => {
-  const t = i18n[e.target.value] || i18n.ar;
-  document.documentElement.lang = e.target.value;
+
+function applyLanguage(lang) {
+  const t = i18n[lang] || i18n.ar;
+  document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
-  const sBtn = document.querySelector('.search-form-grid .search-submit-btn span');
-  if (sBtn) sBtn.textContent = t.searchBtn;
-});
+  localStorage.setItem('skysnatch_lang', lang);
+
+  const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  const navLinks = document.querySelectorAll('.nav-links .nav-link span');
+  if (navLinks[0]) navLinks[0].textContent = t.navHome;
+  if (navLinks[1]) navLinks[1].textContent = t.navSearch;
+  if (navLinks[2]) navLinks[2].textContent = t.navDeals;
+  if (navLinks[3]) navLinks[3].textContent = t.navCountries;
+
+  setText('.welcome-pill span', t.welcomePill);
+  setText('.welcome-cta span', t.welcomeCta);
+  setText('.btn-secondary-glass span', t.welcomeRadar);
+  setText('.hero-badge span', t.heroBadge);
+
+  setText('.trip-tab[data-type="roundtrip"] span', t.tabRound);
+  setText('.trip-tab[data-type="oneway"] span', t.tabOne);
+  setText('.trip-tab[data-type="anywhere"] span', t.tabAny);
+
+  setText('label[for="originInput"]', t.fromLabel);
+  setText('label[for="destInput"]', t.toLabel);
+  setText('label[for="departDate"]', t.departLabel);
+  setText('label[for="returnDate"]', t.returnLabel);
+  setText('label[for="passengerCount"]', t.passengersLabel);
+  setText('.search-form-grid .search-submit-btn span', t.searchBtn);
+  setText('#resultsSection .section-title', t.resultsTitle);
+
+  const sortBtns = document.querySelectorAll('.sort-btn');
+  if (sortBtns[0]) sortBtns[0].innerHTML = `<i data-lucide="badge-dollar-sign"></i> ${t.sortCheapest}`;
+  if (sortBtns[1]) sortBtns[1].innerHTML = `<i data-lucide="zap"></i> ${t.sortFastest}`;
+  if (sortBtns[2]) sortBtns[2].innerHTML = `<i data-lucide="git-commit-horizontal"></i> ${t.sortDirect}`;
+  lucide.createIcons();
+}
+
+const langSelectEl = document.getElementById('langSelect');
+const savedLang = localStorage.getItem('skysnatch_lang') || 'ar';
+if (langSelectEl) {
+  langSelectEl.value = savedLang;
+  langSelectEl.addEventListener('change', (e) => applyLanguage(e.target.value));
+}
+if (savedLang !== 'ar') applyLanguage(savedLang);
 
 // Initial empty state message
 renderFlights([]);
