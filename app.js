@@ -440,6 +440,14 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
   input.addEventListener('input', () => {
     renderCountriesMenu(input.value);
     menu.classList.add('open');
+    arrow.classList.add('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest(`#${menuId}`) && e.target !== input && !e.target.closest(`#${arrowId}`)) {
+      menu.classList.remove('open');
+      arrow.classList.remove('open');
+    }
   });
 }
 
