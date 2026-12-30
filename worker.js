@@ -1,8 +1,10 @@
 // SkySnatch Production Cloudflare Worker (`skysnatch-api`)
 // Required Secrets in Cloudflare Dashboard → Settings → Variables and Secrets:
 //   - STRIPE_SECRET_KEY     (from Stripe Developers → API keys)
+//   - STRIPE_WEBHOOK_SECRET (from Stripe Developers → Webhooks → Signing secret)
 //   - DUFFEL_ACCESS_TOKEN   (from Duffel Access Tokens)
 //   - TP_TOKEN              (from Travelpayouts API Token)
+//   - RESEND_API_KEY        (optional, from resend.com — free 3,000 emails/mo)
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -110,7 +112,122 @@ export default {
       }
     }
 
-    // 2. Travelpayouts / Aviasales Prices Proxy (keeps TP_TOKEN secret)
+    // 2. Stripe Webhook → Auto-issue Duffel ticket + Send email via Resend
+    if (url.pathname === '/api/stripe-webhook' && request.method === 'POST') {
+      const rawBody = await request.text();
+      const sigHeader = request.headers.get('stripe-signature') || '';
+
+      if (env.STRIPE_WEBHOOK_SECRET) {
+        const valid = await verifyStripeSignature(rawBody, sigHeader, env.STRIPE_WEBHOOK_SECRET);
+        if (!valid) {
+          return jsonResponse({ error: 'Invalid Stripe signature' }, 400);
+        }
+      }
+
+      let event;
+      try {
+        event = JSON.parse(rawBody);
+      } catch {
+        return jsonResponse({ error: 'Invalid JSON payload' }, 400);
+      }
+
+      if (event.type === 'checkout.session.completed') {
+        const session = event.data?.object || {};
+        const meta = session.metadata || {};
+        const bookingRef = meta.booking_ref || 'SKY-UNKNOWN';
+        const customerEmail = session.customer_email || session.customer_details?.email || '';
+        const duffelOfferId = meta.duffel_offer_id || '';
+        let pnr = null;
+        let duffelStatus = 'skipped';
+
+        // Auto-issue real ticket with Duffel when offer ID & token exist
+        if (env.DUFFEL_ACCESS_TOKEN && duffelOfferId) {
+          try {
+            const fullName = (meta.passenger_name || 'Traveler Guest').trim().split(/\s+/);
+            const givenName = fullName[0] || 'Traveler';
+            const familyName = fullName.slice(1).join(' ') || givenName;
+
+            const orderRes = await fetch('https://api.duffel.com/air/orders', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${env.DUFFEL_ACCESS_TOKEN}`,
+                'Duffel-Version': 'v2',
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                data: {
+                  type: 'instant',
+                  selected_offers: [duffelOfferId],
+                  payments: [
+                    {
+                      type: 'balance',
+                      currency: (session.currency || 'eur').toUpperCase(),
+                      amount: ((Number(session.amount_total || 0) - Number(meta.fee_eur || 0) * 100) / 100).toFixed(2),
+                    },
+                  ],
+                  passengers: [
+                    {
+                      given_name: givenName,
+                      family_name: familyName,
+                      email: customerEmail || 'sidoumellouk8@gmail.com',
+                      phone_number: meta.passenger_phone || '+213000000000',
+                    },
+                  ],
+                },
+              }),
+            });
+
+            const orderData = await orderRes.json();
+            if (orderRes.ok && orderData?.data?.booking_reference) {
+              pnr = orderData.data.booking_reference;
+              duffelStatus = 'issued';
+            } else {
+              duffelStatus = `error: ${orderData?.errors?.[0]?.message || orderRes.status}`;
+            }
+          } catch (err) {
+            duffelStatus = `error: ${err.message}`;
+          }
+        }
+
+        // Send confirmation email via Resend (free tier: 3,000 emails/mo)
+        if (env.RESEND_API_KEY && customerEmail) {
+          const subject = pnr
+            ? `SkySnatch Ticket Confirmed — PNR: ${pnr} (${meta.from} → ${meta.to})`
+            : `SkySnatch Booking Received — Ref: ${bookingRef}`;
+          const html = `
+            <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#0b1220;color:#f8fafc;border-radius:16px;">
+              <h2 style="color:#38bdf8;margin-top:0;">SkySnatch Booking Confirmation</h2>
+              <p>Reference: <strong>${bookingRef}</strong></p>
+              ${pnr ? `<p style="font-size:18px;">Airline PNR: <strong style="color:#34d399;">${pnr}</strong></p>` : ''}
+              <p>Route: <strong>${meta.from || ''} → ${meta.to || ''}</strong></p>
+              <p>Airline: <strong>${meta.airline || ''}</strong></p>
+              <p>Passengers: <strong>${meta.passengers || '1'}</strong></p>
+              <p style="color:#94a3b8;font-size:12px;">Thank you for booking with SkySnatch.</p>
+            </div>
+          `;
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: 'SkySnatch <onboarding@resend.dev>',
+              to: [customerEmail],
+              bcc: ['sidoumellouk8@gmail.com'],
+              subject,
+              html,
+            }),
+          }).catch(() => {});
+        }
+
+        return jsonResponse({ received: true, bookingRef, pnr, duffelStatus });
+      }
+
+      return jsonResponse({ received: true, type: event.type });
+    }
+
+    // 3. Travelpayouts / Aviasales Prices Proxy (keeps TP_TOKEN secret)
     if (env.TP_TOKEN && (url.searchParams.get('origin') || url.searchParams.get('destination'))) {
       const origin = (url.searchParams.get('origin') || '').toUpperCase();
       const destination = (url.searchParams.get('destination') || '').toUpperCase();
@@ -137,7 +254,30 @@ export default {
     return jsonResponse({
       ok: true,
       service: 'SkySnatch Production API',
-      endpoints: ['POST /api/create-checkout', 'GET /?origin=ALG&destination=CDG'],
+      endpoints: ['POST /api/create-checkout', 'POST /api/stripe-webhook', 'GET /?origin=ALG&destination=CDG'],
     });
   },
 };
+
+async function verifyStripeSignature(payload, sigHeader, secret) {
+  const parts = Object.fromEntries(
+    sigHeader.split(',').map((pair) => {
+      const [k, v] = pair.split('=');
+      return [k?.trim(), v?.trim()];
+    })
+  );
+  if (!parts.t || !parts.v1) return false;
+  const signedPayload = `${parts.t}.${payload}`;
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(signedPayload));
+  const computed = Array.from(new Uint8Array(sigBuf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return computed === parts.v1;
+}
