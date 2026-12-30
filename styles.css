@@ -1615,6 +1615,8 @@ body {
   max-height: 280px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
   background: rgba(9, 17, 34, 0.98);
   backdrop-filter: blur(22px);
   border: 1px solid rgba(56, 189, 248, 0.42);
