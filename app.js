@@ -803,26 +803,101 @@ initBackgroundSlideshow();
 // Google-Compliant Legal Pages Modal (SKYSIDOU)
 // ==========================================
 const legalContent = {
-  privacy: {
-    title: 'سياسة الخصوصية (Privacy Policy)',
-    body: `<p><strong>الجهة المالكة:</strong> SKYSIDOU — الجزائر</p><p>نحن في <strong>SkySnatch</strong> نحترم خصوصية زوارنا ولا نجمع أي بيانات بنكية. نستخدم ملفات تعريف الارتباط لتحسين تجربة البحث وعرض إعلانات متوافقة مع Google.</p><p>للتواصل: <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+  ar: {
+    privacy: {
+      title: 'سياسة الخصوصية',
+      body: `<p><strong>الجهة المالكة:</strong> SKYSIDOU — الجزائر</p><p>نحن في <strong>SkySnatch</strong> نحترم خصوصية زوارنا ولا نجمع أي بيانات بنكية. نستخدم ملفات تعريف الارتباط لتحسين تجربة البحث وعرض إعلانات متوافقة مع Google.</p><p>للتواصل: <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    },
+    terms: {
+      title: 'شروط الاستخدام',
+      body: `<p>يعمل موقع <strong>SkySnatch</strong> كمحرك بحث لمقارنة أسعار تذاكر الطيران الحقيقية عبر Travelpayouts و Duffel. جميع الحقوق محفوظة لـ <strong>SKYSIDOU</strong> © 2026.</p>`
+    },
+    disclaimer: {
+      title: 'إخلاء المسؤولية',
+      body: `<p>تتم عمليات الحجز والدفع حصرياً عبر شركات الطيران ومزودي السفر المعتمدين. إدارة <strong>SKYSIDOU</strong> غير مسؤولة عن تغييرات مواعيد الرحلات.</p>`
+    },
+    about: {
+      title: 'من نحن واتصل بنا',
+      body: `<p><strong>SkySnatch</strong> منصة عالمية للبحث عن أرخص تذاكر الطيران.</p><p><strong>المطور:</strong> SKYSIDOU — الجزائر</p><p><strong>البريد الإلكتروني:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    }
   },
-  terms: {
-    title: 'شروط الاستخدام (Terms of Service)',
-    body: `<p>يعمل موقع <strong>SkySnatch</strong> كمحرك بحث لمقارنة أسعار تذاكر الطيران الحقيقية عبر Travelpayouts و Duffel. جميع الحقوق محفوظة لـ <strong>SKYSIDOU</strong> © 2026.</p>`
+  en: {
+    privacy: {
+      title: 'Privacy Policy',
+      body: `<p><strong>Owner:</strong> SKYSIDOU — Algeria</p><p>At <strong>SkySnatch</strong>, we respect your privacy and never collect banking details. We use cookies to improve search experience and display Google-compliant ads.</p><p>Contact: <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    },
+    terms: {
+      title: 'Terms of Service',
+      body: `<p><strong>SkySnatch</strong> operates as a flight metasearch engine comparing real ticket prices via Travelpayouts and Duffel. All rights reserved to <strong>SKYSIDOU</strong> © 2026.</p>`
+    },
+    disclaimer: {
+      title: 'Disclaimer',
+      body: `<p>Bookings and payments are processed exclusively by airlines and trusted travel providers. <strong>SKYSIDOU</strong> is not responsible for airline schedule changes.</p>`
+    },
+    about: {
+      title: 'About & Contact',
+      body: `<p><strong>SkySnatch</strong> is a global platform for finding the cheapest flights.</p><p><strong>Developer:</strong> SKYSIDOU — Algeria</p><p><strong>Email:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    }
   },
-  disclaimer: {
-    title: 'إخلاء المسؤولية (Disclaimer)',
-    body: `<p>تتم عمليات الحجز والدفع حصرياً عبر شركات الطيران ومزودي السفر المعتمدين. إدارة <strong>SKYSIDOU</strong> غير مسؤولة عن تغييرات مواعيد الرحلات.</p>`
+  fr: {
+    privacy: {
+      title: 'Politique de confidentialité',
+      body: `<p><strong>Propriétaire :</strong> SKYSIDOU — Algérie</p><p>Chez <strong>SkySnatch</strong>, nous respectons votre vie privée et ne collectons aucune donnée bancaire.</p><p>Contact : <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    },
+    terms: {
+      title: 'Conditions d’utilisation',
+      body: `<p><strong>SkySnatch</strong> est un comparateur de vols en temps réel via Travelpayouts et Duffel. Tous droits réservés à <strong>SKYSIDOU</strong> © 2026.</p>`
+    },
+    disclaimer: {
+      title: 'Avertissement',
+      body: `<p>Les réservations et paiements sont effectués exclusivement auprès des compagnies aériennes et partenaires agréés.</p>`
+    },
+    about: {
+      title: 'À propos & Contact',
+      body: `<p><strong>SkySnatch</strong> est une plateforme mondiale de recherche de vols pas chers.</p><p><strong>Développeur :</strong> SKYSIDOU — Algérie</p><p><strong>E-mail :</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    }
   },
-  about: {
-    title: 'من نحن واتصل بنا (About & Contact)',
-    body: `<p><strong>SkySnatch</strong> منصة عالمية للبحث عن أرخص تذاكر الطيران.</p><p><strong>المطور:</strong> SKYSIDOU — الجزائر</p><p><strong>البريد الإلكتروني:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+  es: {
+    privacy: {
+      title: 'Política de privacidad',
+      body: `<p><strong>Propietario:</strong> SKYSIDOU — Argelia</p><p>En <strong>SkySnatch</strong> respetamos tu privacidad y nunca recopilamos datos bancarios.</p><p>Contacto: <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    },
+    terms: {
+      title: 'Términos de uso',
+      body: `<p><strong>SkySnatch</strong> funciona como un metabuscador de vuelos reales a través de Travelpayouts y Duffel. Todos los derechos reservados a <strong>SKYSIDOU</strong> © 2026.</p>`
+    },
+    disclaimer: {
+      title: 'Aviso legal',
+      body: `<p>Las reservas y pagos se realizan exclusivamente a través de aerolíneas y proveedores autorizados.</p>`
+    },
+    about: {
+      title: 'Nosotros y Contacto',
+      body: `<p><strong>SkySnatch</strong> es una plataforma global para encontrar los vuelos más baratos.</p><p><strong>Desarrollador:</strong> SKYSIDOU — Argelia</p><p><strong>Correo:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    }
+  },
+  de: {
+    privacy: {
+      title: 'Datenschutzrichtlinie',
+      body: `<p><strong>Inhaber:</strong> SKYSIDOU — Algerien</p><p>Bei <strong>SkySnatch</strong> respektieren wir Ihre Privatsphäre und erheben keine Bankdaten.</p><p>Kontakt: <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    },
+    terms: {
+      title: 'Nutzungsbedingungen',
+      body: `<p><strong>SkySnatch</strong> ist eine Flugsuchmaschine für echte Preise über Travelpayouts und Duffel. Alle Rechte vorbehalten © 2026 <strong>SKYSIDOU</strong>.</p>`
+    },
+    disclaimer: {
+      title: 'Haftungsausschluss',
+      body: `<p>Buchungen und Zahlungen erfolgen ausschließlich über Fluggesellschaften und autorisierte Reiseanbieter.</p>`
+    },
+    about: {
+      title: 'Über uns & Kontakt',
+      body: `<p><strong>SkySnatch</strong> ist eine globale Plattform für die günstigsten Flüge.</p><p><strong>Entwickler:</strong> SKYSIDOU — Algerien</p><p><strong>E-Mail:</strong> <a href="mailto:sidoumellouk8@gmail.com" style="color:var(--accent-sky);">sidoumellouk8@gmail.com</a></p>`
+    }
   }
 };
 
 window.openLegalModal = function(type) {
-  const doc = legalContent[type];
+  const langDocs = legalContent[currentLang] || legalContent.ar;
+  const doc = langDocs[type];
   if (!doc) return;
   document.getElementById('modalBody').innerHTML = `<h3 style="color:var(--accent-sky);margin-bottom:1rem;">${doc.title}</h3><div style="display:grid;gap:0.75rem;line-height:1.7;">${doc.body}</div>`;
   document.getElementById('flightModal').classList.add('open');
@@ -1197,7 +1272,6 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
     input.blur();
   }
 
-  menu.addEventListener('pointerdown', selectCountryItem);
   menu.addEventListener('click', selectCountryItem);
 
   arrow.addEventListener('click', (e) => {
