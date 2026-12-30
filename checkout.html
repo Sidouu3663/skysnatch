@@ -486,12 +486,21 @@
   <div class="checkout-wrapper">
     <div class="checkout-topbar">
       <a href="index.html#search-section" class="back-link">
-        <i data-lucide="arrow-right"></i>
-        <span>العودة إلى نتائج البحث</span>
+        <i data-lucide="arrow-right" id="backIcon"></i>
+        <span id="txtBack">العودة إلى نتائج البحث</span>
       </a>
-      <div class="secure-badge">
-        <i data-lucide="shield-check"></i>
-        <span>دفع مشفّر وآمن 256-bit SSL</span>
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+        <select id="checkoutLang" aria-label="Language" style="background:rgba(15,30,58,0.85);border:1px solid rgba(148,163,184,0.28);border-radius:999px;padding:0.42rem 0.85rem;color:#f8fafc;font-family:inherit;font-size:0.82rem;font-weight:700;cursor:pointer;outline:none;">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <div class="secure-badge">
+          <i data-lucide="shield-check"></i>
+          <span id="txtSecure">دفع مشفّر وآمن 256-bit SSL</span>
+        </div>
       </div>
     </div>
 
@@ -851,38 +860,103 @@
 
     document.getElementById('aircraftPhoto').src = chosenFleet.photo;
     document.getElementById('aircraftType').textContent = chosenFleet.type;
-    document.getElementById('captainName').textContent = chosenFleet.captain;
 
     document.getElementById('sumBasePrice').textContent = `${baseEUR.toLocaleString()} €`;
     document.getElementById('sumFee').textContent = `+${feeEUR} €`;
     document.getElementById('sumTotal').textContent = `${totalEUR.toLocaleString()} €`;
-    document.getElementById('payBtnText').textContent = `إتمام الدفع الآن (${totalEUR.toLocaleString()} €)`;
 
-    // Auto-format card number & expiry
-    document.getElementById('cardNumber')?.addEventListener('input', (e) => {
-      const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
-      e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
-    });
-    document.getElementById('cardExpiry')?.addEventListener('input', (e) => {
-      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
-      e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-    });
+    const checkoutI18n = {
+      ar: {
+        dir: 'rtl',
+        back: 'العودة إلى نتائج البحث',
+        secure: 'دفع مشفّر وآمن 256-bit SSL',
+        payBtn: `تأكيد والمتابعة للحجز الآمن (${totalEUR.toLocaleString()} €)`,
+        direct: 'مباشر',
+        stops: (n) => `توقف ${n}`,
+        partnerNote: (src) => `ملاحظة تقنية: لأن هذه التذكرة قادمة من ${src} (نظام أفلييت)، لم يتم سحب أي مبلغ من بطاقتك هنا. اضغط الزر بالأسفل لإصدار التذكرة مباشرة عبر الشريك المعتمد (وسيتم تسجيل عمولة SkySnatch تلقائياً لحسابك).`,
+        partnerBtn: (src) => `إصدار التذكرة لدى ${src}`,
+        savedNote: (m, tot, fee) => `تم حفظ طلب الحجز بالطريقة (${m}) وبإجمالي ${tot} € (تشمل عمولة SkySnatch بقيمة ${fee} €). لتفعيل السحب البنكي الفعلي والتقسيم التلقائي، اربط خادماً خلفياً بـ Stripe Connect أو Duffel Payments أو Chargily.`
+      },
+      en: {
+        dir: 'ltr',
+        back: 'Back to search results',
+        secure: 'Encrypted & secure 256-bit SSL',
+        payBtn: `Confirm & continue to secure booking (${totalEUR.toLocaleString()} €)`,
+        direct: 'Direct',
+        stops: (n) => `${n} stop${n > 1 ? 's' : ''}`,
+        partnerNote: (src) => `Note: Because this ticket is provided by ${src}, no money has been charged here. Click below to complete your booking directly with the trusted partner.`,
+        partnerBtn: (src) => `Book directly with ${src}`,
+        savedNote: (m, tot, fee) => `Your booking request (${m}) has been saved for a total of ${tot} € (including ${fee} € SkySnatch service fee).`
+      },
+      fr: {
+        dir: 'ltr',
+        back: 'Retour aux résultats',
+        secure: 'Paiement crypté et sécurisé 256-bit SSL',
+        payBtn: `Confirmer et réserver en sécurité (${totalEUR.toLocaleString()} €)`,
+        direct: 'Direct',
+        stops: (n) => `${n} escale${n > 1 ? 's' : ''}`,
+        partnerNote: (src) => `Note : Ce billet provenant de ${src}, aucun montant n'a été débité ici. Cliquez ci-dessous pour finaliser la réservation auprès du partenaire de confiance.`,
+        partnerBtn: (src) => `Réserver chez ${src}`,
+        savedNote: (m, tot, fee) => `Votre demande de réservation (${m}) a été enregistrée pour ${tot} € (incluant ${fee} € de frais SkySnatch).`
+      },
+      es: {
+        dir: 'ltr',
+        back: 'Volver a los resultados',
+        secure: 'Pago cifrado y seguro 256-bit SSL',
+        payBtn: `Confirmar y continuar a la reserva (${totalEUR.toLocaleString()} €)`,
+        direct: 'Directo',
+        stops: (n) => `${n} escala${n > 1 ? 's' : ''}`,
+        partnerNote: (src) => `Nota: Como este billete proviene de ${src}, no se ha realizado ningún cargo aquí. Haz clic abajo para completar la reserva con el socio de confianza.`,
+        partnerBtn: (src) => `Reservar en ${src}`,
+        savedNote: (m, tot, fee) => `Tu solicitud de reserva (${m}) se ha guardado por ${tot} € (incluye ${fee} € de comisión SkySnatch).`
+      },
+      de: {
+        dir: 'ltr',
+        back: 'Zurück zu den Ergebnissen',
+        secure: 'Verschlüsselt & sicher 256-bit SSL',
+        payBtn: `Bestätigen & sicher buchen (${totalEUR.toLocaleString()} €)`,
+        direct: 'Direkt',
+        stops: (n) => `${n} Stopp${n > 1 ? 's' : ''}`,
+        partnerNote: (src) => `Hinweis: Da dieses Ticket von ${src} stammt, wurde hier nichts belastet. Klicken Sie unten, um direkt beim vertrauenswürdigen Partner zu buchen.`,
+        partnerBtn: (src) => `Bei ${src} buchen`,
+        savedNote: (m, tot, fee) => `Ihre Buchungsanfrage (${m}) wurde über ${tot} € gespeichert (inkl. ${fee} € SkySnatch-Gebühr).`
+      }
+    };
+
+    let activeLang = localStorage.getItem('skysnatch_lang') || 'ar';
+    if (!checkoutI18n[activeLang]) activeLang = 'ar';
+    const langSelect = document.getElementById('checkoutLang');
+    function applyCheckoutLang(lang) {
+      const t = checkoutI18n[lang] || checkoutI18n.ar;
+      activeLang = lang;
+      localStorage.setItem('skysnatch_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      if (langSelect) langSelect.value = lang;
+      document.getElementById('txtBack').textContent = t.back;
+      document.getElementById('txtSecure').textContent = t.secure;
+      document.getElementById('payBtnText').textContent = t.payBtn;
+      document.getElementById('sumStops').textContent = flight.stops === 0 ? t.direct : t.stops(flight.stops);
+    }
+    if (langSelect) {
+      langSelect.addEventListener('change', (e) => applyCheckoutLang(e.target.value));
+    }
+    applyCheckoutLang(activeLang);
 
     // Payment method switcher
     let selectedMethod = 'card';
-    const methodBox = document.getElementById('methodFieldsBox');
     document.querySelectorAll('.pay-method-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         selectedMethod = btn.dataset.method;
-        methodBox.style.display = (selectedMethod === 'card' || selectedMethod === 'dz') ? 'block' : 'none';
       });
     });
 
     // Submit checkout
     document.getElementById('checkoutForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const t = checkoutI18n[activeLang] || checkoutI18n.ar;
       const ref = `SKY-${Math.floor(100000 + Math.random() * 900000)}`;
       document.getElementById('bookingRef').textContent = ref;
       document.getElementById('checkoutMain').style.display = 'none';
@@ -892,10 +966,10 @@
       const wrap = document.getElementById('partnerActionWrap');
 
       if (flight.link && flight.link !== '#') {
-        nextText.textContent = `ملاحظة تقنية: لأن هذه التذكرة قادمة من ${flight.source} (نظام أفلييت)، لم يتم سحب أي مبلغ من بطاقتك هنا. اضغط الزر بالأسفل لإصدار التذكرة مباشرة عبر الشريك المعتمد (وسيتم تسجيل عمولة SkySnatch تلقائياً لحسابك).`;
-        wrap.innerHTML = `<a href="${flight.link}" target="_blank" rel="noopener" class="partner-btn"><i data-lucide="external-link"></i><span>إصدار التذكرة لدى ${flight.source}</span></a>`;
+        nextText.textContent = t.partnerNote(flight.source);
+        wrap.innerHTML = `<a href="${flight.link}" target="_blank" rel="noopener" class="partner-btn"><i data-lucide="external-link"></i><span>${t.partnerBtn(flight.source)}</span></a>`;
       } else {
-        nextText.textContent = `تم حفظ طلب الحجز بالطريقة (${selectedMethod}) وبإجمالي ${totalEUR.toLocaleString()} € (تشمل عمولة SkySnatch بقيمة ${feeEUR} €). لتفعيل السحب البنكي الفعلي والتقسيم التلقائي، اربط خادماً خلفياً بـ Stripe Connect أو Duffel Payments أو Chargily.`;
+        nextText.textContent = t.savedNote(selectedMethod, totalEUR.toLocaleString(), feeEUR);
         wrap.innerHTML = '';
       }
       lucide.createIcons();

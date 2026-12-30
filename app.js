@@ -3,7 +3,7 @@
 // ==========================================
 lucide.createIcons();
 
-const TP_TOKEN = 'b9984c4ffe1f7b111206adbbb20779d7';
+// Travelpayouts API token is stored securely as a secret inside Cloudflare Worker (never expose it in frontend code).
 const TP_MARKER = '628289';
 const DUFFEL_TOKEN = localStorage.getItem('duffel_token') || '';
 
