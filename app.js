@@ -1272,6 +1272,26 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
     input.blur();
   }
 
+  let touchStartX = 0;
+  let touchStartY = 0;
+  menu.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (t) {
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }
+  }, { passive: true });
+
+  menu.addEventListener('touchend', (e) => {
+    const t = e.changedTouches[0];
+    if (!t) return;
+    const dx = Math.abs(t.clientX - touchStartX);
+    const dy = Math.abs(t.clientY - touchStartY);
+    if (dx < 10 && dy < 10) {
+      selectCountryItem(e);
+    }
+  });
+
   menu.addEventListener('click', selectCountryItem);
 
   arrow.addEventListener('click', (e) => {
