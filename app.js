@@ -179,7 +179,23 @@ function renderFlights(list) {
   else if (currentSort === 'fastest') sorted.sort((a, b) => a.durationMin - b.durationMin);
   else if (currentSort === 'direct') sorted = sorted.filter(f => f.stops === 0);
 
-  container.innerHTML = sorted.map(f => `
+  const passengerCount = Math.max(1, parseInt(document.getElementById('passengerCount')?.value || '1', 10));
+
+  container.innerHTML = sorted.map(f => {
+    const checkoutParams = new URLSearchParams({
+      airline: f.airline,
+      code: f.code,
+      from: f.from,
+      to: f.to,
+      time: f.departTime,
+      duration: f.duration,
+      stops: String(f.stops),
+      priceUSD: String(f.priceUSD),
+      source: f.source,
+      link: f.link || '',
+      passengers: String(passengerCount)
+    });
+    return `
     <div class="flight-card-3d">
       <div class="airline-info">
         <div class="airline-logo">${f.code}</div>
@@ -205,10 +221,11 @@ function renderFlights(list) {
       </div>
       <div class="price-action">
         <div class="price-tag">${formatPrice(f.priceUSD)}</div>
-        <a href="${f.link}" target="_blank" rel="noopener" class="book-btn" style="text-decoration:none;">احجز الآن</a>
+        <a href="checkout.html?${checkoutParams.toString()}" class="book-btn" style="text-decoration:none;">احجز الآن</a>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
   lucide.createIcons();
 }
 
