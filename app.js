@@ -230,6 +230,122 @@ async function fetchDuffel(originCode, destCode, departDate) {
   return [];
 }
 
+// ==========================================
+// Human-Friendly Airline Names & Airport Lookup
+// ==========================================
+const airlineNames = {
+  AH: 'الخطوط الجوية الجزائرية',
+  AF: 'الخطوط الفرنسية (Air France)',
+  TK: 'الخطوط التركية (Turkish)',
+  EK: 'طيران الإمارات (Emirates)',
+  QR: 'الخطوط القطرية (Qatar)',
+  SV: 'الخطوط السعودية (Saudia)',
+  MS: 'مصر للطيران (EgyptAir)',
+  AT: 'الخطوط المغربية (RAM)',
+  TU: 'الخطوط التونسية (Tunisair)',
+  BJ: 'نوفيلير (Nouvelair)',
+  FR: 'رايان إير (Ryanair)',
+  TO: 'ترانسافيا (Transavia)',
+  W6: 'ويز إير (Wizz Air)',
+  VY: 'فويلينغ (Vueling)',
+  LH: 'لوفتهانزا (Lufthansa)',
+  BA: 'الخطوط البريطانية (British)',
+  IB: 'أيبيريا (Iberia)',
+  AZ: 'إيتا إيرويز (ITA)',
+  EY: 'الاتحاد للطيران (Etihad)',
+  FZ: 'فلاي دبي (flydubai)',
+  G9: 'العربية للطيران (Air Arabia)',
+  RJ: 'الملكية الأردنية (RJ)',
+  ME: 'طيران الشرق الأوسط (MEA)',
+  WY: 'الطيران العماني (Oman Air)',
+  KU: 'الخطوط الكويتية (Kuwait)',
+  GF: 'طيران الخليج (Gulf Air)',
+  PC: 'بيغاسوس (Pegasus)',
+  U2: 'إيزي جيت (easyJet)',
+  KL: 'كيه إل إم (KLM)',
+  LX: 'الخطوط السويسرية (Swiss)',
+  OS: 'الخطوط النمساوية (Austrian)',
+  TP: 'تاب البرتغالية (TAP)',
+  ZI: 'إيغل أزور (Aigle Azur)',
+  '5O': 'إيه إس إل فرنسا (ASL)'
+};
+
+const extraAirports = {
+  GJL: { flag: '🇩🇿', label: 'جيجل - الجزائر' },
+  BSK: { flag: '🇩🇿', label: 'بسكرة - الجزائر' },
+  BJA: { flag: '🇩🇿', label: 'بجاية - الجزائر' },
+  QSF: { flag: '🇩🇿', label: 'سطيف - الجزائر' },
+  BLJ: { flag: '🇩🇿', label: 'باتنة - الجزائر' },
+  TMR: { flag: '🇩🇿', label: 'تمنراست - الجزائر' },
+  TMX: { flag: '🇩🇿', label: 'تيميمون - الجزائر' },
+  HME: { flag: '🇩🇿', label: 'حاسي مسعود - الجزائر' },
+  GHA: { flag: '🇩🇿', label: 'غرداية - الجزائر' },
+  OGX: { flag: '🇩🇿', label: 'ورقلة - الجزائر' },
+  OUA: { flag: '🇩🇿', label: 'ورقلة - الجزائر' },
+  DJG: { flag: '🇩🇿', label: 'جانت - الجزائر' },
+  ELU: { flag: '🇩🇿', label: 'الوادي - الجزائر' },
+  TGR: { flag: '🇩🇿', label: 'تقرت - الجزائر' },
+  AZR: { flag: '🇩🇿', label: 'أدرار - الجزائر' },
+  CBH: { flag: '🇩🇿', label: 'بشار - الجزائر' },
+  TIN: { flag: '🇩🇿', label: 'تندوف - الجزائر' },
+  INZ: { flag: '🇩🇿', label: 'عين صالح - الجزائر' },
+  TEE: { flag: '🇩🇿', label: 'تبسة - الجزائر' },
+  VVZ: { flag: '🇩🇿', label: 'إيليزي - الجزائر' },
+  LOO: { flag: '🇩🇿', label: 'الأغواط - الجزائر' },
+  MUW: { flag: '🇩🇿', label: 'معسكر - الجزائر' },
+  CFK: { flag: '🇩🇿', label: 'الشلف - الجزائر' },
+  BUJ: { flag: '🇩🇿', label: 'بوسعادة - الجزائر' },
+  NCE: { flag: '🇫🇷', label: 'نيس - فرنسا' },
+  TLS: { flag: '🇫🇷', label: 'تولوز - فرنسا' },
+  BOD: { flag: '🇫🇷', label: 'بوردو - فرنسا' },
+  NTE: { flag: '🇫🇷', label: 'نانت - فرنسا' },
+  LIL: { flag: '🇫🇷', label: 'ليل - فرنسا' },
+  MPL: { flag: '🇫🇷', label: 'مونبلييه - فرنسا' },
+  BVA: { flag: '🇫🇷', label: 'باريس بوفيه - فرنسا' },
+  SXM: { flag: '🇫🇷', label: 'سانت مارتن' },
+  PMI: { flag: '🇪🇸', label: 'بالما دي مايوركا - إسبانيا' },
+  AGP: { flag: '🇪🇸', label: 'ملقة - إسبانيا' },
+  ALC: { flag: '🇪🇸', label: 'أليكانتي - إسبانيا' },
+  VLC: { flag: '🇪🇸', label: 'فالنسيا - إسبانيا' },
+  NAP: { flag: '🇮🇹', label: 'نابولي - إيطاليا' },
+  VCE: { flag: '🇮🇹', label: 'البندقية - إيطاليا' },
+  BLQ: { flag: '🇮🇹', label: 'بولونيا - إيطاليا' },
+  BGY: { flag: '🇮🇹', label: 'ميلانو بيرغامو - إيطاليا' },
+  DJE: { flag: '🇹🇳', label: 'جربة - تونس' },
+  MIR: { flag: '🇹🇳', label: 'المنستير - تونس' },
+  TNG: { flag: '🇲🇦', label: 'طنجة - المغرب' },
+  AGA: { flag: '🇲🇦', label: 'أكادير - المغرب' },
+  FEZ: { flag: '🇲🇦', label: 'فاس - المغرب' }
+};
+
+function getAirportDisplay(code) {
+  const upper = (code || '').toUpperCase();
+  const found = worldAirports.find(a => a.code === upper);
+  if (found) {
+    const cityPart = found.name.includes(' - ') ? found.name.split(' - ').pop() : found.country;
+    const label = cityPart === found.country ? found.country : `${cityPart} - ${found.country}`;
+    return { flag: found.flag, code: upper, label };
+  }
+  if (extraAirports[upper]) {
+    return { flag: extraAirports[upper].flag, code: upper, label: extraAirports[upper].label };
+  }
+  return { flag: '🌍', code: upper || '—', label: 'مطار دولي' };
+}
+
+function getAirlineDisplay(code, fallback) {
+  const upper = (code || '').toUpperCase();
+  return airlineNames[upper] || fallback || upper || 'شركة طيران';
+}
+
+function formatDurationAr(durationMin, fallback) {
+  if (!durationMin) return fallback || 'رحلة جوية';
+  const h = Math.floor(durationMin / 60);
+  const m = durationMin % 60;
+  if (h === 0) return `${m} دقيقة`;
+  if (m === 0) return `${h} ساعة`;
+  return `${h}س ${m}د`;
+}
+
 function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
   const container = document.getElementById('flightsContainer');
   if (!container) return;
@@ -266,13 +382,19 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
   const passengerCount = Math.max(1, parseInt(document.getElementById('passengerCount')?.value || '1', 10));
 
   container.innerHTML = sorted.map(f => {
+    const fromInfo = getAirportDisplay(f.from);
+    const toInfo = getAirportDisplay(f.to);
+    const airlineTitle = getAirlineDisplay(f.code, f.airline);
+    const durationText = formatDurationAr(f.durationMin, f.duration);
+    const logoUrl = `https://pics.avs.io/120/120/${encodeURIComponent(f.code || 'TP')}.png`;
+
     const checkoutParams = new URLSearchParams({
-      airline: f.airline,
+      airline: airlineTitle,
       code: f.code,
       from: f.from,
       to: f.to,
       time: f.departTime,
-      duration: f.duration,
+      duration: durationText,
       stops: String(f.stops),
       priceUSD: String(f.priceUSD),
       source: f.source,
@@ -280,27 +402,34 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
       passengers: String(passengerCount)
     });
     return `
-    <div class="flight-card-3d">
+    <div class="flight-card-3d flight-card-pro">
       <div class="airline-info">
-        <div class="airline-logo">${f.code}</div>
+        <div class="airline-logo airline-logo-img">
+          <img src="${logoUrl}" alt="${airlineTitle}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+          <span class="airline-fallback" style="display:none;">${f.code}</span>
+        </div>
         <div>
-          <div class="airline-name">${f.airline}</div>
-          <span class="flight-badge">${f.badge} • ${f.source}</span>
+          <div class="airline-name">${airlineTitle}</div>
+          <span class="flight-badge">${f.badge} • ${f.code}</span>
         </div>
       </div>
-      <div class="route-timeline">
-        <div class="time-point">
-          <div class="time">${f.departTime}</div>
-          <div class="code">${f.from}</div>
+      <div class="route-timeline route-timeline-pro">
+        <div class="time-point airport-point">
+          <div class="airport-flag">${fromInfo.flag}</div>
+          <div class="code">${fromInfo.code}</div>
+          <div class="airport-country">(${fromInfo.label})</div>
+          <div class="time airport-time">${f.departTime}</div>
         </div>
-        <div class="flight-path">
-          <span class="duration">${f.duration}</span>
-          <div class="path-line"><i data-lucide="plane"></i></div>
+        <div class="flight-path flight-path-pro">
+          <span class="duration">${durationText}</span>
+          <div class="path-line path-line-pro"><i data-lucide="plane"></i></div>
           <span class="stops-label">${f.stops === 0 ? 'مباشر' : `توقف ${f.stops}`}</span>
         </div>
-        <div class="time-point">
-          <div class="time">${f.arriveTime}</div>
-          <div class="code">${f.to}</div>
+        <div class="time-point airport-point">
+          <div class="airport-flag">${toInfo.flag}</div>
+          <div class="code">${toInfo.code}</div>
+          <div class="airport-country">(${toInfo.label})</div>
+          <div class="time airport-time">${f.arriveTime}</div>
         </div>
       </div>
       <div class="price-action">
