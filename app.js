@@ -651,6 +651,8 @@ function applyLanguage(lang) {
   localStorage.setItem('skysnatch_lang', lang);
 
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  const setHTML = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+
   const navLinks = document.querySelectorAll('.nav-links .nav-link span');
   if (navLinks[0]) navLinks[0].textContent = t.navHome;
   if (navLinks[1]) navLinks[1].textContent = t.navSearch;
@@ -661,6 +663,94 @@ function applyLanguage(lang) {
   setText('.welcome-cta span', t.welcomeCta);
   setText('.btn-secondary-glass span', t.welcomeRadar);
   setText('.hero-badge span', t.heroBadge);
+
+  const extra = {
+    ar: {
+      welcomeTitle: 'سافر حول العالم <span class="highlight-text">بأرخص مما تتخيل</span>',
+      welcomeDesc: '<strong>SkySnatch</strong> هو محرك بحث عالمي يراقب أكثر من 720 شركة طيران لحظة بلحظة لاقتناص أرخص التذاكر وأفضل الصفقات.',
+      heroTitle: 'اكتشف أرخص تذاكر الطيران <span class="highlight-text">في كل أنحاء العالم</span>',
+      heroSub: 'نراقب الأسعار لحظة بلحظة عبر جميع القارات لنمنحك أرخص رحلة ممكنة.',
+      stats: ['دولة متصلة', 'متوسط التوفير', 'رسوم خفية'],
+      cabins: ['اقتصادي', 'اقتصادي ممتاز', 'رجال الأعمال', 'الدرجة الأولى'],
+      dealsTitle: 'أرخص العروض العالمية اليوم',
+      dealsSub: 'تذاكر مخفضة تم رصدها عبر محركنا الذكي من أشهر المطارات',
+      radarTitle: 'رادار أخطاء التسعير (Error Fares)',
+      radarSub: 'تذاكر بأسعار منخفضة جداً بسبب أخطاء مؤقتة في أنظمة شركات الطيران!',
+      legal: ['سياسة الخصوصية', 'شروط الاستخدام', 'إخلاء المسؤولية', 'من نحن واتصل بنا'],
+      summaryDefault: 'عرض أرخص الرحلات المتاحة الآن'
+    },
+    en: {
+      welcomeTitle: 'Travel the world <span class="highlight-text">for less than you think</span>',
+      welcomeDesc: '<strong>SkySnatch</strong> is a global flight engine monitoring 720+ airlines to catch the cheapest tickets and best deals.',
+      heroTitle: 'Discover the cheapest flights <span class="highlight-text">around the world</span>',
+      heroSub: 'We track prices in real time across every continent to find your lowest fare.',
+      stats: ['Connected Countries', 'Average Savings', 'Hidden Fees'],
+      cabins: ['Economy', 'Premium Economy', 'Business', 'First Class'],
+      dealsTitle: 'Cheapest Global Deals Today',
+      dealsSub: 'Discounted tickets spotted by our smart engine from top airports',
+      radarTitle: 'Error Fares Radar',
+      radarSub: 'Ultra-cheap tickets caused by temporary airline pricing glitches!',
+      legal: ['Privacy Policy', 'Terms of Service', 'Disclaimer', 'About & Contact'],
+      summaryDefault: 'Showing the cheapest available flights now'
+    },
+    fr: {
+      welcomeTitle: 'Voyagez dans le monde <span class="highlight-text">à prix mini</span>',
+      welcomeDesc: '<strong>SkySnatch</strong> surveille +720 compagnies aériennes pour dénicher les billets les moins chers.',
+      heroTitle: 'Découvrez les vols les moins chers <span class="highlight-text">dans le monde entier</span>',
+      heroSub: 'Nous suivons les prix en temps réel sur tous les continents.',
+      stats: ['Pays connectés', 'Économie moyenne', 'Frais cachés'],
+      cabins: ['Économique', 'Éco Premium', 'Affaires', 'Première'],
+      dealsTitle: 'Meilleures offres mondiales du jour',
+      dealsSub: 'Billets à prix réduit détectés depuis les principaux aéroports',
+      radarTitle: 'Radar des erreurs de prix',
+      radarSub: 'Billets ultra-bas dus à des erreurs temporaires des compagnies !',
+      legal: ['Confidentialité', 'Conditions', 'Avertissement', 'À propos & Contact'],
+      summaryDefault: 'Affichage des vols les moins chers disponibles'
+    },
+    es: {
+      welcomeTitle: 'Viaja por el mundo <span class="highlight-text">por menos de lo que imaginas</span>',
+      welcomeDesc: '<strong>SkySnatch</strong> monitorea +720 aerolíneas para encontrar los vuelos más baratos.',
+      heroTitle: 'Descubre los vuelos más baratos <span class="highlight-text">en todo el mundo</span>',
+      heroSub: 'Rastreamos precios en tiempo real en todos los continentes.',
+      stats: ['Países conectados', 'Ahorro promedio', 'Cargos ocultos'],
+      cabins: ['Económica', 'Económica Premium', 'Ejecutiva', 'Primera Clase'],
+      dealsTitle: 'Ofertas globales más baratas hoy',
+      dealsSub: 'Billetes con descuento detectados desde los principales aeropuertos',
+      radarTitle: 'Radar de tarifas de error',
+      radarSub: '¡Vuelos súper baratos por errores temporales de aerolíneas!',
+      legal: ['Privacidad', 'Términos', 'Aviso legal', 'Nosotros y Contacto'],
+      summaryDefault: 'Mostrando los vuelos más baratos disponibles'
+    },
+    de: {
+      welcomeTitle: 'Reise um die Welt <span class="highlight-text">günstiger als gedacht</span>',
+      welcomeDesc: '<strong>SkySnatch</strong> überwacht über 720 Airlines für die günstigsten Flugtickets.',
+      heroTitle: 'Entdecke die günstigsten Flüge <span class="highlight-text">weltweit</span>',
+      heroSub: 'Wir verfolgen Preise in Echtzeit auf allen Kontinenten.',
+      stats: ['Verbundene Länder', 'Ø Ersparnis', 'Versteckte Gebühren'],
+      cabins: ['Economy', 'Premium Economy', 'Business', 'First Class'],
+      dealsTitle: 'Günstigste Welt-Deals heute',
+      dealsSub: 'Reduzierte Tickets von den wichtigsten Flughäfen',
+      radarTitle: 'Error-Fares-Radar',
+      radarSub: 'Extrem günstige Tickets durch vorübergehende Preisfehler!',
+      legal: ['Datenschutz', 'AGB', 'Haftungsausschluss', 'Über uns & Kontakt'],
+      summaryDefault: 'Die günstigsten verfügbaren Flüge werden angezeigt'
+    }
+  }[lang] || {};
+
+  if (extra.welcomeTitle) {
+    setHTML('.welcome-title', extra.welcomeTitle);
+    setHTML('.welcome-desc', extra.welcomeDesc);
+    setHTML('.hero-title', extra.heroTitle);
+    setText('.hero-subtitle', extra.heroSub);
+    document.querySelectorAll('.stat-label').forEach((el, i) => { if (extra.stats[i]) el.textContent = extra.stats[i]; });
+    document.querySelectorAll('#cabinClass option').forEach((el, i) => { if (extra.cabins[i]) el.textContent = extra.cabins[i]; });
+    setText('#deals-section .section-title', extra.dealsTitle);
+    setText('#deals-section .section-subtitle', extra.dealsSub);
+    setText('#radar-section .section-title', extra.radarTitle);
+    setText('#radar-section .section-subtitle', extra.radarSub);
+    document.querySelectorAll('.legal-link-btn').forEach((el, i) => { if (extra.legal[i]) el.textContent = extra.legal[i]; });
+    if (!lastFetchedFlights.length) setText('#resultsSummary', extra.summaryDefault);
+  }
 
   setText('.trip-tab[data-type="roundtrip"] span', t.tabRound);
   setText('.trip-tab[data-type="oneway"] span', t.tabOne);
@@ -731,17 +821,23 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
         <span class="dropdown-item-sub">مطارات دولية</span>
       </div>
     `).join('');
-
-    menu.querySelectorAll('.dropdown-item[data-country]').forEach(item => {
-      item.addEventListener('click', () => {
-        const chosen = item.dataset.country;
-        input.value = chosen;
-        populateAirportsForCountry(chosen, airportSelectId);
-        menu.classList.remove('open');
-        arrow.classList.remove('open');
-      });
-    });
   }
+
+  function selectCountryItem(e) {
+    const item = e.target.closest('.dropdown-item[data-country]');
+    if (!item) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const chosen = item.dataset.country;
+    input.value = chosen;
+    populateAirportsForCountry(chosen, airportSelectId);
+    menu.classList.remove('open');
+    arrow.classList.remove('open');
+    input.blur();
+  }
+
+  menu.addEventListener('pointerdown', selectCountryItem);
+  menu.addEventListener('click', selectCountryItem);
 
   arrow.addEventListener('click', (e) => {
     e.stopPropagation();
