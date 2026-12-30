@@ -34,50 +34,101 @@ function extractIATA(str, fallback) {
 // International Airports by Country
 // ==========================================
 const worldAirports = [
-  // الجزائر
+  // العالم العربي
   { flag: '🇩🇿', country: 'الجزائر', name: 'مطار هواري بومدين الدولي - الجزائر', code: 'ALG' },
   { flag: '🇩🇿', country: 'الجزائر', name: 'مطار أحمد بن بلة الدولي - وهران', code: 'ORN' },
   { flag: '🇩🇿', country: 'الجزائر', name: 'مطار محمد بوضياف الدولي - قسنطينة', code: 'CZL' },
   { flag: '🇩🇿', country: 'الجزائر', name: 'مطار رابح بيطاط الدولي - عنابة', code: 'AAE' },
   { flag: '🇩🇿', country: 'الجزائر', name: 'مطار زناتة الدولي - تلمسان', code: 'TLM' },
-  // الإمارات
-  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار دبي الدولي', code: 'DXB' },
-  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار زايد الدولي - أبوظبي', code: 'AUH' },
-  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار الشارقة الدولي', code: 'SHJ' },
-  // السعودية
-  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك خالد الدولي - الرياض', code: 'RUH' },
-  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك عبدالعزيز الدولي - جدة', code: 'JED' },
-  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك فهد الدولي - الدمام', code: 'DMM' },
-  // مصر
-  { flag: '🇪🇬', country: 'مصر', name: 'مطار القاهرة الدولي', code: 'CAI' },
-  { flag: '🇪🇬', country: 'مصر', name: 'مطار برج العرب الدولي - الإسكندرية', code: 'HBE' },
-  { flag: '🇪🇬', country: 'مصر', name: 'مطار شرم الشيخ الدولي', code: 'SSH' },
-  // المغرب وتونس
   { flag: '🇲🇦', country: 'المغرب', name: 'مطار محمد الخامس الدولي - الدار البيضاء', code: 'CMN' },
   { flag: '🇲🇦', country: 'المغرب', name: 'مطار مراكش المنارة الدولي', code: 'RAK' },
   { flag: '🇹🇳', country: 'تونس', name: 'مطار تونس قرطاج الدولي', code: 'TUN' },
-  // فرنسا
+  { flag: '🇱🇾', country: 'ليبيا', name: 'مطار معيتيقة الدولي - طرابلس', code: 'MJI' },
+  { flag: '🇪🇬', country: 'مصر', name: 'مطار القاهرة الدولي', code: 'CAI' },
+  { flag: '🇪🇬', country: 'مصر', name: 'مطار برج العرب الدولي - الإسكندرية', code: 'HBE' },
+  { flag: '🇪🇬', country: 'مصر', name: 'مطار شرم الشيخ الدولي', code: 'SSH' },
+  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك خالد الدولي - الرياض', code: 'RUH' },
+  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك عبدالعزيز الدولي - جدة', code: 'JED' },
+  { flag: '🇸🇦', country: 'السعودية', name: 'مطار الملك فهد الدولي - الدمام', code: 'DMM' },
+  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار دبي الدولي', code: 'DXB' },
+  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار زايد الدولي - أبوظبي', code: 'AUH' },
+  { flag: '🇦🇪', country: 'الإمارات', name: 'مطار الشارقة الدولي', code: 'SHJ' },
+  { flag: '🇶🇦', country: 'قطر', name: 'مطار حمد الدولي - الدوحة', code: 'DOH' },
+  { flag: '🇰🇼', country: 'الكويت', name: 'مطار الكويت الدولي', code: 'KWI' },
+  { flag: '🇧🇭', country: 'البحرين', name: 'مطار البحرين الدولي', code: 'BAH' },
+  { flag: '🇴🇲', country: 'عمان', name: 'مطار مسقط الدولي', code: 'MCT' },
+  { flag: '🇯🇴', country: 'الأردن', name: 'مطار الملكة علياء الدولي - عمان', code: 'AMM' },
+  { flag: '🇱🇧', country: 'لبنان', name: 'مطار رفيق الحريري الدولي - بيروت', code: 'BEY' },
+  { flag: '🇮🇶', country: 'العراق', name: 'مطار بغداد الدولي', code: 'BGW' },
+  { flag: '🇲🇷', country: 'موريتانيا', name: 'مطار نواكشوط الدولي', code: 'NKC' },
+  { flag: '🇸🇩', country: 'السودان', name: 'مطار بورتسودان الدولي', code: 'PZU' },
+  // أوروبا
   { flag: '🇫🇷', country: 'فرنسا', name: 'مطار باريس شارل ديغول الدولي', code: 'CDG' },
   { flag: '🇫🇷', country: 'فرنسا', name: 'مطار باريس أورلي الدولي', code: 'ORY' },
   { flag: '🇫🇷', country: 'فرنسا', name: 'مطار ليون سانت إكزوبيري الدولي', code: 'LYS' },
   { flag: '🇫🇷', country: 'فرنسا', name: 'مطار مارسيليا بروفانس الدولي', code: 'MRS' },
-  // تركيا
   { flag: '🇹🇷', country: 'تركيا', name: 'مطار إسطنبول الدولي', code: 'IST' },
   { flag: '🇹🇷', country: 'تركيا', name: 'مطار صبيحة كوكجن الدولي - إسطنبول', code: 'SAW' },
   { flag: '🇹🇷', country: 'تركيا', name: 'مطار أنطاليا الدولي', code: 'AYT' },
-  // بريطانيا وأوروبا
   { flag: '🇬🇧', country: 'بريطانيا', name: 'مطار لندن هيثرو الدولي', code: 'LHR' },
   { flag: '🇬🇧', country: 'بريطانيا', name: 'مطار لندن غاتويك الدولي', code: 'LGW' },
   { flag: '🇪🇸', country: 'إسبانيا', name: 'مطار مدريد باراخاس الدولي', code: 'MAD' },
   { flag: '🇪🇸', country: 'إسبانيا', name: 'مطار برشلونة الدولي', code: 'BCN' },
   { flag: '🇮🇹', country: 'إيطاليا', name: 'مطار روما فيوميتشينو الدولي', code: 'FCO' },
+  { flag: '🇮🇹', country: 'إيطاليا', name: 'مطار ميلانو مالبينسا الدولي', code: 'MXP' },
   { flag: '🇩🇪', country: 'ألمانيا', name: 'مطار فرانكفورت الدولي', code: 'FRA' },
-  // أمريكا وآسيا
-  { flag: '🇺🇸', country: 'أمريكا', name: 'مطار جون كينيدي الدولي - نيويورك', code: 'JFK' },
-  { flag: '🇨🇦', country: 'كندا', name: 'مطار مونتريال ترودو الدولي', code: 'YUL' },
+  { flag: '🇩🇪', country: 'ألمانيا', name: 'مطار ميونخ الدولي', code: 'MUC' },
+  { flag: '🇳🇱', country: 'هولندا', name: 'مطار أمستردام سخيبول الدولي', code: 'AMS' },
+  { flag: '🇧🇪', country: 'بلجيكا', name: 'مطار بروكسل الدولي', code: 'BRU' },
+  { flag: '🇨🇭', country: 'سويسرا', name: 'مطار زيورخ الدولي', code: 'ZRH' },
+  { flag: '🇨🇭', country: 'سويسرا', name: 'مطار جنيف الدولي', code: 'GVA' },
+  { flag: '🇦🇹', country: 'النمسا', name: 'مطار فيينا الدولي', code: 'VIE' },
+  { flag: '🇵🇹', country: 'البرتغال', name: 'مطار لشبونة الدولي', code: 'LIS' },
+  { flag: '🇬🇷', country: 'اليونان', name: 'مطار أثينا الدولي', code: 'ATH' },
+  { flag: '🇵🇱', country: 'بولندا', name: 'مطار وارسو شوبان الدولي', code: 'WAW' },
+  { flag: '🇨🇿', country: 'التشيك', name: 'مطار براغ الدولي', code: 'PRG' },
+  { flag: '🇭🇺', country: 'المجر', name: 'مطار بودابست الدولي', code: 'BUD' },
+  { flag: '🇸🇪', country: 'السويد', name: 'مطار ستوكهولم أرلاندا الدولي', code: 'ARN' },
+  { flag: '🇳🇴', country: 'النرويج', name: 'مطار أوسلو الدولي', code: 'OSL' },
+  { flag: '🇩🇰', country: 'الدنمارك', name: 'مطار كوبنهاغن الدولي', code: 'CPH' },
+  { flag: '🇫🇮', country: 'فنلندا', name: 'مطار هلسنكي الدولي', code: 'HEL' },
+  { flag: '🇮🇪', country: 'أيرلندا', name: 'مطار دبلن الدولي', code: 'DUB' },
+  { flag: '🇷🇺', country: 'روسيا', name: 'مطار شيريميتيفو الدولي - موسكو', code: 'SVO' },
+  { flag: '🇷🇴', country: 'رومانيا', name: 'مطار بوخارست الدولي', code: 'OTP' },
+  // آسيا
   { flag: '🇯🇵', country: 'اليابان', name: 'مطار طوكيو هانيدا الدولي', code: 'HND' },
+  { flag: '🇰🇷', country: 'كوريا الجنوبية', name: 'مطار إنتشون الدولي - سيول', code: 'ICN' },
+  { flag: '🇨🇳', country: 'الصين', name: 'مطار بكين العاصمة الدولي', code: 'PEK' },
+  { flag: '🇨🇳', country: 'الصين', name: 'مطار شنغهاي بودونغ الدولي', code: 'PVG' },
   { flag: '🇲🇾', country: 'ماليزيا', name: 'مطار كوالالمبور الدولي', code: 'KUL' },
-  { flag: '🇸🇬', country: 'سنغافورة', name: 'مطار شانغي الدولي - سنغافورة', code: 'SIN' }
+  { flag: '🇸🇬', country: 'سنغافورة', name: 'مطار شانغي الدولي - سنغافورة', code: 'SIN' },
+  { flag: '🇹🇭', country: 'تايلاند', name: 'مطار سوفارنابومي الدولي - بانكوك', code: 'BKK' },
+  { flag: '🇮🇩', country: 'إندونيسيا', name: 'مطار بالي نغوراه راي الدولي', code: 'DPS' },
+  { flag: '🇮🇳', country: 'الهند', name: 'مطار إنديرا غاندي الدولي - نيودلهي', code: 'DEL' },
+  { flag: '🇵🇰', country: 'باكستان', name: 'مطار إسلام أباد الدولي', code: 'ISB' },
+  { flag: '🇵🇭', country: 'الفلبين', name: 'مطار مانيلا الدولي', code: 'MNL' },
+  { flag: '🇻🇳', country: 'فيتنام', name: 'مطار تان سون نهات - هو تشي منه', code: 'SGN' },
+  { flag: '🇦🇿', country: 'أذربيجان', name: 'مطار حيدر علييف الدولي - باكو', code: 'GYD' },
+  { flag: '🇬🇪', country: 'جورجيا', name: 'مطار تبليسي الدولي', code: 'TBS' },
+  { flag: '🇲🇻', country: 'المالديف', name: 'مطار فيلانا الدولي - ماليه', code: 'MLE' },
+  // الأمريكتان وأوقيانوسيا
+  { flag: '🇺🇸', country: 'أمريكا', name: 'مطار جون كينيدي الدولي - نيويورك', code: 'JFK' },
+  { flag: '🇺🇸', country: 'أمريكا', name: 'مطار لوس أنجلوس الدولي', code: 'LAX' },
+  { flag: '🇺🇸', country: 'أمريكا', name: 'مطار ميامي الدولي', code: 'MIA' },
+  { flag: '🇨🇦', country: 'كندا', name: 'مطار مونتريال ترودو الدولي', code: 'YUL' },
+  { flag: '🇨🇦', country: 'كندا', name: 'مطار تورونتو بيرسون الدولي', code: 'YYZ' },
+  { flag: '🇧🇷', country: 'البرازيل', name: 'مطار غواروليوس الدولي - ساو باولو', code: 'GRU' },
+  { flag: '🇲🇽', country: 'المكسيك', name: 'مطار مكسيكو سيتي الدولي', code: 'MEX' },
+  { flag: '🇦🇷', country: 'الأرجنتين', name: 'مطار إيزيزا الدولي - بوينس آيرس', code: 'EZE' },
+  { flag: '🇨🇴', country: 'كولومبيا', name: 'مطار إل دورادو الدولي - بوغوتا', code: 'BOG' },
+  { flag: '🇦🇺', country: 'أستراليا', name: 'مطار سيدني الدولي', code: 'SYD' },
+  { flag: '🇳🇿', country: 'نيوزيلندا', name: 'مطار أوكلاند الدولي', code: 'AKL' },
+  // أفريقيا
+  { flag: '🇿🇦', country: 'جنوب أفريقيا', name: 'مطار أو آر تامبو - جوهانسبرغ', code: 'JNB' },
+  { flag: '🇳🇬', country: 'نيجيريا', name: 'مطار مورتالا محمد الدولي - لاغوس', code: 'LOS' },
+  { flag: '🇰🇪', country: 'كينيا', name: 'مطار جومو كينياتا - نيروبي', code: 'NBO' },
+  { flag: '🇸🇳', country: 'السنغال', name: 'مطار بليز دياغني - داكار', code: 'DSS' },
+  { flag: '🇪🇹', country: 'إثيوبيا', name: 'مطار بولي الدولي - أديس أبابا', code: 'ADD' }
 ];
 
 // ==========================================
@@ -94,9 +145,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 7000) {
 }
 
 async function fetchTravelpayouts(originCode, destCode, departMonth) {
+  const destParam = destCode ? `&destination=${destCode}` : '';
+  const limit = destCode ? 10 : 15;
   const queries = [
-    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&departure_at=${departMonth}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`,
-    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}&destination=${destCode}&currency=usd&sorting=price&limit=10&token=${TP_TOKEN}`
+    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}${destParam}&departure_at=${departMonth}&currency=usd&sorting=price&limit=${limit}&token=${TP_TOKEN}`,
+    `https://api.travelpayouts.com/aviasales/v3/prices_for_dates?origin=${originCode}${destParam}&currency=usd&sorting=price&limit=${limit}&token=${TP_TOKEN}`
   ];
 
   for (const apiUrl of queries) {
@@ -117,8 +170,8 @@ async function fetchTravelpayouts(originCode, destCode, departMonth) {
             source: 'Travelpayouts',
             airline: item.airline || 'طيران دولي',
             code: item.airline || 'TP',
-            from: originCode,
-            to: destCode,
+            from: item.origin || originCode,
+            to: item.destination || destCode || '—',
             departTime: item.departure_at ? item.departure_at.slice(11, 16) : '09:00',
             arriveTime: '—',
             duration: item.duration ? `${Math.floor(item.duration / 60)}س ${item.duration % 60}د` : 'رحلة دولية',
@@ -458,25 +511,80 @@ setupCountryOnlyDropdown('destInput', 'destArrow', 'destDropdown', 'destAirportS
 populateAirportsForCountry('الجزائر', 'originAirportSelect');
 populateAirportsForCountry('فرنسا', 'destAirportSelect');
 
+// ==========================================
+// Trip Type Tabs (Roundtrip / One-way / Anywhere)
+// ==========================================
+const returnDateGroup = document.getElementById('returnDateGroup');
+const returnDateInput = document.getElementById('returnDate');
+const destInputEl = document.getElementById('destInput');
+const destWrapEl = destInputEl?.closest('.custom-select-wrap');
+let savedDestCountry = destInputEl?.value || 'فرنسا';
+
+document.querySelectorAll('.trip-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.trip-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentTripType = tab.dataset.type || 'roundtrip';
+
+    if (currentTripType === 'oneway') {
+      if (returnDateGroup) returnDateGroup.style.display = 'none';
+      if (returnDateInput) returnDateInput.required = false;
+      if (destWrapEl) destWrapEl.style.display = '';
+      if (destInputEl) {
+        destInputEl.required = true;
+        if (destInputEl.value === 'كل العالم (أرخص وجهة)') destInputEl.value = savedDestCountry;
+      }
+    } else if (currentTripType === 'anywhere') {
+      if (returnDateGroup) returnDateGroup.style.display = 'none';
+      if (returnDateInput) returnDateInput.required = false;
+      if (destInputEl && destInputEl.value !== 'كل العالم (أرخص وجهة)') {
+        savedDestCountry = destInputEl.value;
+      }
+      if (destInputEl) {
+        destInputEl.value = 'كل العالم (أرخص وجهة)';
+        destInputEl.required = false;
+      }
+      if (destWrapEl) destWrapEl.style.display = 'none';
+    } else {
+      if (returnDateGroup) returnDateGroup.style.display = '';
+      if (destWrapEl) destWrapEl.style.display = '';
+      if (destInputEl) {
+        destInputEl.required = true;
+        if (destInputEl.value === 'كل العالم (أرخص وجهة)') destInputEl.value = savedDestCountry;
+      }
+    }
+  });
+});
+
 // Override search submit to use the selected international airport codes
 document.getElementById('flightSearchForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const originCode = document.getElementById('originAirportSelect')?.value || 'ALG';
-  const destCode = document.getElementById('destAirportSelect')?.value || 'CDG';
+  const destCode = currentTripType === 'anywhere'
+    ? ''
+    : (document.getElementById('destAirportSelect')?.value || 'CDG');
   const departDate = document.getElementById('departDate')?.value || '2027-01-10';
 
   const summary = document.getElementById('resultsSummary');
-  if (summary) summary.textContent = `جاري البحث المباشر (${originCode} ✈ ${destCode})...`;
+  if (summary) {
+    summary.textContent = currentTripType === 'anywhere'
+      ? `جاري البحث عن أرخص الوجهات في العالم انطلاقاً من ${originCode}...`
+      : `جاري البحث المباشر (${originCode} ✈ ${destCode})...`;
+  }
 
-  const [tpResults, dfResults] = await Promise.all([
-    fetchTravelpayouts(originCode, destCode, departDate.slice(0, 7)),
-    fetchDuffel(originCode, destCode, departDate)
-  ]);
+  const [tpResults, dfResults] = currentTripType === 'anywhere'
+    ? [await fetchTravelpayouts(originCode, '', departDate.slice(0, 7)), []]
+    : await Promise.all([
+        fetchTravelpayouts(originCode, destCode, departDate.slice(0, 7)),
+        fetchDuffel(originCode, destCode, departDate)
+      ]);
 
   lastFetchedFlights = [...tpResults, ...dfResults];
   if (summary) {
     summary.textContent = lastFetchedFlights.length
-      ? `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية (${originCode} ✈ ${destCode})`
+      ? (currentTripType === 'anywhere'
+          ? `تم العثور على ${lastFetchedFlights.length} وجهة رخيصة انطلاقاً من ${originCode}`
+          : `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية (${originCode} ✈ ${destCode})`)
       : `لم تتوفر رحلات مباشرة لهذا التاريخ، جرب تاريخاً أو مطاراً آخر.`;
   }
   renderFlights(lastFetchedFlights);
