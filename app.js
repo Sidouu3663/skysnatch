@@ -19,6 +19,7 @@ let currentCurrency = 'USD';
 let currentSort = 'cheapest';
 let currentTripType = 'roundtrip';
 let lastFetchedFlights = [];
+let currentLang = localStorage.getItem('skysnatch_lang') || 'ar';
 
 function formatPrice(usdAmount) {
   const { symbol, rate } = currencies[currentCurrency];
@@ -342,56 +343,319 @@ const extraAirports = {
   IST: { flag: '🇹🇷', label: 'إسطنبول - تركيا' }
 };
 
+const countryTranslations = {
+  'الجزائر': { en: 'Algeria', fr: 'Algérie', es: 'Argelia', de: 'Algerien' },
+  'المغرب': { en: 'Morocco', fr: 'Maroc', es: 'Marruecos', de: 'Marokko' },
+  'تونس': { en: 'Tunisia', fr: 'Tunisie', es: 'Túnez', de: 'Tunesien' },
+  'ليبيا': { en: 'Libya', fr: 'Libye', es: 'Libia', de: 'Libyen' },
+  'مصر': { en: 'Egypt', fr: 'Égypte', es: 'Egipto', de: 'Ägypten' },
+  'السعودية': { en: 'Saudi Arabia', fr: 'Arabie saoudite', es: 'Arabia Saudita', de: 'Saudi-Arabien' },
+  'الإمارات': { en: 'UAE', fr: 'Émirats arabes unis', es: 'Emiratos Árabes', de: 'VAE' },
+  'قطر': { en: 'Qatar', fr: 'Qatar', es: 'Catar', de: 'Katar' },
+  'الكويت': { en: 'Kuwait', fr: 'Koweït', es: 'Kuwait', de: 'Kuwait' },
+  'البحرين': { en: 'Bahrain', fr: 'Bahreïn', es: 'Baréin', de: 'Bahrain' },
+  'عمان': { en: 'Oman', fr: 'Oman', es: 'Omán', de: 'Oman' },
+  'الأردن': { en: 'Jordan', fr: 'Jordanie', es: 'Jordania', de: 'Jordanien' },
+  'لبنان': { en: 'Lebanon', fr: 'Liban', es: 'Líbano', de: 'Libanon' },
+  'العراق': { en: 'Iraq', fr: 'Irak', es: 'Irak', de: 'Irak' },
+  'موريتانيا': { en: 'Mauritania', fr: 'Mauritanie', es: 'Mauritania', de: 'Mauretanien' },
+  'السودان': { en: 'Sudan', fr: 'Soudan', es: 'Sudán', de: 'Sudan' },
+  'فرنسا': { en: 'France', fr: 'France', es: 'Francia', de: 'Frankreich' },
+  'تركيا': { en: 'Turkey', fr: 'Turquie', es: 'Turquía', de: 'Türkei' },
+  'بريطانيا': { en: 'United Kingdom', fr: 'Royaume-Uni', es: 'Reino Unido', de: 'Vereinigtes Königreich' },
+  'إسبانيا': { en: 'Spain', fr: 'Espagne', es: 'España', de: 'Spanien' },
+  'إيطاليا': { en: 'Italy', fr: 'Italie', es: 'Italia', de: 'Italien' },
+  'ألمانيا': { en: 'Germany', fr: 'Allemagne', es: 'Alemania', de: 'Deutschland' },
+  'هولندا': { en: 'Netherlands', fr: 'Pays-Bas', es: 'Países Bajos', de: 'Niederlande' },
+  'بلجيكا': { en: 'Belgium', fr: 'Belgique', es: 'Bélgica', de: 'Belgien' },
+  'سويسرا': { en: 'Switzerland', fr: 'Suisse', es: 'Suiza', de: 'Schweiz' },
+  'النمسا': { en: 'Austria', fr: 'Autriche', es: 'Austria', de: 'Österreich' },
+  'البرتغال': { en: 'Portugal', fr: 'Portugal', es: 'Portugal', de: 'Portugal' },
+  'اليونان': { en: 'Greece', fr: 'Grèce', es: 'Grecia', de: 'Griechenland' },
+  'بولندا': { en: 'Poland', fr: 'Pologne', es: 'Polonia', de: 'Polen' },
+  'التشيك': { en: 'Czech Republic', fr: 'Tchéquie', es: 'República Checa', de: 'Tschechien' },
+  'المجر': { en: 'Hungary', fr: 'Hongrie', es: 'Hungría', de: 'Ungarn' },
+  'السويد': { en: 'Sweden', fr: 'Suède', es: 'Suecia', de: 'Schweden' },
+  'النرويج': { en: 'Norway', fr: 'Norvège', es: 'Noruega', de: 'Norwegen' },
+  'الدنمارك': { en: 'Denmark', fr: 'Danemark', es: 'Dinamarca', de: 'Dänemark' },
+  'فنلندا': { en: 'Finland', fr: 'Finlande', es: 'Finlandia', de: 'Finnland' },
+  'أيرلندا': { en: 'Ireland', fr: 'Irlande', es: 'Irlanda', de: 'Irland' },
+  'روسيا': { en: 'Russia', fr: 'Russie', es: 'Rusia', de: 'Russland' },
+  'رومانيا': { en: 'Romania', fr: 'Roumanie', es: 'Rumania', de: 'Rumänien' },
+  'اليابان': { en: 'Japan', fr: 'Japon', es: 'Japón', de: 'Japan' },
+  'كوريا الجنوبية': { en: 'South Korea', fr: 'Corée du Sud', es: 'Corea del Sur', de: 'Südkorea' },
+  'الصين': { en: 'China', fr: 'Chine', es: 'China', de: 'China' },
+  'ماليزيا': { en: 'Malaysia', fr: 'Malaisie', es: 'Malasia', de: 'Malaysia' },
+  'سنغافورة': { en: 'Singapore', fr: 'Singapour', es: 'Singapur', de: 'Singapur' },
+  'تايلاند': { en: 'Thailand', fr: 'Thaïlande', es: 'Tailandia', de: 'Thailand' },
+  'إندونيسيا': { en: 'Indonesia', fr: 'Indonésie', es: 'Indonesia', de: 'Indonesien' },
+  'الهند': { en: 'India', fr: 'Inde', es: 'India', de: 'Indien' },
+  'باكستان': { en: 'Pakistan', fr: 'Pakistan', es: 'Pakistán', de: 'Pakistan' },
+  'الفلبين': { en: 'Philippines', fr: 'Philippines', es: 'Filipinas', de: 'Philippinen' },
+  'فيتنام': { en: 'Vietnam', fr: 'Viêt Nam', es: 'Vietnam', de: 'Vietnam' },
+  'أذربيجان': { en: 'Azerbaijan', fr: 'Azerbaïdjan', es: 'Azerbaiyán', de: 'Aserbaidschan' },
+  'جورجيا': { en: 'Georgia', fr: 'Géorgie', es: 'Georgia', de: 'Georgien' },
+  'المالديف': { en: 'Maldives', fr: 'Maldives', es: 'Maldivas', de: 'Malediven' },
+  'أمريكا': { en: 'United States', fr: 'États-Unis', es: 'Estados Unidos', de: 'USA' },
+  'كندا': { en: 'Canada', fr: 'Canada', es: 'Canadá', de: 'Kanada' },
+  'البرازيل': { en: 'Brazil', fr: 'Brésil', es: 'Brasil', de: 'Brasilien' },
+  'المكسيك': { en: 'Mexico', fr: 'Mexique', es: 'México', de: 'Mexiko' },
+  'الأرجنتين': { en: 'Argentina', fr: 'Argentine', es: 'Argentina', de: 'Argentinien' },
+  'كولومبيا': { en: 'Colombia', fr: 'Colombie', es: 'Colombia', de: 'Kolumbien' },
+  'أستراليا': { en: 'Australia', fr: 'Australie', es: 'Australia', de: 'Australien' },
+  'نيوزيلندا': { en: 'New Zealand', fr: 'Nouvelle-Zélande', es: 'Nueva Zelanda', de: 'Neuseeland' },
+  'جنوب أفريقيا': { en: 'South Africa', fr: 'Afrique du Sud', es: 'Sudáfrica', de: 'Südafrika' },
+  'نيجيريا': { en: 'Nigeria', fr: 'Nigeria', es: 'Nigeria', de: 'Nigeria' },
+  'كينيا': { en: 'Kenya', fr: 'Kenya', es: 'Kenia', de: 'Kenia' },
+  'السنغال': { en: 'Senegal', fr: 'Sénégal', es: 'Senegal', de: 'Senegal' },
+  'إثيوبيا': { en: 'Ethiopia', fr: 'Éthiopie', es: 'Etiopía', de: 'Äthiopien' }
+};
+
+const airportNamesIntl = {
+  ALG: 'Houari Boumediene Intl - Algiers', ORN: 'Ahmed Ben Bella Intl - Oran',
+  CZL: 'Mohamed Boudiaf Intl - Constantine', AAE: 'Rabah Bitat Intl - Annaba',
+  TLM: 'Zenata Intl - Tlemcen', CMN: 'Mohammed V Intl - Casablanca',
+  RAK: 'Marrakesh Menara Intl', TUN: 'Tunis-Carthage Intl',
+  MJI: 'Mitiga Intl - Tripoli', CAI: 'Cairo Intl',
+  HBE: 'Borg El Arab Intl - Alexandria', SSH: 'Sharm El Sheikh Intl',
+  RUH: 'King Khalid Intl - Riyadh', JED: 'King Abdulaziz Intl - Jeddah',
+  DMM: 'King Fahd Intl - Dammam', DXB: 'Dubai Intl',
+  AUH: 'Zayed Intl - Abu Dhabi', SHJ: 'Sharjah Intl',
+  DOH: 'Hamad Intl - Doha', KWI: 'Kuwait Intl',
+  BAH: 'Bahrain Intl', MCT: 'Muscat Intl',
+  AMM: 'Queen Alia Intl - Amman', BEY: 'Rafic Hariri Intl - Beirut',
+  BGW: 'Baghdad Intl', NKC: 'Nouakchott Intl', PZU: 'Port Sudan Intl',
+  CDG: 'Paris Charles de Gaulle Intl', ORY: 'Paris Orly Intl',
+  LYS: 'Lyon-Saint Exupéry Intl', MRS: 'Marseille Provence Intl',
+  IST: 'Istanbul Intl', SAW: 'Sabiha Gökçen Intl - Istanbul', AYT: 'Antalya Intl',
+  LHR: 'London Heathrow Intl', LGW: 'London Gatwick Intl',
+  MAD: 'Madrid Barajas Intl', BCN: 'Barcelona El Prat Intl',
+  FCO: 'Rome Fiumicino Intl', MXP: 'Milan Malpensa Intl',
+  FRA: 'Frankfurt Intl', MUC: 'Munich Intl', AMS: 'Amsterdam Schiphol Intl',
+  BRU: 'Brussels Intl', ZRH: 'Zurich Intl', GVA: 'Geneva Intl',
+  VIE: 'Vienna Intl', LIS: 'Lisbon Intl', ATH: 'Athens Intl',
+  WAW: 'Warsaw Chopin Intl', PRG: 'Prague Intl', BUD: 'Budapest Intl',
+  ARN: 'Stockholm Arlanda Intl', OSL: 'Oslo Intl', CPH: 'Copenhagen Intl',
+  HEL: 'Helsinki Intl', DUB: 'Dublin Intl', SVO: 'Sheremetyevo Intl - Moscow',
+  OTP: 'Bucharest Intl', HND: 'Tokyo Haneda Intl', ICN: 'Incheon Intl - Seoul',
+  PEK: 'Beijing Capital Intl', PVG: 'Shanghai Pudong Intl', KUL: 'Kuala Lumpur Intl',
+  SIN: 'Changi Intl - Singapore', BKK: 'Suvarnabhumi Intl - Bangkok',
+  DPS: 'Bali Ngurah Rai Intl', DEL: 'Indira Gandhi Intl - New Delhi',
+  ISB: 'Islamabad Intl', MNL: 'Manila Intl', SGN: 'Tan Son Nhat - Ho Chi Minh City',
+  GYD: 'Heydar Aliyev Intl - Baku', TBS: 'Tbilisi Intl', MLE: 'Velana Intl - Malé',
+  JFK: 'John F. Kennedy Intl - New York', LAX: 'Los Angeles Intl', MIA: 'Miami Intl',
+  YUL: 'Montreal Trudeau Intl', YYZ: 'Toronto Pearson Intl',
+  GRU: 'Guarulhos Intl - São Paulo', MEX: 'Mexico City Intl',
+  EZE: 'Ezeiza Intl - Buenos Aires', BOG: 'El Dorado Intl - Bogotá',
+  SYD: 'Sydney Intl', AKL: 'Auckland Intl', JNB: 'O.R. Tambo - Johannesburg',
+  LOS: 'Murtala Muhammed Intl - Lagos', NBO: 'Jomo Kenyatta - Nairobi',
+  DSS: 'Blaise Diagne - Dakar', ADD: 'Bole Intl - Addis Ababa'
+};
+
+function getCountryLabel(arCountry, lang = currentLang) {
+  if (lang === 'ar') return arCountry;
+  return countryTranslations[arCountry]?.[lang] || countryTranslations[arCountry]?.en || arCountry;
+}
+
+function getAirportNameLabel(airportObj, lang = currentLang) {
+  if (lang === 'ar') return airportObj.name;
+  return airportNamesIntl[airportObj.code] || `${airportObj.code} Intl`;
+}
+
+function findCountryKey(displayVal) {
+  const clean = (displayVal || '').trim().toLowerCase();
+  if (!clean) return '';
+  for (const [arKey, map] of Object.entries(countryTranslations)) {
+    if (arKey.toLowerCase() === clean) return arKey;
+    if (Object.values(map).some(v => v.toLowerCase() === clean)) return arKey;
+  }
+  return displayVal;
+}
+
+const dynStrings = {
+  ar: {
+    emptyPrompt: 'اختر دولة ومطار المغادرة والوجهة، ثم اضغط <strong>"ابحث عن أرخص سعر"</strong>.',
+    corsTitle: (r) => `عرض الأسعار الحقيقية المباشرة (${r})`,
+    corsDesc: 'المتصفح حظر جلب البيانات المباشر من Travelpayouts بسبب قيود CORS. يمكنك عرض جميع الرحلات الحقيقية الآن بضغطة واحدة عبر الشريك المعتمد (مع تسجيل عمولة SkySnatch تلقائياً).',
+    corsBtn: 'اعرض أرخص الرحلات الحقيقية الآن',
+    anywhereFrom: (o) => `من ${o} إلى أرخص وجهة في العالم`,
+    anywhereLabel: 'كل العالم (أرخص وجهة)',
+    searchingAnywhere: (o) => `جاري البحث عن أرخص الوجهات في العالم انطلاقاً من ${o}...`,
+    searchingRoute: (o, d) => `جاري البحث المباشر (${o} ✈ ${d})...`,
+    foundAnywhere: (n, o) => `تم العثور على ${n} وجهة رخيصة انطلاقاً من ${o}`,
+    foundRoute: (n, o, d) => `تم العثور على ${n} رحلة حقيقية (${o} ✈ ${d})`,
+    readyRoute: (o, d) => `جاهز لعرض أرخص الأسعار الحقيقية (${o}${d ? ` ✈ ${d}` : ' ✈ كل العالم'}).`,
+    direct: 'مباشر',
+    stops: (n) => `توقف ${n}`,
+    bookNow: 'احجز الآن',
+    airlineFallback: 'شركة طيران',
+    airportFallback: 'مطار دولي',
+    durationFallback: 'رحلة جوية',
+    intlAirports: 'مطارات دولية',
+    noCountry: 'لا توجد دولة مطابقة',
+    selectAirport: 'اختر المطار الدولي',
+    fmtDur: (h, m) => h === 0 ? `${m} دقيقة` : m === 0 ? `${h} ساعة` : `${h}س ${m}د`
+  },
+  en: {
+    emptyPrompt: 'Select departure country, airport, and destination, then click <strong>"Find Cheapest Price"</strong>.',
+    corsTitle: (r) => `View Live Real Prices (${r})`,
+    corsDesc: 'Your browser blocked direct fetching from Travelpayouts due to CORS restrictions. You can view all live real flights now in one click via our trusted partner.',
+    corsBtn: 'View Cheapest Live Flights Now',
+    anywhereFrom: (o) => `From ${o} to the cheapest destination worldwide`,
+    anywhereLabel: 'Anywhere (Cheapest Destination)',
+    searchingAnywhere: (o) => `Searching for the cheapest destinations worldwide from ${o}...`,
+    searchingRoute: (o, d) => `Live searching (${o} ✈ ${d})...`,
+    foundAnywhere: (n, o) => `Found ${n} cheap destinations departing from ${o}`,
+    foundRoute: (n, o, d) => `Found ${n} real flights (${o} ✈ ${d})`,
+    readyRoute: (o, d) => `Ready to display the cheapest real prices (${o}${d ? ` ✈ ${d}` : ' ✈ Anywhere'}).`,
+    direct: 'Direct',
+    stops: (n) => `${n} stop${n > 1 ? 's' : ''}`,
+    bookNow: 'Book Now',
+    airlineFallback: 'Airline',
+    airportFallback: 'International Airport',
+    durationFallback: 'Flight',
+    intlAirports: 'International airports',
+    noCountry: 'No matching country',
+    selectAirport: 'Select international airport',
+    fmtDur: (h, m) => h === 0 ? `${m} min` : m === 0 ? `${h}h` : `${h}h ${m}m`
+  },
+  fr: {
+    emptyPrompt: 'Choisissez le pays, l’aéroport de départ et la destination, puis cliquez sur <strong>"Trouver le meilleur prix"</strong>.',
+    corsTitle: (r) => `Voir les vrais prix en direct (${r})`,
+    corsDesc: 'Le navigateur a bloqué le chargement direct depuis Travelpayouts (CORS). Consultez tous les vrais vols en un clic via notre partenaire de confiance.',
+    corsBtn: 'Voir les vols les moins chers',
+    anywhereFrom: (o) => `De ${o} vers la destination la moins chère`,
+    anywhereLabel: 'Partout (Moins cher)',
+    searchingAnywhere: (o) => `Recherche des destinations les moins chères depuis ${o}...`,
+    searchingRoute: (o, d) => `Recherche en direct (${o} ✈ ${d})...`,
+    foundAnywhere: (n, o) => `${n} destinations pas chères trouvées depuis ${o}`,
+    foundRoute: (n, o, d) => `${n} vols réels trouvés (${o} ✈ ${d})`,
+    readyRoute: (o, d) => `Prêt à afficher les vrais prix les moins chers (${o}${d ? ` ✈ ${d}` : ' ✈ Partout'}).`,
+    direct: 'Direct',
+    stops: (n) => `${n} escale${n > 1 ? 's' : ''}`,
+    bookNow: 'Réserver',
+    airlineFallback: 'Compagnie aérienne',
+    airportFallback: 'Aéroport international',
+    durationFallback: 'Vol',
+    intlAirports: 'Aéroports internationaux',
+    noCountry: 'Aucun pays trouvé',
+    selectAirport: 'Choisir l’aéroport international',
+    fmtDur: (h, m) => h === 0 ? `${m} min` : m === 0 ? `${h}h` : `${h}h ${m}m`
+  },
+  es: {
+    emptyPrompt: 'Selecciona país, aeropuerto de salida y destino, luego pulsa <strong>"Buscar precio más barato"</strong>.',
+    corsTitle: (r) => `Ver precios reales en vivo (${r})`,
+    corsDesc: 'El navegador bloqueó la carga directa desde Travelpayouts (CORS). Consulta todos los vuelos reales en un clic a través de nuestro socio de confianza.',
+    corsBtn: 'Ver vuelos más baratos ahora',
+    anywhereFrom: (o) => `Desde ${o} al destino más barato del mundo`,
+    anywhereLabel: 'Todo el mundo (Más barato)',
+    searchingAnywhere: (o) => `Buscando los destinos más baratos desde ${o}...`,
+    searchingRoute: (o, d) => `Buscando en vivo (${o} ✈ ${d})...`,
+    foundAnywhere: (n, o) => `Se encontraron ${n} destinos baratos desde ${o}`,
+    foundRoute: (n, o, d) => `Se encontraron ${n} vuelos reales (${o} ✈ ${d})`,
+    readyRoute: (o, d) => `Listo para mostrar los precios reales más baratos (${o}${d ? ` ✈ ${d}` : ' ✈ Todo el mundo'}).`,
+    direct: 'Directo',
+    stops: (n) => `${n} escala${n > 1 ? 's' : ''}`,
+    bookNow: 'Reservar',
+    airlineFallback: 'Aerolínea',
+    airportFallback: 'Aeropuerto internacional',
+    durationFallback: 'Vuelo',
+    intlAirports: 'Aeropuertos internacionales',
+    noCountry: 'No se encontró el país',
+    selectAirport: 'Seleccionar aeropuerto internacional',
+    fmtDur: (h, m) => h === 0 ? `${m} min` : m === 0 ? `${h}h` : `${h}h ${m}m`
+  },
+  de: {
+    emptyPrompt: 'Wählen Sie Abflugland, Flughafen und Ziel und klicken Sie dann auf <strong>"Günstigsten Preis finden"</strong>.',
+    corsTitle: (r) => `Echte Live-Preise anzeigen (${r})`,
+    corsDesc: 'Der Browser hat den direkten Abruf von Travelpayouts blockiert (CORS). Sehen Sie alle echten Flüge mit einem Klick bei unserem Partner.',
+    corsBtn: 'Günstigste Flüge jetzt ansehen',
+    anywhereFrom: (o) => `Von ${o} zum günstigsten Ziel weltweit`,
+    anywhereLabel: 'Weltweit (Günstigstes Ziel)',
+    searchingAnywhere: (o) => `Suche nach den günstigsten Zielen weltweit ab ${o}...`,
+    searchingRoute: (o, d) => `Live-Suche (${o} ✈ ${d})...`,
+    foundAnywhere: (n, o) => `${n} günstige Ziele ab ${o} gefunden`,
+    foundRoute: (n, o, d) => `${n} echte Flüge gefunden (${o} ✈ ${d})`,
+    readyRoute: (o, d) => `Bereit für die günstigsten echten Preise (${o}${d ? ` ✈ ${d}` : ' ✈ Weltweit'}).`,
+    direct: 'Direkt',
+    stops: (n) => `${n} Stopp${n > 1 ? 's' : ''}`,
+    bookNow: 'Jetzt buchen',
+    airlineFallback: 'Fluggesellschaft',
+    airportFallback: 'Internationaler Flughafen',
+    durationFallback: 'Flug',
+    intlAirports: 'Internationale Flughäfen',
+    noCountry: 'Kein Land gefunden',
+    selectAirport: 'Flughafen wählen',
+    fmtDur: (h, m) => h === 0 ? `${m} Min.` : m === 0 ? `${h} Std.` : `${h} Std. ${m} Min.`
+  }
+};
+
+function getDyn() {
+  return dynStrings[currentLang] || dynStrings.ar;
+}
+
 function getAirportDisplay(code) {
   const upper = (code || '').toUpperCase();
   const found = worldAirports.find(a => a.code === upper);
   if (found) {
-    const cityPart = found.name.includes(' - ') ? found.name.split(' - ').pop() : found.country;
-    const label = cityPart === found.country ? found.country : `${cityPart} - ${found.country}`;
+    if (currentLang === 'ar') {
+      const cityPart = found.name.includes(' - ') ? found.name.split(' - ').pop() : found.country;
+      const label = cityPart === found.country ? found.country : `${cityPart} - ${found.country}`;
+      return { flag: found.flag, code: upper, label };
+    }
+    const cLabel = getCountryLabel(found.country, currentLang);
+    const intl = airportNamesIntl[upper] || upper;
+    const cityPart = intl.includes(' - ') ? intl.split(' - ').pop() : cLabel;
+    const label = cityPart === cLabel ? cLabel : `${cityPart} - ${cLabel}`;
     return { flag: found.flag, code: upper, label };
   }
   if (extraAirports[upper]) {
-    return { flag: extraAirports[upper].flag, code: upper, label: extraAirports[upper].label };
+    return {
+      flag: extraAirports[upper].flag,
+      code: upper,
+      label: currentLang === 'ar' ? extraAirports[upper].label : upper
+    };
   }
-  return { flag: '🌍', code: upper || '—', label: 'مطار دولي' };
+  return { flag: '🌍', code: upper || '—', label: getDyn().airportFallback };
 }
 
 function getAirlineDisplay(code, fallback) {
   const upper = (code || '').toUpperCase();
-  return airlineNames[upper] || fallback || upper || 'شركة طيران';
+  if (currentLang === 'ar') return airlineNames[upper] || fallback || upper || getDyn().airlineFallback;
+  return fallback || upper || getDyn().airlineFallback;
 }
 
 function formatDurationAr(durationMin, fallback) {
-  if (!durationMin) return fallback || 'رحلة جوية';
+  const d = getDyn();
+  if (!durationMin) return fallback || d.durationFallback;
   const h = Math.floor(durationMin / 60);
   const m = durationMin % 60;
-  if (h === 0) return `${m} دقيقة`;
-  if (m === 0) return `${h} ساعة`;
-  return `${h}س ${m}د`;
+  return d.fmtDur(h, m);
 }
 
 function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
   const container = document.getElementById('flightsContainer');
   if (!container) return;
+  const d = getDyn();
   if (!list.length) {
     const isInitial = !lastFetchedFlights._searched;
     if (isInitial) {
-      container.innerHTML = `<div class="flight-card-3d"><p>اختر دولة ومطار المغادرة والوجهة، ثم اضغط <strong>"ابحث عن أرخص سعر"</strong>.</p></div>`;
+      container.innerHTML = `<div class="flight-card-3d"><p>${d.emptyPrompt}</p></div>`;
       return;
     }
-    const routeText = lastDest ? `${lastOrigin} ✈ ${lastDest}` : `من ${lastOrigin} إلى أرخص وجهة في العالم`;
+    const routeText = lastDest ? `${lastOrigin} ✈ ${lastDest}` : d.anywhereFrom(lastOrigin);
     const aviasalesUrl = lastDest
       ? `https://www.aviasales.com/search/${lastOrigin}${lastDest}1?marker=${TP_MARKER}`
       : `https://www.aviasales.com/?marker=${TP_MARKER}`;
     container.innerHTML = `
       <div class="flight-card-3d" style="display:grid;gap:0.9rem;text-align:center;justify-items:center;padding:1.75rem;">
-        <div style="font-size:1.05rem;font-weight:800;color:var(--text-primary);">عرض الأسعار الحقيقية المباشرة (${routeText})</div>
+        <div style="font-size:1.05rem;font-weight:800;color:var(--text-primary);">${d.corsTitle(routeText)}</div>
         <p style="color:var(--text-secondary);max-width:520px;margin:0;line-height:1.6;">
-          المتصفح حظر جلب البيانات المباشر من Travelpayouts بسبب قيود CORS. يمكنك عرض جميع الرحلات الحقيقية الآن بضغطة واحدة عبر الشريك المعتمد (مع تسجيل عمولة SkySnatch تلقائياً).
+          ${d.corsDesc}
         </p>
         <a href="${aviasalesUrl}" target="_blank" rel="noopener" class="book-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
           <i data-lucide="external-link"></i>
-          <span>اعرض أرخص الرحلات الحقيقية الآن</span>
+          <span>${d.corsBtn}</span>
         </a>
       </div>`;
     lucide.createIcons();
@@ -447,7 +711,7 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
         <div class="flight-path flight-path-pro">
           <span class="duration">${durationText}</span>
           <div class="path-line path-line-pro"><i data-lucide="plane"></i></div>
-          <span class="stops-label">${f.stops === 0 ? 'مباشر' : `توقف ${f.stops}`}</span>
+          <span class="stops-label">${f.stops === 0 ? d.direct : d.stops(f.stops)}</span>
         </div>
         <div class="time-point airport-point">
           <div class="airport-flag">${toInfo.flag}</div>
@@ -458,7 +722,7 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
       </div>
       <div class="price-action">
         <div class="price-tag">${formatPrice(f.priceUSD)}</div>
-        <a href="checkout.html?${checkoutParams.toString()}" class="book-btn" style="text-decoration:none;">احجز الآن</a>
+        <a href="checkout.html?${checkoutParams.toString()}" class="book-btn" style="text-decoration:none;">${d.bookNow}</a>
       </div>
     </div>
   `;
@@ -645,6 +909,7 @@ const i18n = {
 };
 
 function applyLanguage(lang) {
+  currentLang = lang;
   const t = i18n[lang] || i18n.ar;
   document.documentElement.lang = lang;
   document.documentElement.dir = t.dir;
@@ -831,6 +1096,8 @@ function applyLanguage(lang) {
   if (sortBtns[0]) sortBtns[0].innerHTML = `<i data-lucide="badge-dollar-sign"></i> ${t.sortCheapest}`;
   if (sortBtns[1]) sortBtns[1].innerHTML = `<i data-lucide="zap"></i> ${t.sortFastest}`;
   if (sortBtns[2]) sortBtns[2].innerHTML = `<i data-lucide="git-commit-horizontal"></i> ${t.sortDirect}`;
+  syncLocalizedInputs(lang);
+  renderFlights(lastFetchedFlights);
   lucide.createIcons();
 }
 
@@ -840,25 +1107,50 @@ if (langSelectEl) {
   langSelectEl.value = savedLang;
   langSelectEl.addEventListener('change', (e) => applyLanguage(e.target.value));
 }
-if (savedLang !== 'ar') applyLanguage(savedLang);
-
-// Initial empty state message
-renderFlights([]);
-
 // ==========================================
 // Country -> International Airports Sub-Select
 // ==========================================
 const uniqueCountries = [...new Map(worldAirports.map(a => [a.country, { country: a.country, flag: a.flag }])).values()];
 
-function populateAirportsForCountry(countryName, selectId) {
+function populateAirportsForCountry(countryName, selectId, preserveCode = '') {
   const select = document.getElementById(selectId);
   if (!select) return;
-  const airports = worldAirports.filter(a => a.country === countryName);
+  const canonical = findCountryKey(countryName);
+  const airports = worldAirports.filter(a => a.country === canonical);
   if (!airports.length) {
-    select.innerHTML = `<option value="ALG">اختر المطار الدولي</option>`;
+    select.innerHTML = `<option value="ALG">${getDyn().selectAirport}</option>`;
     return;
   }
-  select.innerHTML = airports.map(a => `<option value="${a.code}">${a.name} (${a.code})</option>`).join('');
+  select.innerHTML = airports
+    .map(a => `<option value="${a.code}">${getAirportNameLabel(a, currentLang)} (${a.code})</option>`)
+    .join('');
+  if (preserveCode && airports.some(a => a.code === preserveCode)) {
+    select.value = preserveCode;
+  }
+}
+
+function syncLocalizedInputs(lang) {
+  const oEl = document.getElementById('originInput');
+  const dEl = document.getElementById('destInput');
+  const oSel = document.getElementById('originAirportSelect');
+  const dSel = document.getElementById('destAirportSelect');
+
+  if (oEl) {
+    const oKey = oEl.dataset.countryKey || findCountryKey(oEl.value) || 'الجزائر';
+    oEl.dataset.countryKey = oKey;
+    oEl.value = getCountryLabel(oKey, lang);
+    populateAirportsForCountry(oKey, 'originAirportSelect', oSel?.value || '');
+  }
+  if (dEl) {
+    if (currentTripType === 'anywhere') {
+      dEl.value = getDyn().anywhereLabel;
+    } else {
+      const dKey = dEl.dataset.countryKey || findCountryKey(dEl.value) || 'فرنسا';
+      dEl.dataset.countryKey = dKey;
+      dEl.value = getCountryLabel(dKey, lang);
+      populateAirportsForCountry(dKey, 'destAirportSelect', dSel?.value || '');
+    }
+  }
 }
 
 function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
@@ -870,18 +1162,23 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
   function renderCountriesMenu(filterText = '') {
     const q = filterText.trim().toLowerCase();
     const list = q
-      ? uniqueCountries.filter(c => c.country.toLowerCase().includes(q))
+      ? uniqueCountries.filter(c => {
+          const ar = c.country.toLowerCase();
+          const loc = getCountryLabel(c.country, currentLang).toLowerCase();
+          const en = getCountryLabel(c.country, 'en').toLowerCase();
+          return ar.includes(q) || loc.includes(q) || en.includes(q);
+        })
       : uniqueCountries;
 
     if (!list.length) {
-      menu.innerHTML = `<div class="dropdown-item" style="color:var(--text-secondary);">لا توجد دولة مطابقة</div>`;
+      menu.innerHTML = `<div class="dropdown-item" style="color:var(--text-secondary);">${getDyn().noCountry}</div>`;
       return;
     }
 
     menu.innerHTML = list.map(c => `
       <div class="dropdown-item" data-country="${c.country}">
-        <span>${c.flag} ${c.country}</span>
-        <span class="dropdown-item-sub">مطارات دولية</span>
+        <span>${c.flag} ${getCountryLabel(c.country, currentLang)}</span>
+        <span class="dropdown-item-sub">${getDyn().intlAirports}</span>
       </div>
     `).join('');
   }
@@ -891,9 +1188,10 @@ function setupCountryOnlyDropdown(inputId, arrowId, menuId, airportSelectId) {
     if (!item) return;
     e.preventDefault();
     e.stopPropagation();
-    const chosen = item.dataset.country;
-    input.value = chosen;
-    populateAirportsForCountry(chosen, airportSelectId);
+    const chosenKey = item.dataset.country;
+    input.dataset.countryKey = chosenKey;
+    input.value = getCountryLabel(chosenKey, currentLang);
+    populateAirportsForCountry(chosenKey, airportSelectId);
     menu.classList.remove('open');
     arrow.classList.remove('open');
     input.blur();
@@ -938,8 +1236,15 @@ setupCountryOnlyDropdown('originInput', 'originArrow', 'originDropdown', 'origin
 setupCountryOnlyDropdown('destInput', 'destArrow', 'destDropdown', 'destAirportSelect');
 
 // Initialize default airports for Algeria and France
+const initOriginEl = document.getElementById('originInput');
+const initDestEl = document.getElementById('destInput');
+if (initOriginEl) initOriginEl.dataset.countryKey = 'الجزائر';
+if (initDestEl) initDestEl.dataset.countryKey = 'فرنسا';
 populateAirportsForCountry('الجزائر', 'originAirportSelect');
 populateAirportsForCountry('فرنسا', 'destAirportSelect');
+
+// Apply saved language AFTER dropdowns and inputs are initialized
+applyLanguage(savedLang);
 
 // ==========================================
 // Trip Type Tabs (Roundtrip / One-way / Anywhere)
@@ -948,7 +1253,7 @@ const returnDateGroup = document.getElementById('returnDateGroup');
 const returnDateInput = document.getElementById('returnDate');
 const destInputEl = document.getElementById('destInput');
 const destWrapEl = destInputEl?.closest('.custom-select-wrap');
-let savedDestCountry = destInputEl?.value || 'فرنسا';
+let savedDestCountryKey = 'فرنسا';
 
 document.querySelectorAll('.trip-tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -962,16 +1267,17 @@ document.querySelectorAll('.trip-tab').forEach(tab => {
       if (destWrapEl) destWrapEl.style.display = '';
       if (destInputEl) {
         destInputEl.required = true;
-        if (destInputEl.value === 'كل العالم (أرخص وجهة)') destInputEl.value = savedDestCountry;
+        destInputEl.dataset.countryKey = savedDestCountryKey;
+        destInputEl.value = getCountryLabel(savedDestCountryKey, currentLang);
       }
     } else if (currentTripType === 'anywhere') {
       if (returnDateGroup) returnDateGroup.style.display = 'none';
       if (returnDateInput) returnDateInput.required = false;
-      if (destInputEl && destInputEl.value !== 'كل العالم (أرخص وجهة)') {
-        savedDestCountry = destInputEl.value;
+      if (destInputEl && destInputEl.dataset.countryKey) {
+        savedDestCountryKey = destInputEl.dataset.countryKey;
       }
       if (destInputEl) {
-        destInputEl.value = 'كل العالم (أرخص وجهة)';
+        destInputEl.value = getDyn().anywhereLabel;
         destInputEl.required = false;
       }
       if (destWrapEl) destWrapEl.style.display = 'none';
@@ -980,7 +1286,8 @@ document.querySelectorAll('.trip-tab').forEach(tab => {
       if (destWrapEl) destWrapEl.style.display = '';
       if (destInputEl) {
         destInputEl.required = true;
-        if (destInputEl.value === 'كل العالم (أرخص وجهة)') destInputEl.value = savedDestCountry;
+        destInputEl.dataset.countryKey = savedDestCountryKey;
+        destInputEl.value = getCountryLabel(savedDestCountryKey, currentLang);
       }
     }
   });
@@ -994,12 +1301,13 @@ document.getElementById('flightSearchForm')?.addEventListener('submit', async (e
     ? ''
     : (document.getElementById('destAirportSelect')?.value || 'CDG');
   const departDate = document.getElementById('departDate')?.value || '2027-01-10';
+  const d = getDyn();
 
   const summary = document.getElementById('resultsSummary');
   if (summary) {
     summary.textContent = currentTripType === 'anywhere'
-      ? `جاري البحث عن أرخص الوجهات في العالم انطلاقاً من ${originCode}...`
-      : `جاري البحث المباشر (${originCode} ✈ ${destCode})...`;
+      ? d.searchingAnywhere(originCode)
+      : d.searchingRoute(originCode, destCode);
   }
 
   const [tpResults, dfResults] = currentTripType === 'anywhere'
@@ -1014,9 +1322,9 @@ document.getElementById('flightSearchForm')?.addEventListener('submit', async (e
   if (summary) {
     summary.textContent = lastFetchedFlights.length
       ? (currentTripType === 'anywhere'
-          ? `تم العثور على ${lastFetchedFlights.length} وجهة رخيصة انطلاقاً من ${originCode}`
-          : `تم العثور على ${lastFetchedFlights.length} رحلة حقيقية (${originCode} ✈ ${destCode})`)
-      : `جاهز لعرض أرخص الأسعار الحقيقية (${originCode}${destCode ? ` ✈ ${destCode}` : ' ✈ كل العالم'}).`;
+          ? d.foundAnywhere(lastFetchedFlights.length, originCode)
+          : d.foundRoute(lastFetchedFlights.length, originCode, destCode))
+      : d.readyRoute(originCode, destCode);
   }
   renderFlights(lastFetchedFlights, originCode, destCode);
   document.getElementById('resultsSection')?.scrollIntoView({ behavior: 'smooth' });
