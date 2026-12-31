@@ -238,17 +238,22 @@
     .pay-logos {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       flex-shrink: 0;
+      direction: ltr;
     }
     .pay-logo-pill {
       background: #ffffff;
       border-radius: 7px;
-      padding: 3px 6px;
+      padding: 0 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 26px;
+      gap: 4px;
+      height: 28px;
+      width: auto;
+      direction: ltr;
+      white-space: nowrap;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
@@ -544,10 +549,10 @@
                   <span class="pay-method-sub">Visa / Mastercard</span>
                 </div>
                 <div class="pay-logos">
-                  <span class="pay-logo-pill" title="Visa" style="background:#fff;padding:4px 8px;">
-                    <svg width="38" height="13" viewBox="0 0 60 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24.6 1.5L19.9 18.5H15.5L20.2 1.5H24.6ZM42 12.4L44.2 6.1L45.6 12.4H42ZM46.9 18.5H50.9L47.4 1.5H43.7C42.9 1.5 42.1 2 41.8 2.8L35.1 18.5H39.7L40.6 16H46.2L46.9 18.5ZM35.5 12.9C35.5 8.4 29.2 8.1 29.2 6.1C29.2 5.5 29.8 4.9 31.1 4.7C31.7 4.6 33.4 4.6 35.4 5.5L36.2 1.9C35.1 1.5 33.7 1.1 31.9 1.1C27.5 1.1 24.5 3.4 24.5 6.8C24.5 9.3 26.8 10.6 28.4 11.4C30.2 12.3 30.8 12.8 30.8 13.5C30.8 14.7 29.4 15.2 28 15.2C25.8 15.2 24.5 14.6 23.4 14L22.5 17.8C23.6 18.3 25.6 18.8 27.7 18.8C32.3 18.8 35.5 16.5 35.5 12.9ZM17.3 1.5L10.2 18.5H5.4L1.9 4.9C1.7 4 1.4 3.6 0.7 3.2C-0.1 2.8 -1 2.5 -1.9 2.2L-1.8 1.5H5.9C6.9 1.5 7.8 2.1 8 3.2L9.9 13.1L14.4 1.5H17.3Z" fill="#1A1F71"/></svg>
+                  <span class="pay-logo-pill" title="Visa">
+                    <svg width="40" height="13" viewBox="0 0 60 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24.6 1.5L19.9 18.5H15.5L20.2 1.5H24.6ZM42 12.4L44.2 6.1L45.6 12.4H42ZM46.9 18.5H50.9L47.4 1.5H43.7C42.9 1.5 42.1 2 41.8 2.8L35.1 18.5H39.7L40.6 16H46.2L46.9 18.5ZM35.5 12.9C35.5 8.4 29.2 8.1 29.2 6.1C29.2 5.5 29.8 4.9 31.1 4.7C31.7 4.6 33.4 4.6 35.4 5.5L36.2 1.9C35.1 1.5 33.7 1.1 31.9 1.1C27.5 1.1 24.5 3.4 24.5 6.8C24.5 9.3 26.8 10.6 28.4 11.4C30.2 12.3 30.8 12.8 30.8 13.5C30.8 14.7 29.4 15.2 28 15.2C25.8 15.2 24.5 14.6 23.4 14L22.5 17.8C23.6 18.3 25.6 18.8 27.7 18.8C32.3 18.8 35.5 16.5 35.5 12.9ZM17.3 1.5L10.2 18.5H5.4L1.9 4.9C1.7 4 1.4 3.6 0.7 3.2C-0.1 2.8 -1 2.5 -1.9 2.2L-1.8 1.5H5.9C6.9 1.5 7.8 2.1 8 3.2L9.9 13.1L14.4 1.5H17.3Z" fill="#1A1F71"/></svg>
                   </span>
-                  <span class="pay-logo-pill" title="Mastercard" style="background:#fff;padding:4px 7px;">
+                  <span class="pay-logo-pill" title="Mastercard">
                     <svg width="28" height="17" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="11" r="9.5" fill="#EB001B"/><circle cx="23" cy="11" r="9.5" fill="#F79E1B"/><path d="M18 3.4C20.2 5.2 21.5 7.9 21.5 11C21.5 14.1 20.2 16.8 18 18.6C15.8 16.8 14.5 14.1 14.5 11C14.5 7.9 15.8 5.2 18 3.4Z" fill="#FF5F00"/></svg>
                   </span>
                 </div>
@@ -558,19 +563,19 @@
                   <span class="pay-method-title">الذهبية / CIB (الجزائر)</span>
                   <span class="pay-method-sub">Edahabia • CIB • Chargily Pay</span>
                 </div>
-                <div class="pay-logos" style="display:flex;gap:5px;align-items:center;">
-                  <span class="pay-logo-pill" title="Edahabia - بريد الجزائر" style="background:linear-gradient(135deg,#fde047,#eab308);padding:3px 6px;border:1px solid rgba(250,204,21,0.7);">
-                    <svg width="52" height="18" viewBox="0 0 64 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="1" y="5" width="12" height="10" rx="2" fill="#0f172a" fill-opacity="0.18" stroke="#0f172a" stroke-width="1"/>
-                      <path d="M1 9H13M1 12H13M7 5V15" stroke="#0f172a" stroke-width="0.8"/>
-                      <text x="16" y="13.5" fill="#0f172a" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="900" font-size="8.2" letter-spacing="0.2">EDAHABIA</text>
+                <div class="pay-logos">
+                  <span class="pay-logo-pill" title="Edahabia - بريد الجزائر" style="background:linear-gradient(135deg,#fde047,#eab308);border:1px solid rgba(250,204,21,0.75);">
+                    <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="0.75" y="0.75" width="12.5" height="9.5" rx="2" fill="#0f172a" fill-opacity="0.16" stroke="#0f172a" stroke-width="1"/>
+                      <path d="M1 4H13M1 7H13M7 1V10" stroke="#0f172a" stroke-width="0.8"/>
                     </svg>
+                    <span style="color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:10px;letter-spacing:0.3px;">EDAHABIA</span>
                   </span>
-                  <span class="pay-logo-pill" title="CIB - SATIM الجزائر" style="background:linear-gradient(135deg,#0284c7,#0369a1);padding:3px 6px;border:1px solid rgba(56,189,248,0.6);">
-                    <svg width="34" height="18" viewBox="0 0 42 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="9" cy="11" r="6" fill="#22c55e" fill-opacity="0.9"/>
-                      <text x="17" y="14.5" fill="#fff" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="900" font-size="10.5" letter-spacing="0.4">CIB</text>
+                  <span class="pay-logo-pill" title="CIB - SATIM الجزائر" style="background:linear-gradient(135deg,#0284c7,#0369a1);border:1px solid rgba(56,189,248,0.65);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="6" cy="6" r="5" fill="#22c55e"/>
                     </svg>
+                    <span style="color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;font-size:11px;letter-spacing:0.4px;">CIB</span>
                   </span>
                 </div>
               </button>
@@ -581,13 +586,12 @@
                   <span class="pay-method-sub">دفع فوري بحساب بايبال</span>
                 </div>
                 <div class="pay-logos">
-                  <span class="pay-logo-pill" title="PayPal" style="background:#fff;padding:4px 9px;">
-                    <svg width="64" height="16" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8.6 2H4.2C3.8 2 3.5 2.3 3.4 2.7L1.5 14.9C1.4 15.2 1.7 15.5 2 15.5H4.2C4.6 15.5 4.9 15.2 5 14.8L5.5 11.4C5.6 11 5.9 10.7 6.3 10.7H8.1C11.4 10.7 13.3 9.1 13.8 5.9C14.1 4.5 13.8 3.4 13.1 2.7C12.3 2 10.8 2 8.6 2Z" fill="#003087"/>
-                      <path d="M12.2 6.6C11.7 9.8 9.8 11.4 6.5 11.4H5.3L4.4 17.3C4.3 17.6 4.6 17.9 4.9 17.9H6.8C7.1 17.9 7.4 17.7 7.5 17.3L8 14.1C8.1 13.8 8.4 13.5 8.7 13.5H9.6C12.4 13.5 14.2 12.1 14.8 9.2C15.1 7.8 14.8 6.8 14.1 6.2C13.6 6.4 12.9 6.6 12.2 6.6Z" fill="#0079C1"/>
-                      <text x="20" y="14.5" fill="#003087" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="13.5">Pay</text>
-                      <text x="45" y="14.5" fill="#0079C1" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="800" font-size="13.5">Pal</text>
+                  <span class="pay-logo-pill" title="PayPal">
+                    <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8.6 1H4.2C3.8 1 3.5 1.3 3.4 1.7L1.5 13.9C1.4 14.2 1.7 14.5 2 14.5H4.2C4.6 14.5 4.9 14.2 5 13.8L5.5 10.4C5.6 10 5.9 9.7 6.3 9.7H8.1C11.4 9.7 13.3 8.1 13.8 4.9C14.1 3.5 13.8 2.4 13.1 1.7C12.3 1 10.8 1 8.6 1Z" fill="#003087"/>
+                      <path d="M12.2 5.6C11.7 8.8 9.8 10.4 6.5 10.4H5.3L4.4 16.3C4.3 16.6 4.6 16.9 4.9 16.9H6.8C7.1 16.9 7.4 16.7 7.5 16.3L8 13.1C8.1 12.8 8.4 12.5 8.7 12.5H9.6C12.4 12.5 14.2 11.1 14.8 8.2C15.1 6.8 14.8 5.8 14.1 5.2C13.6 5.4 12.9 5.6 12.2 5.6Z" fill="#0079C1"/>
                     </svg>
+                    <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;letter-spacing:-0.2px;"><span style="color:#003087;">Pay</span><span style="color:#0079C1;">Pal</span></span>
                   </span>
                 </div>
               </button>
@@ -597,21 +601,21 @@
                   <span class="pay-method-title">Apple Pay / Google Pay</span>
                   <span class="pay-method-sub">دفع سريع عبر الهاتف</span>
                 </div>
-                <div class="pay-logos" style="display:flex;gap:5px;align-items:center;">
-                  <span class="pay-logo-pill" title="Apple Pay" style="background:#000;padding:4px 8px;border:1px solid rgba(255,255,255,0.2);">
-                    <svg width="42" height="16" viewBox="0 0 54 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M10.4 6.2C9.8 6.9 8.9 7.5 7.9 7.4C7.8 6.4 8.3 5.4 8.8 4.8C9.4 4.1 10.4 3.6 11.2 3.5C11.3 4.5 10.9 5.5 10.4 6.2ZM11.2 7.6C9.8 7.5 8.6 8.4 7.9 8.4C7.2 8.4 6.2 7.6 5.1 7.6C3.6 7.6 2.3 8.5 1.5 9.8C0 12.4 1.1 16.3 2.6 18.4C3.3 19.4 4.2 20.5 5.3 20.5C6.4 20.5 6.8 19.8 8.1 19.8C9.4 19.8 9.8 20.5 10.9 20.5C12.1 20.5 12.8 19.5 13.5 18.5C14.3 17.3 14.7 16.1 14.7 16C14.7 16 12.4 15.1 12.4 12.5C12.4 10.3 14.2 9.2 14.3 9.1C13.2 7.6 11.6 7.6 11.2 7.6Z" fill="#fff" transform="translate(0,-1) scale(0.85)"/>
-                      <text x="16" y="14.5" fill="#fff" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="12">Pay</text>
+                <div class="pay-logos">
+                  <span class="pay-logo-pill" title="Apple Pay" style="background:#000;border:1px solid rgba(255,255,255,0.22);">
+                    <svg width="13" height="16" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.4 2.7C9.8 3.4 8.9 4 7.9 3.9C7.8 2.9 8.3 1.9 8.8 1.3C9.4 0.6 10.4 0.1 11.2 0C11.3 1 10.9 2 10.4 2.7ZM11.2 4.1C9.8 4 8.6 4.9 7.9 4.9C7.2 4.9 6.2 4.1 5.1 4.1C3.6 4.1 2.3 5 1.5 6.3C0 8.9 1.1 12.8 2.6 14.9C3.3 15.9 4.2 17 5.3 17C6.4 17 6.8 16.3 8.1 16.3C9.4 16.3 9.8 17 10.9 17C12.1 17 12.8 16 13.5 15C14.3 13.8 14.7 12.6 14.7 12.5C14.7 12.5 12.4 11.6 12.4 9C12.4 6.8 14.2 5.7 14.3 5.6C13.2 4.1 11.6 4.1 11.2 4.1Z" fill="#fff"/>
                     </svg>
+                    <span style="color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;">Pay</span>
                   </span>
-                  <span class="pay-logo-pill" title="Google Pay" style="background:#fff;padding:4px 8px;">
-                    <svg width="46" height="16" viewBox="0 0 58 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M16.5 10.2C16.5 9.6 16.4 9 16.3 8.5H9V11.6H13.2C13 12.6 12.4 13.5 11.6 14.1V16.1H14.1C15.6 14.7 16.5 12.6 16.5 10.2Z" fill="#4285F4"/>
-                      <path d="M9 17.8C11.1 17.8 12.9 17.1 14.1 16.1L11.6 14.1C10.9 14.6 10 14.9 9 14.9C7 14.9 5.3 13.5 4.7 11.7H2.1V13.7C3.4 16.2 6 17.8 9 17.8Z" fill="#34A853"/>
-                      <path d="M4.7 11.7C4.5 11.2 4.4 10.6 4.4 10C4.4 9.4 4.5 8.8 4.7 8.3V6.3H2.1C1.6 7.4 1.3 8.7 1.3 10C1.3 11.3 1.6 12.6 2.1 13.7L4.7 11.7Z" fill="#FBBC05"/>
-                      <path d="M9 5.1C10.1 5.1 11.2 5.5 12 6.3L14.2 4.1C12.9 2.9 11.1 2.2 9 2.2C6 2.2 3.4 3.8 2.1 6.3L4.7 8.3C5.3 6.5 7 5.1 9 5.1Z" fill="#EA4335"/>
-                      <text x="20" y="14.2" fill="#3C4043" font-family="Plus Jakarta Sans,Arial,sans-serif" font-weight="700" font-size="11.5">Pay</text>
+                  <span class="pay-logo-pill" title="Google Pay">
+                    <svg width="15" height="15" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16.5 9.2C16.5 8.6 16.4 8 16.3 7.5H9V10.6H13.2C13 11.6 12.4 12.5 11.6 13.1V15.1H14.1C15.6 13.7 16.5 11.6 16.5 9.2Z" fill="#4285F4"/>
+                      <path d="M9 16.8C11.1 16.8 12.9 16.1 14.1 15.1L11.6 13.1C10.9 13.6 10 13.9 9 13.9C7 13.9 5.3 12.5 4.7 10.7H2.1V12.7C3.4 15.2 6 16.8 9 16.8Z" fill="#34A853"/>
+                      <path d="M4.7 10.7C4.5 10.2 4.4 9.6 4.4 9C4.4 8.4 4.5 7.8 4.7 7.3V5.3H2.1C1.6 6.4 1.3 7.7 1.3 9C1.3 10.3 1.6 11.6 2.1 12.7L4.7 10.7Z" fill="#FBBC05"/>
+                      <path d="M9 4.1C10.1 4.1 11.2 4.5 12 5.3L14.2 3.1C12.9 1.9 11.1 1.2 9 1.2C6 1.2 3.4 2.8 2.1 5.3L4.7 7.3C5.3 5.5 7 4.1 9 4.1Z" fill="#EA4335"/>
                     </svg>
+                    <span style="color:#3C4043;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;">Pay</span>
                   </span>
                 </div>
               </button>
