@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+
+Sitemap: https://sidouu3663.github.io/skysnatch/sitemap.xml
