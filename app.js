@@ -256,6 +256,7 @@ async function fetchTravelpayouts(originCode, destCode, departMonth) {
             durationMin: durMin || 240,
             stops: item.transfers || 0,
             priceUSD: item.price,
+            badgeKey: idx === 0 ? 'cheapest' : 'live',
             badge: idx === 0 ? 'أرخص سعر حقيقي' : 'سعر مباشر',
             link: `https://www.aviasales.com${item.link}&marker=${TP_MARKER}`
           };
@@ -823,7 +824,17 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
         </div>
         <div>
           <div class="airline-name">${airlineTitle}</div>
-          <span class="flight-badge">${f.badge} • ${f.code}</span>
+          <span class="flight-badge">${(() => {
+            const bMap = {
+              ar: { cheapest: 'أرخص سعر حقيقي', live: 'سعر مباشر' },
+              en: { cheapest: 'Cheapest live price', live: 'Live price' },
+              fr: { cheapest: 'Meilleur prix réel', live: 'Prix en direct' },
+              es: { cheapest: 'Mejor precio real', live: 'Precio en directo' },
+              de: { cheapest: 'Günstigster Live-Preis', live: 'Live-Preis' }
+            };
+            const lm = bMap[currentLang] || bMap.ar;
+            return f.badgeKey ? (lm[f.badgeKey] || f.badge) : f.badge;
+          })()} • ${f.code}</span>
         </div>
       </div>
       <div class="route-timeline route-timeline-pro">
