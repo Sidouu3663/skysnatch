@@ -873,12 +873,14 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
       from: f.from,
       to: f.to,
       time: f.departTime,
+      arriveTime: f.arriveTime || '',
       duration: durationText,
       stops: String(f.stops),
       priceUSD: String(f.priceUSD),
       source: f.source,
       link: f.link || '',
-      passengers: String(passengerCount)
+      passengers: String(passengerCount),
+      lang: currentLang
     });
     return `
     <div class="flight-card-3d flight-card-pro">

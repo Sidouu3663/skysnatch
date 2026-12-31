@@ -503,18 +503,9 @@
         <i data-lucide="arrow-right" id="backIcon"></i>
         <span id="txtBack">العودة إلى نتائج البحث</span>
       </a>
-      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-        <select id="checkoutLang" aria-label="Language" style="background:rgba(15,30,58,0.85);border:1px solid rgba(148,163,184,0.28);border-radius:999px;padding:0.42rem 0.85rem;color:#f8fafc;font-family:inherit;font-size:0.82rem;font-weight:700;cursor:pointer;outline:none;">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="es">Español</option>
-          <option value="de">Deutsch</option>
-        </select>
-        <div class="secure-badge">
-          <i data-lucide="shield-check"></i>
-          <span id="txtSecure">دفع مشفّر وآمن 256-bit SSL</span>
-        </div>
+      <div class="secure-badge">
+        <i data-lucide="shield-check"></i>
+        <span id="txtSecure">دفع مشفّر وآمن 256-bit SSL</span>
       </div>
     </div>
 
@@ -657,10 +648,10 @@
           <div class="airline-brand">
             <div class="airline-logo-box">
               <img id="sumAirlineLogo" src="" alt="Airline" onerror="this.style.display='none';document.getElementById('sumAirlineFallback').style.display='block';" />
-              <span id="sumAirlineFallback" class="airline-logo-fallback" style="display:none;">TP</span>
+              <span id="sumAirlineFallback" class="airline-logo-fallback" translate="no" style="display:none;">TP</span>
             </div>
             <div style="flex:1;min-width:0;">
-              <div style="font-weight:800;font-size:1rem;color:#f8fafc;line-height:1.4;word-break:break-word;" id="sumAirline">—</div>
+              <div style="font-weight:800;font-size:1rem;color:#f8fafc;line-height:1.4;word-break:break-word;" id="sumAirline" translate="no">—</div>
             </div>
           </div>
           <div class="airline-meta-row">
@@ -668,19 +659,19 @@
               <i data-lucide="users" style="width:14px;height:14px;color:#38bdf8;"></i>
               <span><span id="lblPassengers">عدد المسافرين:</span> <strong id="sumPassengers" style="color:#f8fafc;">1</strong></span>
             </div>
-            <span class="source-pill" id="sumSource">Travelpayouts</span>
+            <span class="source-pill" id="sumSource" translate="no">Travelpayouts</span>
           </div>
         </div>
 
         <!-- Route Pill with Modern Flight Path Timeline -->
         <div class="route-pill" style="grid-template-columns:auto 1fr auto;gap:0.9rem;padding:1.15rem 1.05rem;">
           <div style="text-align:center;">
-            <div class="route-code" id="sumFrom">ALG</div>
+            <div class="route-code" id="sumFrom" translate="no">ALG</div>
             <div class="route-city" id="sumFromCity" style="white-space:nowrap;">الجزائر 🇩🇿</div>
-            <div class="route-meta" id="sumTime" style="margin-top:0.2rem;font-family:var(--font-mono);font-weight:700;color:#38bdf8;">09:00</div>
+            <div class="route-meta" id="sumTime" translate="no" style="margin-top:0.2rem;font-family:var(--font-mono);font-weight:700;color:#38bdf8;">09:00</div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;min-width:90px;">
-            <span id="sumDuration" style="font-size:0.72rem;font-weight:700;color:#cbd5e1;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);padding:2px 8px;border-radius:999px;white-space:nowrap;">رحلة دولية</span>
+            <span id="sumDuration" translate="no" style="font-size:0.72rem;font-weight:700;color:#cbd5e1;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);padding:2px 8px;border-radius:999px;white-space:nowrap;">رحلة دولية</span>
             <div style="position:relative;width:100%;height:20px;display:flex;align-items:center;justify-content:center;direction:ltr;">
               <div style="width:100%;height:2px;background:repeating-linear-gradient(90deg,#38bdf8 0,#38bdf8 6px,transparent 6px,transparent 11px);opacity:0.7;"></div>
               <span style="position:absolute;left:0;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,0.8);"></span>
@@ -692,9 +683,9 @@
             <span id="sumStops" style="font-size:0.72rem;font-weight:800;color:#34d399;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:2px 9px;border-radius:999px;white-space:nowrap;">مباشر</span>
           </div>
           <div style="text-align:center;">
-            <div class="route-code" id="sumTo">CDG</div>
+            <div class="route-code" id="sumTo" translate="no">CDG</div>
             <div class="route-city" id="sumToCity" style="white-space:nowrap;">باريس، فرنسا 🇫🇷</div>
-            <div class="route-meta" id="lblIntlDest" style="margin-top:0.2rem;font-size:0.74rem;color:#94a3b8;">وجهة دولية</div>
+            <div class="route-meta" id="sumArriveTime" translate="no" style="margin-top:0.2rem;font-family:var(--font-mono);font-weight:700;color:#34d399;">—</div>
           </div>
         </div>
 
@@ -836,6 +827,7 @@
       from: (params.get('from') || 'ALG').toUpperCase(),
       to: (params.get('to') || 'CDG').toUpperCase(),
       departTime: params.get('time') || '09:00',
+      arriveTime: params.get('arriveTime') || '',
       duration: params.get('duration') || 'رحلة دولية',
       stops: parseInt(params.get('stops') || '0', 10),
       baseUSD: parseFloat(params.get('priceUSD') || '87'),
@@ -843,6 +835,18 @@
       link: params.get('link') || '',
       passengers: Math.max(1, parseInt(params.get('passengers') || '1', 10))
     };
+
+    function computeArrivalTime(depart, durationStr) {
+      const tMatch = String(depart || '').match(/^(\d{1,2}):(\d{2})$/);
+      const dMatch = String(durationStr || '').match(/(\d+)\s*[hس]\s*(\d+)?/i);
+      if (!tMatch || !dMatch) return '—';
+      const startMin = parseInt(tMatch[1], 10) * 60 + parseInt(tMatch[2], 10);
+      const durMin = parseInt(dMatch[1], 10) * 60 + parseInt(dMatch[2] || '0', 10);
+      const endMin = (startMin + durMin) % 1440;
+      const h = String(Math.floor(endMin / 60)).padStart(2, '0');
+      const m = String(endMin % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
 
     const airlineNamesMap = {
       AH: 'Air Algérie',
@@ -936,6 +940,42 @@
       BJS: 'بكين 🇨🇳', PEK: 'بكين 🇨🇳', SHA: 'شنغهاي 🇨🇳', MOW: 'موسكو 🇷🇺', STO: 'ستوكهولم 🇸🇪'
     };
 
+    const cityLabelsIntl = {
+      ALG: 'Algiers 🇩🇿', ORN: 'Oran 🇩🇿', CZL: 'Constantine 🇩🇿', AAE: 'Annaba 🇩🇿',
+      TLM: 'Tlemcen 🇩🇿', BJA: 'Béjaïa 🇩🇿', QSF: 'Sétif 🇩🇿', GJL: 'Jijel 🇩🇿',
+      BSK: 'Biskra 🇩🇿', BLJ: 'Batna 🇩🇿', TMR: 'Tamanrasset 🇩🇿', HME: 'Hassi Messaoud 🇩🇿',
+      GHA: 'Ghardaïa 🇩🇿', OGX: 'Ouargla 🇩🇿', DJG: 'Djanet 🇩🇿', ELU: 'El Oued 🇩🇿',
+      CDG: 'Paris 🇫🇷', ORY: 'Paris Orly 🇫🇷', BVA: 'Paris Beauvais 🇫🇷', PAR: 'Paris 🇫🇷',
+      MRS: 'Marseille 🇫🇷', LYS: 'Lyon 🇫🇷', NCE: 'Nice 🇫🇷', TLS: 'Toulouse 🇫🇷',
+      BOD: 'Bordeaux 🇫🇷', NTE: 'Nantes 🇫🇷', LIL: 'Lille 🇫🇷', MPL: 'Montpellier 🇫🇷',
+      HKG: 'Hong Kong 🇭🇰', DXB: 'Dubai 🇦🇪', AUH: 'Abu Dhabi 🇦🇪', SHJ: 'Sharjah 🇦🇪',
+      IST: 'Istanbul 🇹🇷', SAW: 'Istanbul 🇹🇷', ESB: 'Ankara 🇹🇷', AYT: 'Antalya 🇹🇷',
+      LHR: 'London 🇬🇧', LGW: 'London 🇬🇧', STN: 'London 🇬🇧', LON: 'London 🇬🇧',
+      MAD: 'Madrid 🇪🇸', BCN: 'Barcelona 🇪🇸', AGP: 'Málaga 🇪🇸', ALC: 'Alicante 🇪🇸',
+      VLC: 'Valencia 🇪🇸', PMI: 'Palma de Mallorca 🇪🇸',
+      FCO: 'Rome 🇮🇹', ROM: 'Rome 🇮🇹', MXP: 'Milan 🇮🇹', MIL: 'Milan 🇮🇹',
+      BGY: 'Milan Bergamo 🇮🇹', NAP: 'Naples 🇮🇹', VCE: 'Venice 🇮🇹', BLQ: 'Bologna 🇮🇹',
+      FRA: 'Frankfurt 🇩🇪', MUC: 'Munich 🇩🇪', BER: 'Berlin 🇩🇪',
+      JFK: 'New York 🇺🇸', NYC: 'New York 🇺🇸', WAS: 'Washington 🇺🇸', CHI: 'Chicago 🇺🇸',
+      YUL: 'Montreal 🇨🇦', YMQ: 'Montreal 🇨🇦', YYZ: 'Toronto 🇨🇦', YTO: 'Toronto 🇨🇦',
+      CAI: 'Cairo 🇪🇬', CMN: 'Casablanca 🇲🇦', CAS: 'Casablanca 🇲🇦',
+      RAK: 'Marrakesh 🇲🇦', TNG: 'Tangier 🇲🇦', AGA: 'Agadir 🇲🇦', FEZ: 'Fez 🇲🇦',
+      TUN: 'Tunis 🇹🇳', DJE: 'Djerba 🇹🇳', MIR: 'Monastir 🇹🇳',
+      DOH: 'Doha 🇶🇦', RUH: 'Riyadh 🇸🇦', JED: 'Jeddah 🇸🇦', MED: 'Madinah 🇸🇦',
+      AMM: 'Amman 🇯🇴', BEY: 'Beirut 🇱🇧', KWI: 'Kuwait 🇰🇼', MCT: 'Muscat 🇴🇲', BAH: 'Bahrain 🇧🇭',
+      TYO: 'Tokyo 🇯🇵', HND: 'Tokyo 🇯🇵', NRT: 'Tokyo 🇯🇵',
+      ICN: 'Seoul 🇰🇷', SEL: 'Seoul 🇰🇷', KUL: 'Kuala Lumpur 🇲🇾', SIN: 'Singapore 🇸🇬', BKK: 'Bangkok 🇹🇭',
+      BJS: 'Beijing 🇨🇳', PEK: 'Beijing 🇨🇳', SHA: 'Shanghai 🇨🇳', MOW: 'Moscow 🇷🇺', STO: 'Stockholm 🇸🇪'
+    };
+
+    const cityLabelsByLang = {
+      ar: cityLabels,
+      es: { ...cityLabelsIntl, ALG: 'Argel 🇩🇿', PAR: 'París 🇫🇷', CDG: 'París 🇫🇷', LON: 'Londres 🇬🇧', LHR: 'Londres 🇬🇧', FCO: 'Roma 🇮🇹', ROM: 'Roma 🇮🇹', MXP: 'Milán 🇮🇹', MIL: 'Milán 🇮🇹', CAI: 'El Cairo 🇪🇬', IST: 'Estambul 🇹🇷', TYO: 'Tokio 🇯🇵', NYC: 'Nueva York 🇺🇸', JFK: 'Nueva York 🇺🇸', MOW: 'Moscú 🇷🇺' },
+      fr: { ...cityLabelsIntl, ALG: 'Alger 🇩🇿', LON: 'Londres 🇬🇧', LHR: 'Londres 🇬🇧', FCO: 'Rome 🇮🇹', ROM: 'Rome 🇮🇹', CAI: 'Le Caire 🇪🇬', BRU: 'Bruxelles 🇧🇪', GVA: 'Genève 🇨🇭', TUN: 'Tunis 🇹🇳', CMN: 'Casablanca 🇲🇦' },
+      de: { ...cityLabelsIntl, ALG: 'Algier 🇩🇿', FCO: 'Rom 🇮🇹', ROM: 'Rom 🇮🇹', MXP: 'Mailand 🇮🇹', MIL: 'Mailand 🇮🇹', CAI: 'Kairo 🇪🇬', MUC: 'München 🇩🇪', VIE: 'Wien 🇦🇹', ZRH: 'Zürich 🇨🇭', TYO: 'Tokio 🇯🇵', MOW: 'Moskau 🇷🇺' },
+      en: cityLabelsIntl
+    };
+
     const aircraftFleet = [
       {
         type: 'Airbus A320neo',
@@ -993,10 +1033,11 @@
     document.getElementById('sumPassengers').textContent = flight.passengers;
 
     document.getElementById('sumFrom').textContent = flight.from;
-    document.getElementById('sumFromCity').textContent = cityLabels[flight.from] || flight.from;
     document.getElementById('sumTo').textContent = flight.to;
-    document.getElementById('sumToCity').textContent = cityLabels[flight.to] || flight.to;
     document.getElementById('sumTime').textContent = flight.departTime;
+    const arriveDisplay = flight.arriveTime || computeArrivalTime(flight.departTime, flight.duration);
+    const sumArriveEl = document.getElementById('sumArriveTime');
+    if (sumArriveEl) sumArriveEl.textContent = arriveDisplay;
     document.getElementById('sumDuration').textContent = flight.duration;
     document.getElementById('sumStops').textContent = flight.stops === 0 ? 'مباشر' : `توقف ${flight.stops}`;
 
@@ -1220,9 +1261,9 @@
       }
     };
 
-    let activeLang = localStorage.getItem('skysnatch_lang') || 'ar';
+    const urlLang = (params.get('lang') || '').toLowerCase();
+    let activeLang = checkoutI18n[urlLang] ? urlLang : (localStorage.getItem('skysnatch_lang') || 'ar');
     if (!checkoutI18n[activeLang]) activeLang = 'ar';
-    const langSelect = document.getElementById('checkoutLang');
     function applyCheckoutLang(lang) {
       const t = checkoutI18n[lang] || checkoutI18n.ar;
       activeLang = lang;
@@ -1230,9 +1271,11 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
       document.title = t.pageTitle;
-      if (langSelect) langSelect.value = lang;
       const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
       const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      const labelsMap = cityLabelsByLang[lang] || cityLabelsIntl;
+      setText('sumFromCity', labelsMap[flight.from] || flight.from);
+      setText('sumToCity', labelsMap[flight.to] || flight.to);
       setText('txtBack', t.back);
       setText('txtSecure', t.secure);
       setText('lblPassengerTitle', t.passengerTitle);
@@ -1252,7 +1295,6 @@
       setText('payBtnText', t.payBtn);
       setText('lblSummaryTitle', t.summaryTitle);
       setText('lblPassengers', t.passengers);
-      setText('lblIntlDest', t.intlDest);
       if (flight.duration === 'رحلة دولية') setText('sumDuration', t.intlFlight);
       setText('sumStops', flight.stops === 0 ? t.direct : t.stops(flight.stops));
       setText('lblAircraftType', t.aircraftType);
@@ -1265,9 +1307,9 @@
       setText('lblConfirmTitle', t.confirmTitle);
       setText('lblConfirmSub', t.confirmSub);
       setText('lblBackHome', t.backHome);
-    }
-    if (langSelect) {
-      langSelect.addEventListener('change', (e) => applyCheckoutLang(e.target.value));
+      const backIcon = document.getElementById('backIcon');
+      if (backIcon) backIcon.setAttribute('data-lucide', t.dir === 'rtl' ? 'arrow-right' : 'arrow-left');
+      if (window.lucide) lucide.createIcons();
     }
     applyCheckoutLang(activeLang);
 
