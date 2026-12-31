@@ -66,6 +66,8 @@ In any **new Google Antigravity conversation**, to push to `Sidouu3663/skysnatch
 ---
 
 ## 5. Key Commits on `main` (Latest First)
+- `HEAD` — Add `favicon.svg` across all 6 HTML pages, add `preconnect`/`dns-prefetch` speed hints (`skysnatch-api`, `pics.avs.io`, `unpkg.com`), and translate hidden Edahabia/CIB badge `title` attributes.
+- `11c3c3f` — Update `HANDOFF.md` with full conversation context.
 - `cfa0dae` — Add `.assetsignore` to exclude `.git`, `worker.js`, and internal docs from public assets.
 - `da58549` — Add `wrangler.jsonc` for Cloudflare Static Assets deploy (`Build #e6ded7e8` ✅ succeeded in 52s).
 - `9f0b400` — Add SEO files (`robots.txt`, `sitemap.xml`) and legal/trust pages (`privacy.html`, `terms.html`, `about.html`, `contact.html`).
@@ -80,5 +82,4 @@ In any **new Google Antigravity conversation**, to push to `Sidouu3663/skysnatch
 2. **Update SEO URLs** in `robots.txt`, `sitemap.xml`, and `canonical` tags across `privacy.html`, `terms.html`, `about.html`, `contact.html` once the final live domain is confirmed (either `skysnatch.jackmilo039.workers.dev` or a purchased `skysnatch.com` via Cloudflare Registrar ~\$10/yr).
 3. **Re-deploy updated `worker.js` in Cloudflare Dashboard** (`skysnatch-api`) so `/api/duffel-search` is live.
 4. **Once Duffel approves Live ID verification:** Add `DUFFEL_ACCESS_TOKEN` (`duffel_live_...`) to Cloudflare Secrets and fund Duffel Balance for automatic e-ticket (`PNR`) issuance.
-5. **Minor optional polish:** Add a `favicon.ico` (to remove the harmless 404 console log) and translate the hidden `title` attributes on the Edahabia/CIB badges in `checkout.html`.
-6. **Submit to Google Search Console:** Add property → submit `sitemap.xml` → Request Indexing for homepage.
+5. **Submit to Google Search Console:** Add property → submit `sitemap.xml` → Request Indexing for homepage.
