@@ -833,6 +833,7 @@
       baseUSD: parseFloat(params.get('priceUSD') || '87'),
       source: params.get('source') || 'Travelpayouts',
       link: params.get('link') || '',
+      offerId: params.get('offerId') || '',
       passengers: Math.max(1, parseInt(params.get('passengers') || '1', 10))
     };
 
@@ -1359,6 +1360,7 @@
             airline: flight.airline,
             from: flight.from,
             to: flight.to,
+            offerId: flight.offerId || '',
             fullName: document.getElementById('fullName').value.trim(),
             email: document.getElementById('email').value.trim(),
             phone: `${document.getElementById('phoneCode')?.value || ''} ${document.getElementById('phone').value.trim()}`.trim(),

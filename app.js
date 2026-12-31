@@ -879,6 +879,7 @@ function renderFlights(list, lastOrigin = 'ALG', lastDest = '') {
       priceUSD: String(f.priceUSD),
       source: f.source,
       link: f.link || '',
+      offerId: f.offerId || '',
       passengers: String(passengerCount),
       lang: currentLang
     });

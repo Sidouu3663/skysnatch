@@ -227,7 +227,67 @@ export default {
       return jsonResponse({ received: true, type: event.type });
     }
 
-    // 3. Travelpayouts / Aviasales Prices Proxy (keeps TP_TOKEN secret)
+    // 3. Duffel Live Flight Search (returns real bookable offers with offerId for auto-ticketing)
+    if (url.pathname === '/api/duffel-search' && request.method === 'GET') {
+      if (!env.DUFFEL_ACCESS_TOKEN) {
+        return jsonResponse({ error: 'DUFFEL_ACCESS_TOKEN is not configured yet.', data: [] }, 503);
+      }
+      const origin = (url.searchParams.get('origin') || '').toUpperCase();
+      const destination = (url.searchParams.get('destination') || '').toUpperCase();
+      const departureDate = url.searchParams.get('departure_date') || '';
+      const passengersCount = Math.max(1, parseInt(url.searchParams.get('passengers') || '1', 10));
+      if (!origin || !destination || !departureDate) {
+        return jsonResponse({ error: 'Missing origin, destination, or departure_date', data: [] }, 400);
+      }
+      try {
+        const passengers = Array.from({ length: passengersCount }, () => ({ type: 'adult' }));
+        const dRes = await fetch('https://api.duffel.com/air/offer_requests?return_offers=true', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${env.DUFFEL_ACCESS_TOKEN}`,
+            'Duffel-Version': 'v2',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            data: {
+              slices: [{ origin, destination, departure_date: departureDate }],
+              passengers,
+              cabin_class: 'economy',
+            },
+          }),
+        });
+        const dJson = await dRes.json();
+        if (!dRes.ok) {
+          return jsonResponse({ error: dJson?.errors?.[0]?.message || 'Duffel API error', data: [] }, dRes.status);
+        }
+        const offers = (dJson?.data?.offers || []).slice(0, 20).map((o) => {
+          const slice = o.slices?.[0] || {};
+          const segs = slice.segments || [];
+          const firstSeg = segs[0] || {};
+          const lastSeg = segs[segs.length - 1] || firstSeg;
+          const carrier = firstSeg.marketing_carrier || o.owner || {};
+          return {
+            offerId: o.id,
+            airline: carrier.name || carrier.iata_code || 'Airline',
+            code: carrier.iata_code || 'TP',
+            from: firstSeg.origin?.iata_code || origin,
+            to: lastSeg.destination?.iata_code || destination,
+            departAt: firstSeg.departing_at || '',
+            arriveAt: lastSeg.arriving_at || '',
+            duration: slice.duration || '',
+            stops: Math.max(0, segs.length - 1),
+            price: parseFloat(o.total_amount || '0'),
+            currency: o.total_currency || 'EUR',
+            source: 'Duffel',
+          };
+        });
+        return jsonResponse({ ok: true, count: offers.length, data: offers });
+      } catch (err) {
+        return jsonResponse({ error: err.message || 'Duffel search error', data: [] }, 500);
+      }
+    }
+
+    // 4. Travelpayouts / Aviasales Prices Proxy (keeps TP_TOKEN secret)
     if (env.TP_TOKEN && (url.searchParams.get('origin') || url.searchParams.get('destination'))) {
       const origin = (url.searchParams.get('origin') || '').toUpperCase();
       const destination = (url.searchParams.get('destination') || '').toUpperCase();
@@ -254,7 +314,12 @@ export default {
     return jsonResponse({
       ok: true,
       service: 'SkySnatch Production API',
-      endpoints: ['POST /api/create-checkout', 'POST /api/stripe-webhook', 'GET /?origin=ALG&destination=CDG'],
+      endpoints: [
+        'POST /api/create-checkout',
+        'POST /api/stripe-webhook',
+        'GET /api/duffel-search?origin=ALG&destination=CDG&departure_date=2027-01-20',
+        'GET /?origin=ALG&destination=CDG',
+      ],
     });
   },
 };
