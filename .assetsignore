@@ -1,0 +1,6 @@
+.git
+.wrangler
+worker.js
+wrangler.jsonc
+HANDOFF.md
+README.md
