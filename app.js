@@ -354,10 +354,75 @@ const airlineNames = {
   OS: 'الخطوط النمساوية (Austrian)',
   TP: 'تاب البرتغالية (TAP)',
   ZI: 'إيغل أزور (Aigle Azur)',
-  '5O': 'إيه إس إل فرنسا (ASL)'
+  '5O': 'إيه إس إل فرنسا (ASL Airlines France)'
+};
+
+const airlineNamesEn = {
+  AH: 'Air Algérie',
+  AF: 'Air France',
+  TK: 'Turkish Airlines',
+  EK: 'Emirates',
+  QR: 'Qatar Airways',
+  SV: 'Saudia',
+  MS: 'EgyptAir',
+  AT: 'Royal Air Maroc',
+  TU: 'Tunisair',
+  BJ: 'Nouvelair',
+  FR: 'Ryanair',
+  TO: 'Transavia',
+  W6: 'Wizz Air',
+  VY: 'Vueling',
+  LH: 'Lufthansa',
+  BA: 'British Airways',
+  IB: 'Iberia',
+  AZ: 'ITA Airways',
+  EY: 'Etihad Airways',
+  FZ: 'flydubai',
+  G9: 'Air Arabia',
+  RJ: 'Royal Jordanian',
+  ME: 'Middle East Airlines',
+  WY: 'Oman Air',
+  KU: 'Kuwait Airways',
+  GF: 'Gulf Air',
+  PC: 'Pegasus Airlines',
+  U2: 'easyJet',
+  KL: 'KLM',
+  LX: 'SWISS',
+  OS: 'Austrian Airlines',
+  TP: 'TAP Air Portugal',
+  ZI: 'Aigle Azur',
+  '5O': 'ASL Airlines France',
+  DL: 'Delta Air Lines',
+  UA: 'United Airlines',
+  AA: 'American Airlines',
+  AC: 'Air Canada',
+  NH: 'ANA',
+  JL: 'Japan Airlines',
+  CX: 'Cathay Pacific',
+  SQ: 'Singapore Airlines',
+  KE: 'Korean Air',
+  TG: 'Thai Airways',
+  MH: 'Malaysia Airlines',
+  VN: 'Vietnam Airlines',
+  SU: 'Aeroflot',
+  LO: 'LOT Polish Airlines',
+  SK: 'SAS',
+  AY: 'Finnair',
+  SN: 'Brussels Airlines',
+  EI: 'Aer Lingus',
+  V7: 'Volotea',
+  HV: 'Transavia',
+  QS: 'Smartwings',
+  NP: 'Nile Air',
+  SM: 'Air Cairo',
+  XY: 'flynas',
+  F3: 'flyadeal',
+  '3O': 'Air Arabia Maroc',
+  '2B': 'Albawings'
 };
 
 const extraAirports = {
+  TLM: { flag: '🇩🇿', label: 'تلمسان - الجزائر' },
   GJL: { flag: '🇩🇿', label: 'جيجل - الجزائر' },
   BSK: { flag: '🇩🇿', label: 'بسكرة - الجزائر' },
   BJA: { flag: '🇩🇿', label: 'بجاية - الجزائر' },
@@ -747,8 +812,8 @@ function getAirportDisplay(code) {
 
 function getAirlineDisplay(code, fallback) {
   const upper = (code || '').toUpperCase();
-  if (currentLang === 'ar') return airlineNames[upper] || fallback || upper || getDyn().airlineFallback;
-  return fallback || upper || getDyn().airlineFallback;
+  if (currentLang === 'ar') return airlineNames[upper] || airlineNamesEn[upper] || fallback || upper || getDyn().airlineFallback;
+  return airlineNamesEn[upper] || fallback || upper || getDyn().airlineFallback;
 }
 
 function formatDurationAr(durationMin, fallback) {
