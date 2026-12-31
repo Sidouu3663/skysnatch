@@ -1,6 +1,6 @@
 # SkySnatch — Complete Project Handoff
 
-> Last updated: 2026-12-30  
+> Last updated: 2026-12-31  
 > Owner / Publisher: **SKYSIDOU** (`sidoumellouk8@gmail.com`) — Algeria  
 > Live Website: https://sidouu3663.github.io/skysnatch/  
 > GitHub Repository: https://github.com/Sidouu3663/skysnatch (`main` branch)  
@@ -9,53 +9,78 @@
 ---
 
 ## 1. Project Overview & Core Philosophy
-**SkySnatch** is a global flight-search and comparison web app hosted on GitHub Pages.
-- **Core Goal:** Find the **cheapest real flight tickets worldwide** from **trusted, legitimate providers only** (no shady third-party agencies, no raw credit card/CVV collection on static pages).
-- Fetches **real live flight prices** via **Travelpayouts / Aviasales Data API v3** through a dedicated **Cloudflare Worker** proxy (solving browser CORS issues), plus optional **Duffel API** support.
+**SkySnatch** is a global flight-search and booking platform hosted on GitHub Pages.
+- **Core Goal:** Find the **cheapest real flight tickets worldwide** from **trusted, legitimate providers only** (no shady third-party agencies).
+- **Business Model:** Customer searches real live flights → pays online via **Stripe Checkout** (Visa / Mastercard / Apple Pay / Google Pay) with an automatic **€5–€10 SkySnatch service fee** → Stripe Webhook calls **Duffel API** to auto-issue the real e-ticket (`PNR`) → **Resend** emails the ticket confirmation to the customer (BCC `sidoumellouk8@gmail.com`).
+- **Free Global Stack:** GitHub Pages (free) + Cloudflare Workers (free tier) + Travelpayouts/Aviasales (free affiliate API) + Resend (free 3,000 emails/mo) + Stripe & Duffel (no monthly fee, pay per transaction).
 
 ---
 
-## 2. How GitHub Push Access Works in Google Antigravity
-If you start a **new conversation** in Google Antigravity and need to push to `Sidouu3663/skysnatch`:
-1. **Connect GitHub Plugin:** Use the GitHub plugin card (`<plugin-card catalog-id="github"></plugin-card>`).
-2. **Project Resource Attachment (CRITICAL):** Connecting the GitHub plugin alone gives read access, but `git push` will return `403 Permission denied` unless the conversation is inside a **Project** with the repository attached:
-   - Call `create_project(name="SkySnatch", move_current_conversation=true)` (or move into the existing `SkySnatch` project).
-   - Call `attach_project_resource(type="github/repo", resource="Sidouu3663/skysnatch")`.
-   - After that, `git push origin main` works directly from `/home/antigravity/Sidouu3663/skysnatch`.
+## 2. How GitHub Push Access Works in Google Antigravity (CRITICAL)
+In any **new Google Antigravity conversation**, to push to `Sidouu3663/skysnatch`:
+1. **Connect GitHub Plugin:** Emit `<plugin-card catalog-id="github"></plugin-card>` and ask the user to connect it.
+2. **Project Resource Attachment:** Connecting the GitHub plugin alone gives read access, but `git push` returns `403 Permission denied` unless the conversation is inside a **Project** with the repository attached:
+   - Call `create_project(name="SkySnatch", move_current_conversation=true)`
+   - Call `attach_project_resource(type="github/repo", resource="Sidouu3663/skysnatch")`
+   - Clone `https://github.com/Sidouu3663/skysnatch.git` into `/home/antigravity/Sidouu3663/skysnatch`
+   - Then `git push origin main` works cleanly!
 
 ---
 
-## 3. Core Files
-- `index.html` — Main Arabic-default RTL page with SEO meta tags, JSON-LD Schema.org, Travelpayouts verification script (`emrld.ltd/NjI4Mjg5.js?t=628289`), language selector (`ar`, `en`, `fr`, `es`, `de`), currency selector (`USD`, `EUR`, `DZD`, `SAR`, `AED`), country dropdown + international airport sub-select, trip type tabs (`roundtrip`, `oneway`, `anywhere`), search results, deals, error fares radar, legal modals, and footer.
-- `styles.css` — Dark glassmorphic 3D UI, Pexels background slideshow, modern searchable country dropdowns (`z-index: 9999`, `touch-action: pan-y`, `overscroll-behavior: contain`, smooth open animation, rotating arrow SVG), airport sub-select, pro flight cards (real airline logos, flags, city/country labels in parentheses, non-overlapping plane timeline).
-- `app.js` — Main engine:
-  - Connects to Cloudflare Worker (`CF_WORKER_URL = 'https://skysnatch-api.jackmilo039.workers.dev'`).
-  - **Real Departure & Arrival Times:** `departTime` from `item.departure_at.slice(11, 16)`, and `arriveTime` computed via `computeArrivalTime(item.departure_at, durMin)` using real provider duration (`duration_to || duration`) for Travelpayouts and `lastSeg.arriving_at` for Duffel.
-  - **Full 5-Language Localization (`ar`, `en`, `fr`, `es`, `de`):** Translates all static UI, `countryTranslations`, `airportNamesIntl`, `dynStrings` (flight cards, empty/CORS/search states, `مباشر`/`توقف`, `احجز الآن`), and `legalContent` modals. `applyLanguage(savedLang)` runs after dropdown initialization.
-  - **Mobile Dropdown Fix:** Uses `touchstart` + `touchend` (<10px tap detection) + `click` (removed `pointerdown`) so mobile users can scroll freely up/down in the country list and tap to select any country.
-  - **Global Airports:** Comprehensive `worldAirports` list covering all major international airports for existing countries (Algeria, Morocco, Tunisia, Saudi Arabia, France, Turkey, UK, Spain, Italy, Germany, USA, Canada, etc.) plus 19 additional popular travel destinations (Hong Kong, Taiwan, Cyprus, Malta, Croatia, Serbia, Bulgaria, Armenia, Kazakhstan, Uzbekistan, Sri Lanka, Nepal, Bangladesh, Peru, Chile, Dominican Republic, Mauritius, Tanzania, Ghana).
-- `checkout.html` — Redesigned, trustworthy booking confirmation page:
-  - **Typography:** `Tajawal` + `Plus Jakarta Sans` + `JetBrains Mono` applied globally.
-  - **Flight Summary:** Real airline logo (`pics.avs.io`), IATA codes with city/country abbreviations, real passenger count, aircraft photo & model, and honest **"شريك معتمد وموثوق ✓"** status (removed fabricated captain name).
-  - **Passenger Form:** Sleek icon-labeled inputs + international country dial code selector (`#phoneCode` from `+1` to `+995`, defaulting to `🇩🇿 +213`).
-  - **Payment Methods & Trust:** Real inline SVG logos for Visa/Mastercard, DZ (Edahabia/CIB), PayPal, Apple Pay/Google Pay. **Does NOT collect raw card numbers or CVV** — displays a clear security notice that payment is completed directly on the airline or trusted partner site, with automatic €5–€10 SkySnatch service fee breakdown.
+## 3. Production Cloudflare Worker (`skysnatch-api`)
+- **Live URL:** `https://skysnatch-api.jackmilo039.workers.dev`
+- **Source file:** `worker.js` (deployed on Cloudflare Workers — **100% live and verified**).
+- **Active Endpoints:**
+  - `POST /api/create-checkout` — Creates a real **Stripe Checkout Session** with 2 line items: (1) base flight fare, (2) automatic **€5–€10 SkySnatch service fee** (`<120€ → 5€`, `<250€ → 7€`, `<500€ → 8€`, `500€+ → 10€`).
+  - `POST /api/stripe-webhook` — Verifies Stripe HMAC-SHA256 signature (`STRIPE_WEBHOOK_SECRET`), listens to `checkout.session.completed`, auto-issues real ticket via **Duffel API** (`POST https://api.duffel.com/air/orders`), and sends confirmation email via **Resend** (`https://api.resend.com/emails`, BCC `sidoumellouk8@gmail.com`).
+  - `GET /?origin=ALG&destination=CDG` — Live **Travelpayouts / Aviasales v3** proxy (verified **HTTP 200 OK**, returning real flights e.g. `ALG → CDG $57`).
+
+### Encrypted Secrets Configured in Cloudflare Dashboard (`Settings → Runtime variables and secrets`)
+| Secret Name | Status | Purpose |
+| :--- | :--- | :--- |
+| `TP_TOKEN` | ✅ **Encrypted & Verified (HTTP 200)** | Travelpayouts / Aviasales live flight prices |
+| `STRIPE_SECRET_KEY` | ✅ **Encrypted** | Live Stripe Checkout session creation |
+| `STRIPE_WEBHOOK_SECRET` | ✅ **Encrypted** | Live Stripe Webhook (`skysnatch-webhook` → `checkout.session.completed`) signature verification |
+| `RESEND_API_KEY` | ✅ **Encrypted** | Free automatic email confirmations via Resend |
+| `DUFFEL_ACCESS_TOKEN` | ⏳ **Pending Duffel Live ID review** | Auto-issuing real airline tickets (`duffel_live_...`). User already submitted ID verification via Stripe Connect inside Duffel; once approved, add the `duffel_live_...` token as `DUFFEL_ACCESS_TOKEN`. |
+
+> **SECURITY RULE:** Never commit or paste secret API keys into GitHub files or chat. All secrets stay encrypted inside Cloudflare Worker Secrets only. Hardcoded `TP_TOKEN` was already removed from `app.js` (`076986d`).
 
 ---
 
-## 4. Key Recent Commits (`main`)
-- `dcb3026` — Compute real departure and arrival times directly from provider data.
-- `277833f` — Add comprehensive international airports for all countries plus 19 new travel destinations.
-- `845b2a5` — Add international country dial code selector (`+1` to `+995`) to phone input in `checkout.html`.
-- `bc8bb4f` — Remove raw card/CVV collection and fabricated captain data for full user trust and safety.
-- `faee8f6` — Redesign `checkout.html` with modern typography, aircraft photo, real airline/payment logos.
-- `73087b4` — Fix mobile tap selection after scrolling in country dropdown.
-- `0638072` — Enable smooth vertical touch scrolling inside country dropdown menu.
-- `cdc7ddf` — Fix country dropdown mobile scrolling and translate legal modals across all 5 languages.
-- `7015424` — Translate all dynamic UI, country/airport dropdowns, flight cards, and empty/search states for AR/EN/FR/ES/DE.
+## 4. Core Repository Files
+- `worker.js` — Production Cloudflare Worker (Stripe Checkout + Stripe Webhook + Duffel auto-ticketing + Resend email + Travelpayouts proxy).
+- `index.html` — Main Arabic-default RTL page with SEO meta tags, JSON-LD, Travelpayouts verification script, 5-language selector (`ar`, `en`, `fr`, `es`, `de`), currency selector, searchable country/airport dropdowns, flight results, deals, error fares radar, legal modals.
+- `styles.css` — Dark glassmorphic 3D UI, responsive mobile layout, flight cards, dropdown styling.
+- `app.js` — Live search engine calling `CF_WORKER_URL`, real departure/arrival times, full 5-language localization including dynamic flight card badges (`badgeKey: 'cheapest' | 'live'` fixed in `bdec8e3`), real airline logos (`pics.avs.io`).
+- `checkout.html` — Redesigned booking & payment page:
+  - Connected directly to `POST https://skysnatch-api.jackmilo039.workers.dev/api/create-checkout` (real Stripe Checkout redirect + `?status=success` return handler).
+  - 5-language switcher (`#checkoutLang`) synced with `localStorage.getItem('skysnatch_lang')`.
+  - Fixed `captainName` null crash that previously blocked JS execution.
+  - Upgraded **RTL-safe, snug-fitting SVG payment logos** (Visa, Mastercard, Edahabia, CIB, PayPal, Apple Pay, Google Pay).
+  - Redesigned **airline summary box** (clean 2-row layout, no vertical text wrapping) and **modern visual flight path timeline** (glowing dashed track, departure/arrival dots, plane icon, duration & stops badges).
+  - International phone dial code selector (`+1` to `+995`, default `🇩🇿 +213`).
+  - No raw card/CVV collection on static HTML (all payments go securely through Stripe Checkout).
 
 ---
 
-## 5. Next Suggested Steps
-1. Add a 5-language switcher (`ar`/`en`/`fr`/`es`/`de`) to `checkout.html` reading `localStorage.getItem('skysnatch_lang')`.
-2. Add more live flight providers (e.g. Skyscanner via RapidAPI) inside the Cloudflare Worker to compare prices across multiple trusted sources.
-3. When ready for direct card checkout & auto-splitting, connect a backend server to **Stripe Connect / Duffel Payments** (and **Chargily Pay** for Algeria Edahabia/CIB).
+## 5. Key Commits (`main`)
+- `bdec8e3` — Translate flight card badge (`cheapest`/`live`) dynamically across all 5 languages (`ar`/`en`/`fr`/`es`/`de`).
+- `08a9c8d` — Redesign airline summary box and add modern flight path timeline to `checkout.html`.
+- `88955ea` — Fix RTL overlap in payment logos and fit pills snugly around each logo.
+- `b965f6b` — Upgrade payment method logos to crisp official SVG badges (Visa, Mastercard, Edahabia, CIB, PayPal, Apple Pay, Google Pay).
+- `17fafb6` — Add Stripe webhook handler with HMAC-SHA256 signature verification, Duffel auto-ticketing, and Resend email.
+- `d4f8902` — Connect `checkout.html` to live Stripe Checkout via Cloudflare Worker.
+- `882582f` — Add production Cloudflare Worker (`worker.js`) for Stripe Checkout with auto €5–€10 service fee.
+- `076986d` — Remove exposed `TP_TOKEN` from `app.js`, fix `captainName` crash, add 5-language switcher to `checkout.html`.
+
+---
+
+## 6. Known Minor Bugs / Immediate Next Tasks for New Conversation
+1. **Airline code shown twice in `checkout.html` (`AH (AH)` instead of `Air Algérie (AH)`):**
+   - Add a comprehensive IATA airline name lookup map in `checkout.html` (and `app.js` for codes like `5O → ASL Airlines France`, `AH → Air Algérie`, etc.) so real airline names always display instead of `AH (AH)` or `5O`.
+2. **Complete French/EN/ES/DE translation of remaining static Arabic labels in `checkout.html`:**
+   - Currently `txtBack`, `txtSecure`, `payBtnText`, and `sumStops` translate dynamically; expand `applyCheckoutLang` to also translate the summary title (`ملخص الرحلة والفاتورة`), `عدد المسافرين`, `وجهة دولية`, `نوع الطائرة`, `حالة المزود`, price breakdown labels, passenger form labels, and payment section labels.
+3. **Add `TLM` (Tlemcen) and missing airport city labels** (e.g. `PAR → Paris 🇫🇷` in `app.js` and `checkout.html`).
+4. **Once Duffel approves ID verification:** Add `DUFFEL_ACCESS_TOKEN` (`duffel_live_...`) to Cloudflare Worker Secrets to complete live automatic ticketing.
+5. **Optional future step:** Integrate **Chargily Pay** (Algeria Edahabia/CIB) inside `worker.js`.
